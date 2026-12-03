@@ -952,7 +952,7 @@ footer{background:var(--blue);color:#fff}
           </div>
           <div class="cut"></div>
           <div class="bot">
-            <div class="pr">50 BYN <small>/ месяц</small></div>
+            <div class="pr">25 BYN <small>/ месяц</small></div>
             <span class="clubBtn"></span>
             <p class="note">По отдельности то же самое — 63 BYN. Доставка по Беларуси, оплата после запуска.</p>
           </div>
@@ -1085,7 +1085,7 @@ const IMG=n=>`img/${n}.webp`;
 const LIVE=location.protocol==='https:'&&!/claude|claudeusercontent|anthropic/.test(location.hostname);
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
-const CLUB={id:'club01',n:'Набор для отправки · выпуск №01',img:'flatlay',p:50,per:'месяц',club:1};
+const CLUB={id:'club01',n:'Набор для отправки · выпуск №01',img:'flatlay',p:25,per:'месяц',club:1};
 const ST=[
   ['k1','Котик с какао','c-cat',5,'стикер','Ворчит, но греется. Виниловый, не боится воды.'],
   ['k2','Ёлочка','c-tree',5,'стикер','Нарядился и недоволен. Виниловый стикер.'],
@@ -1110,7 +1110,7 @@ const ALL=[CLUB,...ST];
 const FAQ=[
   ['Вы уже отправляете конверты?','Пока нет — собираем первый выпуск. Когда откроем запись, напишем всем, кто оставил заявку.'],
   ['Заявка — это оплата?','Нет. Заявка ни к чему не обязывает: про оплату расскажем перед запуском, передумать можно в любой момент.'],
-  ['Сколько стоит подписка?','50 BYN в месяц за конверт. Если покупать всё из набора по отдельности — 63 BYN.'],
+  ['Сколько стоит подписка?','25 BYN в месяц за конверт. Если покупать всё из набора по отдельности — 63 BYN.'],
   ['Можно пропустить месяц или отменить?','Да, когда захотите — просто напишите нам.'],
   ['Куда доставляете?','Пока только по Беларуси — Европочтой или Белпочтой.'],
   ['Можно в подарок?','Конечно. В заявке отметьте «Это подарок» — адрес получателя уточним перед отправкой.'],
@@ -1132,7 +1132,7 @@ function render(){
     <div class="pinfo">
       <b class="pn">Набор для отправки</b>
       <p class="pd">Подписка: каждый месяц лист стикеров, письмо, постер, судоку и карточка «21 день». По отдельности — 63 BYN.</p>
-      <div class="pbuy"><span class="pp">50 BYN<small> / месяц</small></span><button type="button" class="addb ${onC?'on':''}" data-add="${CLUB.id}" aria-pressed="${onC}">${onC?'✓ В корзине':'В корзину'}</button></div>
+      <div class="pbuy"><span class="pp">25 BYN<small> / месяц</small></span><button type="button" class="addb ${onC?'on':''}" data-add="${CLUB.id}" aria-pressed="${onC}">${onC?'✓ В корзине':'В корзину'}</button></div>
     </div></article>`;
   $('#sgrid').innerHTML=big+ST.map((x,i)=>{const on=cart.includes(x.id);return `<article class="pi${on?' on':''}">
     <div class="pim">${blobSvg(i+3,TINT[x.img]||BCOL[i%BCOL.length])}<img loading="lazy" class="${x.kind==='стикер'?'stk':'card'}" src="${IMG(x.img)}" alt="${x.n}">
