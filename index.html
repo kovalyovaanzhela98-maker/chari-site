@@ -1080,7 +1080,7 @@ footer{background:var(--blue);color:#fff}
 }
 @media(prefers-reduced-motion:reduce){#sgrid.sgrid .catalog-card .pim:hover img{transition:none;transform:none;object-fit:contain;padding:10%}}
 </style>
-<link rel="stylesheet" href="field-hero.css?v=hero-spacing">
+<link rel="stylesheet" href="field-hero.css?v=currency-picker">
 <script id="chari-entry-position">
 if ('scrollRestoration' in history) history.scrollRestoration='manual';
 if(location.hash==='#box') history.replaceState(history.state,'',location.pathname+location.search);
@@ -1161,7 +1161,14 @@ if(location.hash==='#box') history.replaceState(history.state,'',location.pathna
       <a href="#faq">Вопросы</a>
     </nav>
     <div class="hr">
-      <label class="currency-control"><span class="sr-only">Валюта отображения цен</span><select id="currencySelect" aria-label="Валюта отображения цен"><option>BYN</option><option disabled>RUB</option><option disabled>USD</option><option disabled>EUR</option></select><svg class="currency-chevron" aria-hidden="true"><use href="#chari-icon-chevron"/></svg></label>
+      <div class="currency-control" id="currencyPicker">
+        <select id="currencySelect" aria-label="Валюта отображения цен"><option>BYN</option><option disabled>RUB</option><option disabled>USD</option><option disabled>EUR</option></select>
+        <svg class="currency-chevron currency-fallback-arrow" aria-hidden="true"><use href="#chari-icon-chevron"/></svg>
+        <button type="button" class="currency-trigger" aria-haspopup="listbox" aria-controls="currencyMenu" aria-expanded="false" aria-label="Валюта отображения цен: BYN" hidden>
+          <span class="currency-code">BYN</span><svg class="currency-chevron" aria-hidden="true"><use href="#chari-icon-chevron"/></svg>
+        </button>
+        <div class="currency-menu" id="currencyMenu" role="listbox" aria-label="Валюта отображения цен" hidden></div>
+      </div>
       <a class="pillbtn cartbtn" href="#apply" aria-label="Корзина"><svg aria-hidden="true"><use href="#chari-icon-basket"/></svg><span class="n" id="cartN"></span></a>
       <a class="account-link" href="#account" aria-label="Личный кабинет"><svg aria-hidden="true"><use href="#chari-icon-user"/></svg></a>
     </div>
@@ -1668,6 +1675,7 @@ document.querySelectorAll('.fsk').forEach(el=>{let sx,sy,ox=0,oy=0;
   el.addEventListener('pointerup',e=>el.releasePointerCapture(e.pointerId));});
 </script>
 <script src="customer.js"></script>
+<script src="currency-picker.js"></script>
 <script id="field-background-motion">
 (() => {
  const scene=document.querySelector('.field-scene'), video=scene?.querySelector('.field-video'), toggle=scene?.querySelector('.field-video-toggle');
