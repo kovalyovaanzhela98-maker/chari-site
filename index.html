@@ -902,13 +902,82 @@ footer{background:var(--blue);color:#fff}
 }
 @media(prefers-reduced-motion:reduce){#sgrid .catalog-card .pim img{transition:none!important;transform:none!important}}
 </style>
+
+<style id="chari-art-direction">
+#hdr .hr{gap:clamp(7px,1vw,15px)}
+#hdr .account-link,#hdr .cartbtn,#hdr .currency-control{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+#hdr .account-link{padding-inline:7px;white-space:nowrap;border-bottom:1px solid transparent;text-decoration:none}
+#hdr .account-link:hover{border-bottom-color:currentColor}
+#hdr .cartbtn{padding-inline:11px;border:1px solid #9a8f84;border-radius:10px}
+#hdr .currency-control{position:relative;min-width:0}
+#hdr .currency-control select{appearance:none;min-height:44px;min-width:65px;max-width:none;padding:0 24px 0 9px;border:1px solid #968786;border-radius:10px;background:#fcf5ee;color:#583739;font-family:"Geist Mono",monospace;font-size:12px}
+#hdr .currency-control::after{content:"";position:absolute;right:9px;top:calc(50% - 3px);width:6px;height:6px;border:solid #583739;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none}
+#hdr .currency-control select:focus-visible,#hdr .account-link:focus-visible,#hdr .cartbtn:focus-visible{outline:2px solid #60343c;outline-offset:3px}
+.scrapbook-hero .msg .cta .hero-inside{display:inline-flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 17px;border:1px solid #8e765d;border-radius:7px;background:#f3e7d8;color:#573538;transform:rotate(-2deg);text-decoration:none}
+.scrapbook-hero .msg .hero-inside:hover{background:#e8d9cf;transform:rotate(0)}
+.hero-inside svg{width:15px;height:15px;transform:rotate(90deg)}
+.band{background:#f0d7dc;border-block:1px dashed #9f727a;padding:10px 0;overflow:hidden}
+.band #band{display:flex;width:max-content;max-width:none;gap:0;justify-content:flex-start;padding:0;animation:chari-ticker 30s linear infinite;will-change:transform}
+.band:hover #band{animation-play-state:paused}
+.band-group{display:flex;flex:none;align-items:center;gap:clamp(20px,4vw,48px);padding-right:clamp(20px,4vw,48px)}
+.band #band b{font-family:"Santa Catarina",serif;font-size:clamp(23px,3vw,40px);font-weight:400;line-height:1.04;letter-spacing:.01em;color:#58363e;white-space:nowrap;-webkit-text-stroke:0}
+.band #band i{font-size:clamp(13px,1.8vw,22px);color:#65613f}
+@keyframes chari-ticker{to{transform:translateX(-50%)}}
+#box.issue-feature{background:#c9bdd9;padding-block:clamp(36px,6vw,82px);position:relative}
+#box.issue-feature::before{background:radial-gradient(ellipse at 18% 80%,#a79bbf66,transparent 58%),radial-gradient(ellipse at 76% 18%,#f2e4e6,transparent 67%),repeating-linear-gradient(15deg,#382a4d05 0 1px,transparent 1px 5px);opacity:1}
+#subscription.issue-feature-intro{max-width:100%;margin-bottom:clamp(26px,4vw,60px)}
+#subscription h2{font-family:"Santa Catarina",serif;font-size:clamp(36px,7vw,94px);font-weight:600;letter-spacing:-.02em;white-space:nowrap;color:#3e304e;margin:13px auto 0}
+#box .issue-spread{grid-template-columns:repeat(12,minmax(0,1fr));align-items:start;gap:clamp(9px,1.8vw,24px);margin-top:0;padding:0 clamp(5px,1vw,18px)}
+#box .issue-stickers{grid-column:1/3;margin-top:45px;transform:rotate(-8deg)}
+#box .issue-letter{grid-column:3/6;margin-top:7px;transform:rotate(7deg)}
+#box .issue-poster{grid-column:6/9;margin-top:52px;transform:rotate(-7deg)}
+#box .issue-postcard{grid-column:9/11;margin-top:2px;transform:rotate(9deg)}
+#box .issue-bookmarks{grid-column:11/13;margin-top:75px;transform:rotate(10deg)}
+#box .issue-postcard figcaption,#box .issue-stickers figcaption{grid-row:1}
+#box .issue-letter img{max-height:300px}#box .issue-poster img{max-height:355px}#box .issue-bookmarks img{max-height:232px}
+#catalog{background:#fcf8f2}
+#catalog .catalog-heading{background:#65613f;border-bottom:1px solid #736d50}
+#catalog .catalog-heading h2{margin:0}
+#catalog .catalog-toolbar{margin-block:clamp(22px,3vw,35px)}
+#catalog .catalog-filters{gap:8px}
+#catalog .catalog-filters button{min-width:86px;padding-inline:clamp(13px,2.4vw,27px);border:1px solid #99856f;border-radius:6px;font-family:"Geist Mono",monospace;font-size:12px}
+#catalog .catalog-filters button[aria-pressed=true]{background:#525032;border-color:#525032}
+#sgrid.sgrid .catalog-card{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+#sgrid.sgrid .catalog-card .pim{background:transparent!important;aspect-ratio:4/5;isolation:isolate;border-radius:3px;overflow:hidden;cursor:zoom-in}
+#sgrid.sgrid .catalog-card .pim img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;object-position:center;padding:5%;filter:none;opacity:1;transform:none;transition:transform .28s ease,padding .22s ease;transform-origin:var(--photo-x,50%) var(--photo-y,50%)}
+#sgrid.sgrid .catalog-card .pim img.stk{max-width:none;max-height:none}
+#sgrid.sgrid .catalog-card .pinfo{padding:10px 0 0;margin-top:0}
+#sgrid.sgrid .catalog-card .pn{height:auto;min-height:2.55em}
+#sgrid.sgrid .catalog-card .pbuy{flex-direction:row;align-items:center;justify-content:space-between}
+#sgrid.sgrid .catalog-card .addb{display:grid;place-items:center;width:44px;height:44px;min-height:44px;flex:none;border:1px solid #998574;border-radius:50%;background:transparent;color:#673e45;padding:0;text-decoration:none}
+#sgrid.sgrid .catalog-card .addb:hover{background:#f0ddd7}
+#sgrid.sgrid .catalog-card .addb.on{background:#e4e6cd;color:#3e482c;border-color:#6a704b}
+#sgrid.sgrid .catalog-card .addb svg{width:19px;height:19px}
+@media (hover:hover) and (pointer:fine){#sgrid.sgrid .catalog-card .pim:hover img{padding:0;object-fit:cover;transform:scale(1.40)}}
+#scrapLoader .loader-copy{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);margin:0;display:block;width:max-content;max-width:calc(100% - 26px);font-family:"Santa Catarina",serif;font-size:clamp(13px,4vw,56px);font-weight:500;line-height:1.05;white-space:nowrap;text-align:center}
+#scrapLoader .loader-copy span{display:inline;font:inherit;color:#65613f}
+#scrapLoader .loader-percent{position:absolute;right:max(22px,env(safe-area-inset-right));bottom:max(19px,env(safe-area-inset-bottom));display:block;left:auto;top:auto;margin:0;font:400 clamp(49px,11vw,154px)/.95 "Santa Catarina",serif;letter-spacing:-.05em;color:#60343c}
+@media(max-width:640px){
+ #hdr .hr{gap:5px}
+ #hdr .account-link{font-size:11px;padding-inline:3px}
+ #hdr .cartbtn{min-width:38px;padding-inline:6px}
+ #hdr .currency-control select{min-width:52px;font-size:10px;padding:0 16px 0 5px}
+ #hdr .currency-control::after{right:6px;width:5px;height:5px}
+ #box .issue-spread{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 8px;gap:18px 15px}
+ #box .issue-piece{grid-column:auto;margin-top:0}
+ #box .issue-bookmarks{grid-column:1/-1;width:36%;justify-self:center}
+ #box .issue-piece img{max-height:210px}
+ #box .issue-stickers{margin-top:22px}
+ #box .issue-postcard{margin-top:20px}
+ #sgrid.sgrid .catalog-card .pn{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.band #band{animation:none;max-width:100%;overflow:hidden}#sgrid.sgrid .catalog-card .pim:hover img{transition:none;transform:none;object-fit:contain;padding:5%}}
+</style>
 </head><body>
 <a class="skip-main" href="#site-content">К содержанию</a>
 <div class="scrap-loader" id="scrapLoader" role="status" aria-label="Загружаем чари">
- <span class="loader-brand">чари / почтовый клуб</span>
- <div class="loader-copy"><p>Ещё чуть-чуть,</p><span id="loaderWords">и можно выдохнуть</span></div>
+ <p class="loader-copy">Ещё чуть-чуть, <span id="loaderWords">и можно выдохнуть</span></p>
  <span class="loader-percent" id="loaderPercent" aria-hidden="true">0%</span>
- <span class="loader-caption">маленькие радости уже близко</span>
 </div>
 <script>
 (function(){
@@ -977,10 +1046,9 @@ footer{background:var(--blue);color:#fff}
       <a href="#faq">Вопросы</a>
     </nav>
     <div class="hr">
-      <label class="currency-control"><span class="sr-only">Валюта отображения цен</span><select id="currencySelect" aria-label="Валюта отображения цен"><option>BYN</option><option disabled>RUB</option><option disabled>USD</option><option disabled>EUR</option></select></label>
       <a class="account-link" href="#account" aria-label="Личный кабинет">Кабинет</a>
-      <a class="pillbtn ghost" href="#apply">Оставить заявку</a>
       <a class="pillbtn cartbtn" href="#apply" aria-label="Корзина"><svg><use href="#i-bag"/></svg><span class="n" id="cartN"></span></a>
+      <label class="currency-control"><span class="sr-only">Валюта отображения цен</span><select id="currencySelect" aria-label="Валюта отображения цен"><option>BYN</option><option disabled>RUB</option><option disabled>USD</option><option disabled>EUR</option></select></label>
       <button class="iconbtn burger" id="menuBtn" aria-label="Меню"><svg><use href="#i-menu"/></svg></button>
     </div>
   </div>
@@ -1012,8 +1080,7 @@ footer{background:var(--blue);color:#fff}
       <div class="msg"><span class="scrap-eyebrow">почтовый клуб · Беларусь</span>
         <h1>Выдохни. <span>Тебе письмо</span></h1>
         <p class="t">Раз в месяц — конверт со стикерами и маленькими ритуалами, чтобы отложить телефон и побыть с собой.</p>
-        <div class="cta"><a class="go" href="#apply">Оставить заявку <svg aria-hidden="true"><use href="#i-arr"/></svg></a><a class="ln" href="#box">Что внутри</a></div>
-        <p class="hero-terms"><strong class="pr">25 BYN</strong> в месяц <span aria-hidden="true">·</span> заявка без оплаты</p>
+        <div class="cta"><a class="go" href="#apply">Оставить заявку <svg aria-hidden="true"><use href="#i-arr"/></svg></a><a class="ln hero-inside" href="#box"><span>Что внутри</span><svg aria-hidden="true"><use href="#i-arr"/></svg></a></div>
       </div>
       <div class="setcol"><img class="hero-tape" src="img/scrap-tape.webp" alt="" aria-hidden="true"><img class="hero-butterfly" src="img/scrap-butterfly.webp" alt="" aria-hidden="true"><span class="hero-note">маленькая пауза<br>в большом дне ♡</span>
         <div class="pixstar" aria-hidden="true"><i></i></div>
@@ -1036,9 +1103,6 @@ footer{background:var(--blue);color:#fff}
       <div class="issue-feature-intro" id="subscription">
         <span class="issue-feature-label">выпуск №01 · диджитал детокс</span>
         <h2 id="subscriptionTitle">В этом месяце</h2>
-        <p>Письмо, стикеры и другие бумажные находки для вечеров без спешки.</p>
-        <div class="issue-feature-action"><div class="pr">25 BYN <small>/ месяц</small></div><span class="clubBtn"></span></div>
-        <p class="issue-feature-note">Заявка бесплатная · доставка по Беларуси</p>
       </div>
       <ul class="issue-spread" aria-label="Что в конверте первого выпуска">
         <li class="issue-piece issue-stickers"><figure><a href="img/issue-detox-stickers.webp" target="_blank" rel="noopener" aria-label="Лист стикеров: рассмотреть в новой вкладке"><img src="img/issue-detox-stickers.webp" alt="Лист стикеров с персонажами чари" width="515" height="729" loading="lazy" decoding="async"></a><figcaption>лист стикеров</figcaption></figure></li>
@@ -1052,9 +1116,7 @@ footer{background:var(--blue);color:#fff}
 
   <section class="sec" id="catalog" aria-labelledby="catalogTitle">
     <div class="catalog-heading"><div class="wrap">
-      <span class="catalog-kicker">почтовый клуб чари</span>
-      <h2 id="catalogTitle">Лавка чари</h2>
-      <p>Стикеры, открытки и другие бумажные штуки по отдельности.</p>
+      <h2 id="catalogTitle">Каталог</h2>
     </div></div>
     <div class="wrap">
       <p id="currencyNote" hidden></p>
@@ -1081,10 +1143,10 @@ footer{background:var(--blue);color:#fff}
     <div class="wrap chatw">
       <div class="chathead">
         <h2>Спроси у чари</h2>
-        <p>Напиши свой вопрос или выбери подсказку — персонажи помогут разобраться. Не нашёл нужного? Пиши нам в <a href="https://www.instagram.com/chari.mail_club/" target="_blank" rel="noopener">Instagram</a>.</p>
+        <p>Про выпуск, доставку и заявку. Если вопрос личный, лучше написать нам в <a href="https://www.instagram.com/chari.mail_club/" target="_blank" rel="noopener">Instagram</a>.</p>
       </div>
       <div class="chat" aria-live="polite">
-        <div class="chattop"><div class="ava-stack"><img src="img/c-cat.webp" alt=""><img src="img/c-tree.webp" alt=""><img src="img/c-wizard.webp" alt=""></div><div><b>чари</b><span>помощник по вопросам о клубе</span></div></div>
+        <div class="chattop"><div class="ava-stack"><img src="img/c-cat.webp" alt=""></div><div><b>чари</b><span>ответы о почтовом клубе</span></div></div>
         <div class="chatlog" id="chatlog" role="log" aria-label="Переписка с чари"></div>
         <div class="chips" id="chips" role="group" aria-label="Вопросы"></div>
         <form class="chat-compose" id="chatForm">
@@ -1098,13 +1160,13 @@ footer{background:var(--blue);color:#fff}
   </section>
 
   <section class="final2" id="join">
-    <div class="f2stk" aria-hidden="true"><img class="fsk fsk0" src="img/scrap-flower.webp" alt="" draggable="false" style="left:4%;top:10%;--r:-10deg"><img class="fsk fsk1" src="img/chill/s15.webp" alt="" draggable="false" style="left:16%;top:70%;--r:8deg"><img class="fsk fsk2" src="img/chill/s07.webp" alt="" draggable="false" style="left:30%;top:2%;--r:-6deg"><img class="fsk fsk3" src="img/chill/s12.webp" alt="" draggable="false" style="left:2%;top:48%;--r:12deg"><img class="fsk fsk4" src="img/chill/s09.webp" alt="" draggable="false" style="left:82%;top:6%;--r:10deg"><img class="fsk fsk5" src="img/chill/s18.webp" alt="" draggable="false" style="left:86%;top:40%;--r:-12deg"><img class="fsk fsk6" src="img/chill/s16.webp" alt="" draggable="false" style="left:76%;top:70%;--r:6deg"><img class="fsk fsk7" src="img/chill/s08.webp" alt="" draggable="false" style="left:93%;top:76%;--r:-8deg"><img class="fsk fsk8" src="img/chill/s11.webp" alt="" draggable="false" style="left:60%;top:84%;--r:-4deg"><img class="fsk fsk9" src="img/chill/s05.webp" alt="" draggable="false" style="left:28%;top:82%;--r:9deg"><img class="fsk fsk10" src="img/chill/s13.webp" alt="" draggable="false" style="left:76%;top:16%;--r:14deg"><img class="fsk fsk11" src="img/chill/s03.webp" alt="" draggable="false" style="left:58%;top:4%;--r:-10deg"></div>
+    <div class="f2stk" aria-hidden="true"><img class="fsk fsk0" src="img/scrap-flower.webp" alt="" draggable="false" style="left:4%;top:10%;--r:-10deg"><img class="fsk fsk1" src="img/chill/s15.webp" alt="" draggable="false" style="left:16%;top:70%;--r:8deg"><img class="fsk fsk2" src="img/chill/s07.webp" alt="" draggable="false" style="left:30%;top:2%;--r:-6deg"><img class="fsk fsk3" src="img/chill/s12.webp" alt="" draggable="false" style="left:2%;top:48%;--r:12deg"><img class="fsk fsk4" src="img/chill/s09.webp" alt="" draggable="false" style="left:82%;top:6%;--r:10deg"><img class="fsk fsk5" src="img/chill/s18.webp" alt="" draggable="false" style="left:86%;top:40%;--r:-12deg"><img class="fsk fsk6" src="img/chill/s16.webp" alt="" draggable="false" style="left:76%;top:70%;--r:6deg"><img class="fsk fsk7" src="img/chill/s08.webp" alt="" draggable="false" style="left:93%;top:76%;--r:-8deg"><img class="fsk fsk8" src="img/chill/s11.webp" alt="" draggable="false" style="left:60%;top:84%;--r:-4deg"><img class="fsk fsk9" src="img/chill/s05.webp" alt="" draggable="false" style="left:28%;top:82%;--r:9deg"><img class="fsk fsk10" src="img/chill/s13.webp" alt="" draggable="false" style="left:76%;top:16%;--r:14deg"><img class="fsk fsk11" src="img/chill/s03.webp" alt="" draggable="false" style="left:58%;top:4%;--r:-10deg"><img class="fsk fsk-extra" src="img/scrap-butterfly.webp" alt="" draggable="false"></div>
     <div class="f2card">
       <img class="f2load" src="img/chill/s17.webp" alt="" aria-hidden="true">
-      <h2>Займи место в&nbsp;первом выпуске</h2>
-      <p>Конверт со стикерами и маленькими ритуалами — раз в месяц. Оставь заявку, и мы напишем первым.</p>
-      <ul class="f2perks"><li>без оплаты сейчас</li><li>+3 стикера первым</li></ul>
-      <a class="btn btn-pink f2btn" href="#apply">Оставить заявку бесплатно</a>
+      <h2>Займи место<br>в первом выпуске</h2>
+      <p class="f2-lead">Конверт со стикерами и маленькими ритуалами раз в месяц. Напишем, когда откроется запись.</p>
+      <a class="btn btn-pink f2btn" href="#apply">Оставить заявку</a>
+      <p class="f2-payment">Без оплаты сейчас</p>
 
     </div>
     <span class="f2hint" aria-hidden="true">стикеры можно потаскать ✦</span>
@@ -1223,8 +1285,8 @@ const FAQ=ChariAnswers.entries.map(x=>[x.q,x.a]);
 let cart=store.get('chari-cart2',[]).filter(id=>ALL.some(p=>p.id===id));
 
 const bw=['письма','стикеры','открытки','чари','календарики'];
-const one=bw.map(w=>`<b>${w}</b><i>✕</i>`).join('');
-$('#band').innerHTML=one+one+one+one;
+const one=bw.map(w=>`<b>${w}</b><i>✦</i>`).join('');
+$('#band').innerHTML=`<div class="band-group">${one+one}</div><div class="band-group">${one+one}</div>`;
 
 
 function clubBtn(){ const on=cart.includes(CLUB.id); return `<button type="button" class="btn ${on?'btn-lime':'btn-pink'}" data-add="${CLUB.id}" aria-pressed="${on}">${on?'<svg width="18" height="18"><use href="#i-check"/></svg>В корзине':'<svg width="18" height="18"><use href="#i-bag"/></svg>В корзину'}</button>`; }
@@ -1238,14 +1300,27 @@ function renderCatalog(){
   const count=$('#catalogCount'), caption=`${n} ${word}`;
   if(count.textContent!==caption)count.textContent=caption;
   $('#sgrid').innerHTML=items.map(x=>{const on=cart.includes(x.id);return `<article class="pi catalog-card${on?' on':''}">
-    <button class="pim" type="button" data-open="${x.id}" aria-label="Рассмотреть: ${x.n}" aria-haspopup="dialog"><img loading="lazy" decoding="async" class="${x.kind==='стикер'?'stk':'card'}" src="${IMG(x.img)}" alt=""><span class="catalog-more" aria-hidden="true">Подробнее ↗</span></button>
+    <button class="pim" type="button" data-open="${x.id}" aria-label="Рассмотреть: ${x.n}" aria-haspopup="dialog"><img loading="lazy" decoding="async" class="${x.kind==='стикер'?'stk':'card'}" src="${IMG(x.img)}" alt=""></button>
     <div class="pinfo"><span class="catalog-kind">${x.kind}</span><h3 class="pn">${x.n}</h3>
-    <div class="pbuy"><span class="pp">${x.p} BYN</span><button type="button" class="addb ${on?'on':''}" data-add="${x.id}" aria-pressed="${on}" aria-label="${on?'Убрать из корзины':'Добавить в корзину'}: ${x.n}">${on?'✓ В корзине':'В корзину'}</button></div></div></article>`}).join('');
+    <div class="pbuy"><span class="pp">${x.p} BYN</span><button type="button" class="addb ${on?'on':''}" data-add="${x.id}" aria-pressed="${on}" aria-label="${on?'Убрать из корзины':'Добавить в корзину'}: ${x.n}"><svg width="19" height="19" aria-hidden="true"><use href="#${on?'i-check':'i-bag'}"/></svg></button></div></div></article>`}).join('');
 }
 function render(){
   $$('.clubBtn').forEach(e=>e.innerHTML=clubBtn());
   renderCatalog();
 }
+const gridZoom=$('#sgrid');
+gridZoom.addEventListener('pointermove',event=>{
+  if(event.pointerType==='touch'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const target=event.target.closest('.pim[data-open]');if(!target)return;
+  const rect=target.getBoundingClientRect();if(!rect.width||!rect.height)return;
+  const percent=(relative,size)=>Math.max(0,Math.min(100,relative/size*100))+'%';
+  target.style.setProperty('--photo-x',percent(event.clientX-rect.left,rect.width));
+  target.style.setProperty('--photo-y',percent(event.clientY-rect.top,rect.height));
+});
+gridZoom.addEventListener('pointerout',event=>{
+  const target=event.target.closest('.pim[data-open]');
+  if(target&&!target.contains(event.relatedTarget)){target.style.removeProperty('--photo-x');target.style.removeProperty('--photo-y');}
+});
 $('.catalog-filters').addEventListener('click',event=>{
   const button=event.target.closest('button[data-category]');if(!button||catalogCategory===button.dataset.category)return;
   catalogCategory=button.dataset.category;
@@ -1278,8 +1353,8 @@ let lastFocus=null;
 function closeLayer(){ if(!$('#layer').innerHTML) return; $('#layer').innerHTML=''; document.body.classList.remove('lock'); lastFocus?.focus?.(); }
 $('#menuBtn').addEventListener('click',()=>{ lastFocus=document.activeElement;
   $('#layer').innerHTML=`<div class="sheet bg-wine" role="dialog" aria-modal="true" aria-label="Меню"><div class="top"><a class="logo" href="#home" data-close><svg class="word" viewBox="205 238 432 122" fill="currentColor"><use href="#word" x="205" y="238" width="432" height="122"/></svg></a><button class="iconbtn" data-close aria-label="Закрыть"><svg><use href="#i-x"/></svg></button></div>
-  <nav><a href="#box" data-close>Что в конверте</a><a href="#catalog" data-close>Каталог</a><a href="#faq" data-close>Вопросы</a><a href="#apply" data-close>Корзина${cart.length?' · '+cart.length:''}</a></nav>
-  <div class="bottom"><a class="btn btn-pink btn-block" href="#apply" data-close>Оставить заявку</a><a class="btn btn-ghost btn-block" href="https://www.instagram.com/chari.mail_club/" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#i-ig"/></svg>@chari.mail_club</a></div></div>`;
+  <nav><a href="#account" data-close>Кабинет</a><a href="#apply" data-close>Корзина${cart.length?' · '+cart.length:''}</a><a href="#box" data-close>Что в конверте</a><a href="#catalog" data-close>Каталог</a><a href="#faq" data-close>Вопросы</a></nav>
+  <div class="bottom"><a class="btn btn-ghost btn-block" href="https://www.instagram.com/chari.mail_club/" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#i-ig"/></svg>@chari.mail_club</a></div></div>`;
   document.body.classList.add('lock'); $('#layer .iconbtn').focus(); });
 
 const city=$('#city');
@@ -1380,7 +1455,7 @@ if(LIVE){ try{ navigator.sendBeacon('/api/track',new Blob([JSON.stringify({src:s
 
 /* FAQ: свободный ввод, известные ответы и безопасная передача команде. */
 (function(){
- const WHO=[['Котик','c-cat'],['Ёлочка','c-tree'],['Волшебник','c-wizard']];
+ const WHO=[['чари','c-cat']];
  const log=$('#chatlog'),chips=$('#chips'),form=$('#chatForm'),input=$('#chatQuestion'),send=$('#chatSend');
  let busy=false,turn=0;
  const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1400,7 +1475,7 @@ if(LIVE){ try{ navigator.sendBeacon('/api/track',new Blob([JSON.stringify({src:s
  chips.innerHTML=[0,2,3,4,5,6].map(i=>'<button class="chip" type="button" data-q="'+i+'">'+esc(FAQ[i][0])+'</button>').join('');
  chips.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)ask(FAQ[+b.dataset.q][0]);});
  form.addEventListener('submit',e=>{e.preventDefault();ask(input.value);});
- add('Привет! Я помогу с вопросами о чари: что в конверте, сколько стоит подписка, как оставить заявку и получить выпуск. Что хочешь узнать?');
+ add('Привет! Что хочешь узнать про чари?');
 })();
 /* стикеры в финальном блоке можно таскать */
 document.querySelectorAll('.fsk').forEach(el=>{let sx,sy,ox=0,oy=0;
