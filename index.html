@@ -1,10 +1,9 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="чари — почтовый клуб стикеров. Конверт со стикерами и маленькими ритуалами раз в месяц по Беларуси."><meta property="og:title" content="чари — почтовый клуб стикеров"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><title>чари — почтовый клуб стикеров</title>
+<link rel="preload" as="image" href="img/issue-detox-cover.webp" fetchpriority="high">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preload" as="image" href="img/set-frame.webp" imagesrcset="img/set-frame-800.webp 800w, img/set-frame.webp 1400w" imagesizes="(max-width:900px) 92vw, 640px" fetchpriority="high">
 
 <title>чари — почтовый клуб стикеров</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preload" as="image" href="img/set-frame.webp" imagesrcset="img/set-frame-800.webp 800w, img/set-frame.webp 1400w" imagesizes="(max-width:900px) 92vw, 640px" fetchpriority="high">
 
 <style>
 /* Стиль набора: винный лист с крестиком и лучами, зелёный конверт, постер с повторяющейся прописью, карточка с красной штриховкой, жирный курсив.
@@ -837,6 +836,7 @@ footer{background:var(--blue);color:#fff}
 <link rel="preload" as="font" href="fonts/geist-mono.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="scrapbook.css">
 </head><body>
+<a class="skip-main" href="#site-content">К содержанию</a>
 <div class="scrap-loader" id="scrapLoader" role="status" aria-label="Загружаем чари">
  <span class="loader-brand">чари / почтовый клуб</span>
  <div class="loader-copy"><p>Ещё чуть-чуть,</p><span id="loaderWords">и можно выдохнуть</span></div>
@@ -919,7 +919,7 @@ footer{background:var(--blue);color:#fff}
   </div>
 </header>
 
-<main>
+<main id="site-content" tabindex="-1">
 <section id="v-account" hidden class="account-view">
  <div class="wrap account-wrap"><span class="scrap-eyebrow">чари / личный кабинет</span><h1>Твоё место<br>в почтовом клубе</h1>
  <p class="muted account-intro">Заявки, любимый город и маленькие радости — в одном месте.</p>
@@ -945,13 +945,17 @@ footer{background:var(--blue);color:#fff}
       <div class="msg"><span class="scrap-eyebrow">почтовый клуб · Беларусь</span>
         <h1>Выдохни. <span>Тебе письмо</span></h1>
         <p class="t">Раз в месяц — конверт со стикерами и маленькими ритуалами, чтобы отложить телефон и побыть с собой.</p>
-        <div class="cta"><a class="go" href="#apply">Хочу конверт <svg><use href="#i-arr"/></svg></a><a class="ln" href="#box">Что внутри</a></div>
+        <div class="cta"><a class="go" href="#apply">Оставить заявку <svg aria-hidden="true"><use href="#i-arr"/></svg></a><a class="ln" href="#box">Что внутри</a></div>
+        <p class="hero-terms"><strong class="pr">25 BYN</strong> в месяц <span aria-hidden="true">·</span> заявка без оплаты</p>
       </div>
       <div class="setcol"><img class="hero-tape" src="img/scrap-tape.webp" alt="" aria-hidden="true"><img class="hero-butterfly" src="img/scrap-butterfly.webp" alt="" aria-hidden="true"><span class="hero-note">маленькая пауза<br>в большом дне ♡</span>
         <div class="pixstar" aria-hidden="true"><i></i></div>
         <img class="shp burst" src="img/sh-burst.webp" alt="" aria-hidden="true">
         <img class="shp mint" src="img/sh-mint.webp" alt="" aria-hidden="true">
-        <img class="set" src="img/set-frame.webp" srcset="img/set-frame-800.webp 800w, img/set-frame.webp 1400w" sizes="(max-width:900px) 92vw, 640px" width="1400" height="1482" fetchpriority="high" decoding="async" alt="Набор чари: письмо, лист стикеров, постер «диджитал детокс», судоку, карточка «21 день», стикеры и конверт">
+        <div class="issue-hero-art" role="group" aria-label="Макеты выпуска «Диджитал детокс»">
+          <img src="img/issue-detox-cover.webp" alt="Постер «Диджитал детокс»" width="618" height="864" class="set issue-hero-cover" fetchpriority="high" decoding="async">
+          <img src="img/issue-detox-stickers.webp" alt="Лист стикеров из выпуска" width="515" height="729" class="issue-hero-sheet" decoding="async">
+        </div>
         <img class="shp lime" src="img/sh-lime.webp" alt="" aria-hidden="true">
         <img class="shp ast" src="img/sh-ast.webp" alt="" aria-hidden="true">
       </div>
@@ -962,18 +966,14 @@ footer{background:var(--blue);color:#fff}
 
   <section class="sec bg-stone" id="box">
     <div class="wrap">
-      <div class="sh"><span class="tag">набор для отправки</span><h2>Что в конверте</h2><p class="muted">Каждый месяц — новый выпуск. Вот как выглядит первый.</p></div>
+      <div class="sh"><span class="tag">набор для отправки</span><h2>Что в конверте</h2><p class="muted">Каждый месяц — новый выпуск. Здесь можно рассмотреть макеты «Диджитал детокс».</p></div>
       <div class="inbox">
-        <div class="spread" id="spread">
-          <img class="pt env" src="img/p-env.webp" alt="Зелёный конверт" loading="lazy">
-          <img class="pt letter" src="img/p-letter.webp" alt="Письмо от чари" loading="lazy">
-          <img class="pt pposter" src="img/p-poster.webp" alt="Постер «диджитал детокс»" loading="lazy">
-          <img class="pt sheet" src="img/p-sheet.webp" alt="Лист стикеров" loading="lazy">
-          <img class="pt sudoku" src="img/p-sudoku.webp" alt="Карточка судоку" loading="lazy">
-          <img class="pt c21" src="img/p-21.webp" alt="Карточка «21 день»" loading="lazy">
-          <img class="pt cat" src="img/p-cat.webp" alt="Стикер котик с какао" loading="lazy">
-          <img class="pt tree" src="img/p-tree.webp" alt="Стикер ёлочка" loading="lazy">
-        </div>
+        <ul class="issue-gallery" aria-label="Рассмотреть макеты выпуска">
+          <li><figure><a href="img/issue-detox-stickers.webp" target="_blank" rel="noopener" aria-label="Лист стикеров: открыть изображение в новой вкладке"><img src="img/issue-detox-stickers.webp" alt="Лист со стикерами персонажей чари" width="515" height="729" loading="lazy" decoding="async"></a><figcaption>Лист стикеров</figcaption></figure></li>
+          <li><figure><a href="img/issue-detox-letter.webp" target="_blank" rel="noopener" aria-label="Письмо: открыть изображение в новой вкладке"><img src="img/issue-detox-letter.webp" alt="Письмо с сиреневой обложкой, луной и ветками" width="570" height="657" loading="lazy" decoding="async"></a><figcaption>Письмо</figcaption></figure></li>
+          <li><figure><a href="img/issue-detox-postcards.webp" target="_blank" rel="noopener" aria-label="Открытка: открыть изображение в новой вкладке"><img src="img/issue-detox-postcards.webp" alt="Квадратная открытка с синими цветами и надписью Be creative" width="460" height="460" loading="lazy" decoding="async"></a><figcaption>Открытка</figcaption></figure></li>
+          <li><figure><a href="img/issue-detox-bookmark.webp" target="_blank" rel="noopener" aria-label="Закладки: открыть изображение в новой вкладке"><img src="img/issue-detox-bookmark.webp" alt="Две закладки в тёмно-зелёной и сиреневой гамме" width="296" height="621" loading="lazy" decoding="async"></a><figcaption>Закладки</figcaption></figure></li>
+        </ul>
         <div class="coupon">
           <div class="top">
             <span class="tag">выпуск №01</span>
@@ -981,17 +981,15 @@ footer{background:var(--blue);color:#fff}
             <ul>
               <li>Лист виниловых стикеров</li>
               <li>Письмо от чари</li>
-              <li>Постер</li>
-              <li>Судоку</li>
-              <li>Карточка-челлендж «21 день»</li>
-              <li class="g">+3 стикера в подарок первым</li>
+              <li>Постер «Диджитал детокс»</li>
+              <li>Открытки и закладки</li>
             </ul>
           </div>
           <div class="cut"></div>
           <div class="bot">
-            <div class="pr">35 BYN <small>/ месяц</small></div>
+            <div class="pr">25 BYN <small>/ месяц</small></div>
             <span class="clubBtn"></span>
-            <p class="note">Доставка по Беларуси, оплата после запуска.</p>
+            <p class="note">Заявка бесплатная. Доставка по Беларуси; детали оплаты сообщим при запуске.</p>
           </div>
         </div>
       </div>
@@ -1132,13 +1130,13 @@ const IMG=n=>`img/${n}.webp`;
 const LIVE=location.protocol==='https:'&&!/claude|claudeusercontent|anthropic/.test(location.hostname);
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
-const CLUB={id:'club01',n:'Набор для отправки · выпуск №01',img:'flatlay',p:35,per:'месяц',club:1};
+const CLUB={id:'club01',n:'Набор для отправки · выпуск №01',img:'issue-detox-cover',p:25,per:'месяц',club:1};
 const ST=[
   ['k1','Котик с какао','c-cat',4,'стикер','Ворчит, но греется. Виниловый, не боится воды.'],
   ['k2','Ёлочка','c-tree',4,'стикер','Нарядился и недоволен. Виниловый стикер.'],
   ['k3','Волшебник','c-wizard',4,'стикер','Чародей с книжкой и котом в сумке.'],
-  ['k4','Лист стикеров №01','c-sheet',14,'стикерпак','Зимний лист из первого выпуска: 8 стикеров.'],
-  ['k5','Постер «Диджитал детокс»','c-detox',12,'постер A5','Напоминание отложить телефон. Плотная бумага.'],
+  ['k4','Лист стикеров №01','issue-detox-stickers',14,'стикерпак','Лист с персонажами из выпуска «Диджитал детокс».'],
+  ['k5','Постер «Диджитал детокс»','issue-detox-cover',12,'постер A5','Напоминание отложить телефон. Плотная бумага.'],
   ['k6','Судоку','c-sudoku',5,'карточка','Карточка с судоку на вечер без экрана.'],
   ['k7','«21 день»','c-21',5,'карточка-челлендж','Трекер привычки на 21 день.'],
   ['o1','Ворчун','c-grumpy',7,'открытка','Для тех, кто сегодня не в духе.'],
@@ -1168,11 +1166,11 @@ function blobSvg(i,col,cls){ return `<svg class="blob ${cls||''}" viewBox="0 0 1
 function render(){
   $$('.clubBtn').forEach(e=>e.innerHTML=clubBtn());
   const onC=cart.includes(CLUB.id);
-  const big=`<article class="pi big subscription-card"><span class="subscription-label">конверт месяца · подписка</span><div class="pim">${blobSvg(2,TINT['set-frame-800'],'b-big')}<img class="setimg" src="img/set-frame-800.webp" loading="lazy" alt="Набор для отправки"></div>
+  const big=`<article class="pi big subscription-card"><span class="subscription-label">конверт месяца · подписка</span><div class="pim">${blobSvg(2,TINT['set-frame-800'],'b-big')}<img src="img/issue-detox-cover.webp" alt="Постер из набора «Диджитал детокс»" width="618" height="864" class="setimg issue-catalog-cover" loading="lazy" decoding="async"></div>
     <div class="pinfo">
       <b class="pn">Набор для отправки</b>
-      <p class="pd">Подписка: каждый месяц лист стикеров, письмо, постер, судоку и карточка «21 день».</p>
-      <div class="pbuy"><span class="pp">35 BYN<small> / месяц</small></span><button type="button" class="addb ${onC?'on':''}" data-add="${CLUB.id}" aria-pressed="${onC}">${onC?'✓ В корзине':'В корзину'}</button></div>
+      <p class="pd">Подписка: каждый месяц лист стикеров, письмо и бумажные сюрпризы. Макеты выпуска — в разделе «Что в конверте».</p>
+      <div class="pbuy"><span class="pp">25 BYN<small> / месяц</small></span><button type="button" class="addb ${onC?'on':''}" data-add="${CLUB.id}" aria-pressed="${onC}">${onC?'✓ В корзине':'В корзину'}</button></div>
     </div></article>`;
   $('#sgrid').innerHTML=big+ST.map((x,i)=>{const on=cart.includes(x.id);return `<article class="pi${on?' on':''}">
     <div class="pim">${blobSvg(i+3,TINT[x.img]||BCOL[i%BCOL.length])}<img loading="lazy" class="${x.kind==='стикер'?'stk':'card'}" src="${IMG(x.img)}" alt="${x.n}">
@@ -1297,56 +1295,13 @@ function route(){
   $('#mbar').classList.toggle('on',v==='home'&&(scrollY>420||cart.length>0));
   if(v==='apply'){ $('#applyMain').hidden=false; $('#applyDone').hidden=true; }
   closeLayer(); $('.toast')?.remove();
-  if(anchor) requestAnimationFrame(()=>document.getElementById(anchor).scrollIntoView({behavior:'smooth'}));
+  if(h==='site-content') requestAnimationFrame(()=>$('#site-content').focus());
+  else if(anchor) requestAnimationFrame(()=>document.getElementById(anchor).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
   else scrollTo(0,0);
 }
 addEventListener('hashchange',route);
 upd(); route();
 if(LIVE){ try{ navigator.sendBeacon('/api/track',new Blob([JSON.stringify({src:src()})],{type:'application/json'})); }catch(e){} }
-
-/* края картинки рассыпаются пикселями при наведении (без сборки обратно) */
-(function(){
-  const sp=document.getElementById('spread'); if(!sp||matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  const cv=document.createElement('canvas'); cv.className='pcv'; sp.appendChild(cv);
-  const ctx=cv.getContext('2d'); let parts=[], raf=0, dpr=Math.min(2,devicePixelRatio||1);
-  const cache=new Map();
-  function size(){ const r=sp.getBoundingClientRect(); cv.width=(r.width+120)*dpr; cv.height=(r.height+120)*dpr; }
-  size(); addEventListener('resize',size);
-  function edges(img){
-    if(cache.has(img)) return cache.get(img);
-    const B=14, w=Math.max(8,Math.round(img.naturalWidth/B)), h=Math.max(8,Math.round(img.naturalHeight/B));
-    const c=document.createElement('canvas'); c.width=w; c.height=h; const x=c.getContext('2d'); x.drawImage(img,0,0,w,h);
-    let d; try{ d=x.getImageData(0,0,w,h).data; }catch(e){ d=null; }
-    const out=[]; const op=(i,j)=>i>=0&&j>=0&&i<w&&j<h&&(!d||d[(j*w+i)*4+3]>200);
-    for(let j=0;j<h;j++)for(let i=0;i<w;i++){
-      if(!op(i,j)) continue;
-      const edge=!op(i-1,j)||!op(i+1,j)||!op(i,j-1)||!op(i,j+1)||!op(i-2,j)||!op(i+2,j)||!op(i,j-2)||!op(i,j+2);
-      if(!edge) continue;
-      const k=(j*w+i)*4; const col=d?`rgb(${d[k]},${d[k+1]},${d[k+2]})`:['#0090FF','#D4FF00','#FF0A8C'][(i+j)%3];
-      out.push({u:(i+.5)/w,v:(j+.5)/h,col});
-    }
-    cache.set(img,out); return out;
-  }
-  function burst(img){
-    const pts=edges(img); if(!pts.length) return;
-    const sr=sp.getBoundingClientRect(), r=img.getBoundingClientRect();
-    const cx=r.left+r.width/2, cy=r.top+r.height/2, s=Math.max(4,r.width/Math.max(8,Math.round(img.naturalWidth/14)));
-    const n=Math.min(pts.length,90);
-    for(let q=0;q<n;q++){
-      const p=pts[(Math.random()*pts.length)|0];
-      const x=r.left+p.u*r.width, y=r.top+p.v*r.height, ang=Math.atan2(y-cy,x-cx)+(Math.random()-.5)*.6, sp2=.6+Math.random()*1.8;
-      parts.push({x:x-sr.left+60,y:y-sr.top+60,vx:Math.cos(ang)*sp2,vy:Math.sin(ang)*sp2-.3,s:s*(.6+Math.random()*.5),a:1,col:p.col,life:0,max:40+Math.random()*30});
-    }
-    if(!raf) raf=requestAnimationFrame(tick);
-  }
-  function tick(){
-    ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,cv.width,cv.height);
-    parts=parts.filter(p=>p.life<p.max);
-    for(const p of parts){ p.life++; p.x+=p.vx; p.y+=p.vy; p.vy+=.03; p.a=1-p.life/p.max; ctx.globalAlpha=p.a; ctx.fillStyle=p.col; ctx.fillRect(Math.round(p.x),Math.round(p.y),p.s,p.s); }
-    ctx.globalAlpha=1; raf=parts.length?requestAnimationFrame(tick):0;
-  }
-  sp.querySelectorAll('.pt').forEach(img=>img.addEventListener('pointerenter',()=>{ if(img.complete) burst(img); }));
-})();
 
 /* FAQ: свободный ввод, известные ответы и безопасная передача команде. */
 (function(){

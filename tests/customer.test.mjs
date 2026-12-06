@@ -9,7 +9,7 @@ test('questions choose the specific topic rather than generic price words',()=>{
  ['Сколько стоит доставка?',/тарифы/],
  ['Можно отменить подписку?',/передумать/],
  ['Можно конверт в подарок?',/Это подарок/],
- ['Сколько стоит подписка?',/35 BYN/],
+ ['Сколько стоит подписка?',/25 BYN/],
  ['Какой размер стикеров?',/не опубликованы/],
  ['Когда запуск?',/не объявлена/],
  ['Хочу удалить мои данные',/удаления/],
@@ -17,7 +17,7 @@ test('questions choose the specific topic rather than generic price words',()=>{
  ['Как изменить город?',/номер заявки/],
  ['Есть промокод?',/не объявлены/],
  ['Привет',/Привет/],
- ['Сколько стоит подписка? Куда доставляете?',/35 BYN[\s\S]*Беларуси/],
+ ['Сколько стоит подписка? Куда доставляете?',/25 BYN[\s\S]*Беларуси/],
  ['неизвестная абракадабра',/нет точного ответа/],
  ['<img src=x onerror=alert(1)>',/нет точного ответа/]
  ];
@@ -35,7 +35,7 @@ test('NBRB currency conversion handles RUB units of 100 and rejects invalid rate
 test('server prices override stale or manipulated browser cart values',async()=>{
  const {orderItems}=await import('../api/_catalog.js');
  assert.deepEqual(orderItems([{id:'club01',p:50,n:'old'},{id:'k1',p:0},{id:'k1'},{id:'unknown',p:-1}]),[
-  {id:'club01',n:'Набор для отправки · выпуск №01',p:35},{id:'k1',n:'Котик с какао',p:4}
+  {id:'club01',n:'Набор для отправки · выпуск №01',p:25},{id:'k1',n:'Котик с какао',p:4}
  ]);
  assert.deepEqual(orderItems(null),[]);
 });
