@@ -139,3 +139,82 @@
  .field-word{width:44%;left:44%;bottom:11px}
 }
 @media(prefers-reduced-motion:reduce){.field-video,.field-video-toggle{display:none!important}}
+
+/* Transparent navigation, postcard-style action, and a quiet cookie card. */
+#hdr,#hdr.scrolled{background:none;box-shadow:none;border:0;backdrop-filter:none;color:#fff7e8}
+#hdr.scrolled{background:#fffaefd9;color:#35293b;box-shadow:0 1px 0 #3f324324;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#hdr .wrap{gap:clamp(7px,1.3vw,20px)}
+#hdr nav.main{gap:clamp(6px,1vw,14px)}
+#hdr nav.main a{display:inline-flex;align-items:center;min-height:42px;padding:0 clamp(11px,1.15vw,18px);border:1px solid #392e3c66;border-radius:999px;color:#332637;background:#CCC3D1}
+#hdr nav.main a:nth-child(2){background:#C1BC77;color:#333321}
+#hdr nav.main a:nth-child(3){background:#F7DDD5;color:#4b332e}
+#hdr nav.main a::after{content:none}
+#hdr nav.main a:hover{filter:brightness(.93)}
+#hdr .account-link{gap:7px;min-height:44px;text-decoration:none}
+#hdr .account-link svg{width:26px;height:26px}
+#hdr .pillbtn.cartbtn{min-width:44px;width:44px;height:44px;margin:0;padding:0;background:transparent;color:inherit;box-shadow:none;border-radius:50%;border:1px solid currentColor}
+#hdr .pillbtn.cartbtn:hover{background:#b3a5bb55;color:inherit}
+#hdr .currency-control select{color:inherit}
+#hdr .iconbtn.burger{min-width:42px;width:42px;min-height:42px;height:42px}
+#hdr .wrap>.burger svg{width:21px;height:21px}
+#hdr:not(.scrolled) :is(.account-link,.pillbtn.cartbtn,.currency-control,.burger):focus-within{outline-color:#FFF8E8}
+.field-hero{padding-top:0}
+.field-inner{padding-top:calc(var(--field-nav) + env(safe-area-inset-top,0px) + clamp(20px,3vw,44px));min-height:max(var(--field-min),calc(100vh - var(--field-band)));min-height:max(var(--field-min),calc(100svh - var(--field-band)))}
+.field-scene::after{background:linear-gradient(180deg,#172315bf 0%,#26302353 70px,transparent 174px,transparent 68%,#23312136)}
+.field-word{inset-inline:auto;right:var(--field-inset);margin:0;bottom:clamp(18px,4.2vh,45px);width:clamp(116px,25vw,390px)}
+.field-video-toggle{right:auto;left:var(--field-inset);bottom:clamp(10px,2vw,25px)}
+.field-cta{padding:5px 5px 5px 15px;min-height:44px;gap:14px;border:1px solid #65613F;border-radius:999px;background:#C1BC77;color:#393719}
+.field-cta:hover{background:#d0cc8f;color:#393719}
+.field-cta-icon{width:32px;height:32px;display:grid;place-items:center;flex:none;border-radius:50%;background:#65613F;color:#fff8e6}
+.field-cta-icon svg{width:16px;height:16px}
+.cookie-note{position:fixed;z-index:57;right:max(15px,env(safe-area-inset-right,0px));bottom:calc(var(--field-band) + 10px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:13px;width:max-content;max-width:calc(100vw - 30px);box-sizing:border-box;padding:12px 13px;background:#fffdf9;color:#252029;border:1px solid #342936;border-radius:13px;box-shadow:2px 3px 0 #30252e33;font:500 11px/1.43 "Geist Mono",monospace}
+.cookie-copy{max-width:202px}
+.cookie-copy strong{display:block;font-size:12px;margin-bottom:2px}
+.cookie-actions{display:flex;gap:6px;flex-shrink:0}
+.cookie-actions button{min-height:36px;border:1px solid #342936;border-radius:999px;padding:3px 9px;font:550 10px/1.2 "Geist Mono",monospace;background:#fffdf9}
+.cookie-actions button[data-analytics="yes"]{background:#342936;color:#fffdf9}
+.cookie-actions button:hover{box-shadow:inset 0 0 0 1px currentColor}
+.footer-cookie{text-decoration:underline;text-underline-offset:3px}
+body:has(.cookie-note:not([hidden])) .field-word{translate:0 -78px}
+@media(max-width:980px){
+ #hdr .wrap{gap:10px}
+ #hdr .logo{margin-right:auto}
+ #hdr .hr{margin-left:0}
+}
+@media(max-width:650px){
+ #hdr .wrap{gap:5px}
+ #hdr .hr{gap:4px}
+ #hdr .account-link{width:42px}
+ #hdr .pillbtn.cartbtn{width:40px;min-width:40px;height:40px;min-height:40px}
+ #hdr .iconbtn.burger{min-width:36px;width:36px}
+ .field-inner{padding-top:calc(var(--field-nav) + env(safe-area-inset-top,0px) + 18px)}
+ .field-word{right:16px;bottom:18px;width:clamp(115px,35vw,260px)}
+ .cookie-note{padding:10px 11px;gap:7px;flex-wrap:wrap;width:min(380px,calc(100vw - 28px));right:14px;border-radius:11px}
+ .cookie-copy{max-width:none}
+ .cookie-actions button{min-height:34px}
+ body:has(.cookie-note:not([hidden])) .field-word{translate:0 -107px}
+}
+@media(max-width:650px) and (max-height:675px){.field-inner{padding-top:calc(var(--field-nav) + env(safe-area-inset-top,0px) + 12px)}}
+@media(min-width:651px) and (max-height:640px){.field-inner{padding-top:calc(var(--field-nav) + env(safe-area-inset-top,0px) + 14px)}}
+@media(max-width:650px) and (orientation:landscape) and (max-height:480px){
+ .field-word{left:auto;width:27%;bottom:11px}
+ .field-inner{padding-bottom:10px}
+ .cookie-note{flex-wrap:nowrap;width:auto;max-width:55vw;gap:6px}
+ .cookie-copy{max-width:135px;font-size:10px}
+ .cookie-actions{flex-direction:column;gap:3px}
+ .cookie-actions button{min-height:25px;padding:3px 6px}
+}
+@media(max-width:980px) and (orientation:landscape) and (max-height:480px){
+ .cookie-note{width:min(330px,49vw);max-width:49vw;flex-wrap:wrap;padding:6px 8px;gap:4px}
+ .cookie-copy{max-width:none;font-size:10px}
+ .cookie-actions{flex-direction:row;gap:4px}
+ .cookie-actions button{min-height:26px;padding:2px 6px}
+ body:has(.cookie-note:not([hidden])) .field-word{translate:0 -93px}
+}
+.field-kicker{text-transform:none;letter-spacing:0;font:650 clamp(13px,1.22vw,17px)/1.2 'Geist Mono',monospace}
+.field-card h1{font-size:clamp(48px,4.65vw,76px);-webkit-text-stroke:.38px currentColor;paint-order:stroke fill}
+.field-cta{width:100%;justify-content:center;padding:8px 14px;text-align:center;min-height:44px}
+@media(max-width:650px){.field-card h1{font-size:clamp(47px,12.05vw,62px)}}
+@media(max-width:650px) and (max-height:675px){.field-card h1{font-size:clamp(37px,10.05vw,49px)}}
+@media(min-width:651px) and (max-height:640px){.field-card h1{font-size:clamp(36px,min(4.5vw,9.3vh),58px)}}
+@media(max-width:650px) and (orientation:landscape) and (max-height:480px){.field-card h1{font-size:clamp(31px,5.6vw,36px)}}

@@ -1081,6 +1081,10 @@ footer{background:var(--blue);color:#fff}
 @media(prefers-reduced-motion:reduce){#sgrid.sgrid .catalog-card .pim:hover img{transition:none;transform:none;object-fit:contain;padding:10%}}
 </style>
 <link rel="stylesheet" href="field-hero.css">
+<script id="chari-entry-position">
+if ('scrollRestoration' in history) history.scrollRestoration='manual';
+if(location.hash==='#box') history.replaceState(history.state,'',location.pathname+location.search);
+</script>
 </head><body>
 <a class="skip-main" href="#site-content">К содержанию</a>
 <div class="scrap-loader" id="scrapLoader" role="status" aria-label="Загружаем чари">
@@ -1144,7 +1148,7 @@ footer{background:var(--blue);color:#fff}
 
 <!-- Coolicons v4.1 SVG by Kryston Schwarze, CC BY 4.0: https://github.com/krystonschwarze/coolicons/tree/v4.1 (colors adapted) -->
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><symbol id="ci-user" viewBox="0 0 24 24" fill="none"><g>
-<path d="M19 21C19 17.134 15.866 14 12 14C8.13401 14 5 17.134 5 21M12 11C9.79086 11 8 9.20914 8 7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7C16 9.20914 14.2091 11 12 11Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.2166 19.3323C15.9349 17.9008 14.0727 17 12 17C9.92734 17 8.06492 17.9008 6.7832 19.3323M12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12C21 16.9706 16.9706 21 12 21ZM12 14C10.3431 14 9 12.6569 9 11C9 9.34315 10.3431 8 12 8C13.6569 8 15 9.34315 15 11C15 12.6569 13.6569 14 12 14Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </g></symbol><symbol id="ci-bag" viewBox="0 0 24 24" fill="none"><g>
 <path d="M8 8H6.77734C5.47772 8 4.82845 8 4.36621 8.26514C3.96058 8.49781 3.64877 8.86535 3.48595 9.30371C3.30053 9.80294 3.40726 10.4433 3.62065 11.7237L3.62109 11.7261L4.55443 17.3261C4.71276 18.276 4.79244 18.7512 5.02947 19.1077C5.23841 19.4219 5.5317 19.6703 5.87598 19.8247C6.26653 19.9999 6.74787 20 7.71094 20H16.2893C17.2524 20 17.7334 19.9999 18.124 19.8247C18.4682 19.6703 18.7618 19.4219 18.9707 19.1077C19.2077 18.7512 19.287 18.276 19.4453 17.3261L20.3786 11.7261L20.3796 11.7222C20.5928 10.4428 20.6995 9.80274 20.5141 9.30371C20.3513 8.86535 20.0402 8.49781 19.6346 8.26514C19.1724 8 18.522 8 17.2224 8H16M8 8H16M8 8C8 5.79086 9.79086 4 12 4C14.2091 4 16 5.79086 16 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </g></symbol><symbol id="ci-chevron" viewBox="0 0 24 24" fill="none"><g>
@@ -1163,6 +1167,7 @@ footer{background:var(--blue);color:#fff}
 </g></symbol></svg>
 <header id="hdr">
   <div class="wrap">
+    <button class="iconbtn burger" id="menuBtn" aria-label="Меню"><svg aria-hidden="true"><use href="#ci-menu"/></svg></button>
     <a class="logo" href="#home" aria-label="чари — на главную">
 
       <svg class="word" viewBox="205 238 432 122" fill="currentColor" aria-hidden="true"><use href="#word" x="205" y="238" width="432" height="122"/></svg>
@@ -1173,10 +1178,9 @@ footer{background:var(--blue);color:#fff}
       <a href="#faq">Вопросы</a>
     </nav>
     <div class="hr">
-      <a class="account-link" href="#account" aria-label="Личный кабинет"><svg aria-hidden="true"><use href="#ci-user"/></svg><span>Кабинет</span></a>
-      <a class="pillbtn cartbtn" href="#apply" aria-label="Корзина"><svg aria-hidden="true"><use href="#ci-bag"/></svg><span class="n" id="cartN"></span></a>
       <label class="currency-control"><span class="sr-only">Валюта отображения цен</span><select id="currencySelect" aria-label="Валюта отображения цен"><option>BYN</option><option disabled>RUB</option><option disabled>USD</option><option disabled>EUR</option></select><svg class="currency-chevron" aria-hidden="true"><use href="#ci-chevron"/></svg></label>
-      <button class="iconbtn burger" id="menuBtn" aria-label="Меню"><svg aria-hidden="true"><use href="#ci-menu"/></svg></button>
+      <a class="pillbtn cartbtn" href="#apply" aria-label="Корзина"><svg aria-hidden="true"><use href="#ci-bag"/></svg><span class="n" id="cartN"></span></a>
+      <a class="account-link" href="#account" aria-label="Личный кабинет"><svg aria-hidden="true"><use href="#ci-user"/></svg><span>Кабинет</span></a>
     </div>
   </div>
 </header>
@@ -1207,16 +1211,10 @@ footer{background:var(--blue);color:#fff}
       <button class="field-video-toggle" type="button" aria-label="Поставить фон на паузу" hidden><svg aria-hidden="true"><use href="#ci-pause"/></svg></button>
       <div class="field-inner">
         <div class="field-card">
-          <p class="field-kicker">Почтовый клуб CHARI</p>
+          <p class="field-kicker">Выпуск №1 уже доступен</p>
           <h1 id="field-title">Письмо<br>в твой ящик.</h1>
           <p class="field-copy">Раз в месяц отправляем по Беларуси конверт с письмом, открытками и стикерами.</p>
-          <a class="field-cta" href="#box">Смотреть выпуск <svg aria-hidden="true"><use href="#ci-arrow"/></svg></a>
-        </div>
-        <div class="field-stickers" aria-hidden="true">
-          <img class="field-sticker field-sticker-1" src="img/chari-field-sticker-1.webp" width="480" height="439" alt="" decoding="async">
-          <img class="field-sticker field-sticker-2" src="img/chari-field-sticker-2.webp" width="260" height="186" alt="" decoding="async">
-          <img class="field-sticker field-sticker-3" src="img/chari-field-sticker-3.webp" width="238" height="260" alt="" decoding="async">
-          <img class="field-sticker field-sticker-4" src="img/chari-field-sticker-4.webp" width="230" height="260" alt="" decoding="async">
+          <a class="field-cta" href="#apply" data-field-subscribe>Оформить подписку</a>
         </div>
         <svg class="field-word" viewBox="205 238 432 122" fill="currentColor" aria-hidden="true" focusable="false"><use href="#word" x="205" y="238" width="432" height="122"/></svg>
       </div>
@@ -1224,22 +1222,6 @@ footer{background:var(--blue);color:#fff}
   </section>
 
   <div class="band" aria-hidden="true"><div class="tr" id="band"></div></div>
-
-  <section class="issue-feature" id="box" aria-labelledby="subscriptionTitle">
-    <div class="wrap">
-      <div class="issue-feature-intro" id="subscription">
-        <span class="issue-feature-label">выпуск №01 · диджитал детокс</span>
-        <h2 id="subscriptionTitle">В этом месяце</h2>
-      </div>
-      <ul class="issue-spread" aria-label="Что в конверте первого выпуска">
-        <li class="issue-piece issue-stickers"><figure><a href="img/issue-detox-stickers.webp" target="_blank" rel="noopener" aria-label="Лист стикеров: рассмотреть в новой вкладке"><img src="img/issue-detox-stickers.webp" alt="Лист стикеров с персонажами чари" width="515" height="729" loading="lazy" decoding="async"></a><figcaption>лист стикеров</figcaption></figure></li>
-        <li class="issue-piece issue-letter"><figure><a href="img/issue-detox-letter.webp" target="_blank" rel="noopener" aria-label="Письмо: рассмотреть в новой вкладке"><img src="img/issue-detox-letter.webp" alt="Сиреневое письмо с луной и ветками" width="570" height="657" loading="lazy" decoding="async"></a><figcaption>письмо от чари</figcaption></figure></li>
-        <li class="issue-piece issue-poster"><figure><a href="img/issue-detox-cover.webp" target="_blank" rel="noopener" aria-label="Постер: рассмотреть в новой вкладке"><img src="img/issue-detox-cover.webp" alt="Постер «Диджитал детокс» с иллюстрациями" width="618" height="864" loading="lazy" decoding="async"></a><figcaption>постер</figcaption></figure></li>
-        <li class="issue-piece issue-postcard"><figure><a href="img/issue-detox-postcards.webp" target="_blank" rel="noopener" aria-label="Открытка: рассмотреть в новой вкладке"><img src="img/issue-detox-postcards.webp" alt="Открытка с синими цветами и надписью Be creative" width="460" height="460" loading="lazy" decoding="async"></a><figcaption>открытка</figcaption></figure></li>
-        <li class="issue-piece issue-bookmarks"><figure><a href="img/issue-detox-bookmark.webp" target="_blank" rel="noopener" aria-label="Закладки: рассмотреть в новой вкладке"><img src="img/issue-detox-bookmark.webp" alt="Две закладки в тёмно-зелёной и сиреневой гамме" width="296" height="621" loading="lazy" decoding="async"></a><figcaption>закладки</figcaption></figure></li>
-      </ul>
-    </div>
-  </section>
 
   <section class="sec" id="catalog" aria-labelledby="catalogTitle">
     <div class="catalog-heading"><div class="wrap">
@@ -1257,6 +1239,22 @@ footer{background:var(--blue);color:#fff}
         <p id="catalogCount" role="status" aria-atomic="true"></p>
       </div>
       <div id="stickers"><div class="sgrid" id="sgrid"></div></div>
+    </div>
+  </section>
+
+  <section class="issue-feature" id="box" aria-labelledby="subscriptionTitle">
+    <div class="wrap">
+      <div class="issue-feature-intro" id="subscription">
+        <span class="issue-feature-label">выпуск №01 · диджитал детокс</span>
+        <h2 id="subscriptionTitle">В этом месяце</h2>
+      </div>
+      <ul class="issue-spread" aria-label="Что в конверте первого выпуска">
+        <li class="issue-piece issue-stickers"><figure><a href="img/issue-detox-stickers.webp" target="_blank" rel="noopener" aria-label="Лист стикеров: рассмотреть в новой вкладке"><img src="img/issue-detox-stickers.webp" alt="Лист стикеров с персонажами чари" width="515" height="729" loading="lazy" decoding="async"></a><figcaption>лист стикеров</figcaption></figure></li>
+        <li class="issue-piece issue-letter"><figure><a href="img/issue-detox-letter.webp" target="_blank" rel="noopener" aria-label="Письмо: рассмотреть в новой вкладке"><img src="img/issue-detox-letter.webp" alt="Сиреневое письмо с луной и ветками" width="570" height="657" loading="lazy" decoding="async"></a><figcaption>письмо от чари</figcaption></figure></li>
+        <li class="issue-piece issue-poster"><figure><a href="img/issue-detox-cover.webp" target="_blank" rel="noopener" aria-label="Постер: рассмотреть в новой вкладке"><img src="img/issue-detox-cover.webp" alt="Постер «Диджитал детокс» с иллюстрациями" width="618" height="864" loading="lazy" decoding="async"></a><figcaption>постер</figcaption></figure></li>
+        <li class="issue-piece issue-postcard"><figure><a href="img/issue-detox-postcards.webp" target="_blank" rel="noopener" aria-label="Открытка: рассмотреть в новой вкладке"><img src="img/issue-detox-postcards.webp" alt="Открытка с синими цветами и надписью Be creative" width="460" height="460" loading="lazy" decoding="async"></a><figcaption>открытка</figcaption></figure></li>
+        <li class="issue-piece issue-bookmarks"><figure><a href="img/issue-detox-bookmark.webp" target="_blank" rel="noopener" aria-label="Закладки: рассмотреть в новой вкладке"><img src="img/issue-detox-bookmark.webp" alt="Две закладки в тёмно-зелёной и сиреневой гамме" width="296" height="621" loading="lazy" decoding="async"></a><figcaption>закладки</figcaption></figure></li>
+      </ul>
     </div>
   </section>
 
@@ -1396,10 +1394,18 @@ footer{background:var(--blue);color:#fff}
   <div class="wrap fwrap">
     <a class="logo" href="#home" aria-label="чари"><svg class="word" viewBox="205 238 432 122" fill="currentColor"><use href="#word" x="205" y="238" width="432" height="122"/></svg></a>
     <span>делаем повседневность теплее ♡</span>
-    <div class="links"><a class="ig" href="https://www.instagram.com/chari.mail_club/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>@chari.mail_club</a><a href="#faq">Вопросы</a><a href="admin.html">Вход для команды</a></div>
+    <div class="links"><a class="ig" href="https://www.instagram.com/chari.mail_club/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>@chari.mail_club</a><a href="#faq">Вопросы</a><a href="admin.html">Вход для команды</a><button type="button" class="footer-cookie" id="cookiePreferences">Настройки cookie</button></div>
   </div>
 </footer>
 <div id="layer"></div>
+<aside class="cookie-note" id="cookieNote" aria-labelledby="cookieHeading" hidden>
+  <div class="cookie-copy"><strong id="cookieHeading">Настройки cookie</strong><p>Корзину запоминаем всегда. Аналитику включим только с твоего согласия.</p></div>
+  <div class="cookie-actions">
+    <button type="button" data-analytics="no">Только нужные</button>
+    <button type="button" data-analytics="yes">Разрешить аналитику</button>
+  </div>
+</aside>
+
 
 <script src="answers.js"></script>
 <script>
@@ -1620,8 +1626,25 @@ function route(){
   else scrollTo(0,0);
 }
 addEventListener('hashchange',route);
+document.querySelector('[data-field-subscribe]').addEventListener('click',()=>{
+ if(!cart.includes(CLUB.id)){cart.push(CLUB.id);upd();}
+});
 upd(); route();
-if(LIVE){ try{ navigator.sendBeacon('/api/track',new Blob([JSON.stringify({src:src()})],{type:'application/json'})); }catch(e){} }
+(() => {
+ const key='chari-analytics-choice-v1', note=$('#cookieNote'), prefs=$('#cookiePreferences');
+ let choice=store.get(key,null), tracked=false;
+ function track(){
+  if(!LIVE||tracked||choice!=='yes')return;
+  try { tracked=navigator.sendBeacon('/api/track',new Blob([JSON.stringify({src:src()})],{type:'application/json'})); }catch(e){}
+ }
+ note.hidden=choice==='yes'||choice==='no';
+ if(choice==='yes')track();
+ prefs.addEventListener('click',()=>{note.hidden=false;note.querySelector('button').focus({preventScroll:true});});
+ note.addEventListener('click',e=>{
+  const button=e.target.closest('button[data-analytics]'); if(!button)return;
+  choice=button.dataset.analytics;store.set(key,choice);note.hidden=true;track();
+ });
+})();
 
 /* FAQ: свободный ввод, известные ответы и безопасная передача команде. */
 (function(){
