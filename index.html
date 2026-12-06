@@ -1080,7 +1080,7 @@ footer{background:var(--blue);color:#fff}
 }
 @media(prefers-reduced-motion:reduce){#sgrid.sgrid .catalog-card .pim:hover img{transition:none;transform:none;object-fit:contain;padding:10%}}
 </style>
-<link rel="stylesheet" href="field-hero.css?v=chari-catalog-warm-paper">
+<link rel="stylesheet" href="field-hero.css?v=chari-full-card">
 <script id="chari-entry-position">
 if ('scrollRestoration' in history) history.scrollRestoration='manual';
 if(location.hash==='#box') history.replaceState(history.state,'',location.pathname+location.search);
@@ -1438,7 +1438,7 @@ function productTone(id){const [bg,ink]=PRODUCT_TONES[id]||['#d8c8db','#523a58']
 const CATALOG_FEATURED=['o1','k6','o2'];
 function renderCatalog(){
   const items=CATALOG_FEATURED.map(id=>ST.find(item=>item.id===id)).filter(Boolean);
-  $('#sgrid').innerHTML=items.map(x=>`<article class="pi catalog-card">
+  $('#sgrid').innerHTML=items.map(x=>`<article class="pi catalog-card" style="${productTone(x.id)}">
     <button class="catalog-tile" type="button" data-open="${x.id}" aria-haspopup="dialog" aria-labelledby="product-name-${x.id}" aria-describedby="product-price-${x.id}">
       <span class="pim"><img loading="lazy" decoding="async" class="card" src="${IMG(x.img)}" alt=""></span>
       <span class="pinfo"><span class="pn" id="product-name-${x.id}">${x.n}</span><span class="pp" id="product-price-${x.id}">${x.p} BYN</span></span>
