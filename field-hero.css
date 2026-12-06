@@ -664,19 +664,6 @@ body,button,input,select,textarea{font-family:var(--f)}
 }
 #join .f2card .f2btn:hover{background:#383822;color:#fff}
 
-/* Snow sits on the existing paper edge and button corners, not on the copy. */
-#box .issue-snow-rim{position:absolute;inset:0 auto auto 0;width:100%;height:var(--issue-tear);z-index:1;pointer-events:none;fill:#fffdf6;filter:drop-shadow(0 1px 1px #575d8730)}
-#v-home :is(.field-cta,.catalog-cta,.issue-subscribe){position:relative}
-#v-home :is(.field-cta,.catalog-cta,.issue-subscribe)::after{
- content:"";position:absolute;left:2px;right:2px;top:-8px;height:14px;pointer-events:none;z-index:1;
- background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2262%22%20height%3D%2214%22%20viewBox%3D%220%200%2062%2014%22%3E%3Cpath%20fill%3D%22%23f9fcff%22%20stroke%3D%22%23d7e2eb%22%20stroke-width%3D%22.55%22%20d%3D%22M1%209C3%206%206%207%209%207C10%204%2015%203%2019%205C22%201%2027%201%2031%204C35%202%2041%203%2045%207C51%206%2057%207%2060%2010C59%2011%2056%2011%2052%2011C48%2013%2044%2011%2041%2012C37%2013%2034%2010%2030%2012C25%2014%2022%2011%2019%2012C16%2012%2012%2010%209%2011C5%2012%202%2011%201%209Z%22%2F%3E%3C%2Fsvg%3E") left center / 62px 14px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2250%22%20height%3D%2214%22%20viewBox%3D%220%200%2050%2014%22%3E%3Cpath%20fill%3D%22%23f9fcff%22%20stroke%3D%22%23d7e2eb%22%20stroke-width%3D%22.55%22%20d%3D%22M2%2010C6%207%2010%208%2012%207C15%204%2020%205%2023%206C27%203%2033%203%2036%206C40%205%2044%207%2047%2010C45%2012%2043%2011%2039%2012C36%2012%2031%2011%2028%2012C24%2013%2021%2011%2018%2012C13%2013%2011%2010%208%2011C5%2012%203%2011%202%2010Z%22%2F%3E%3C%2Fsvg%3E") right center / 50px 14px no-repeat;
- filter:drop-shadow(0 1px 1px #36365b29)
-}
-.chari-snowfall{position:fixed;inset:var(--field-nav) 0 0;z-index:5;pointer-events:none;overflow:hidden}
-body.lock .chari-snowfall{visibility:hidden}
-.chari-snowfall i{position:absolute;left:var(--flake-x);top:-10px;width:var(--flake-size);height:var(--flake-size);border-radius:50%;background:#fbfdff;box-shadow:0 0 1.5px #61748966;opacity:.72;animation:chari-soft-snow var(--flake-time) linear var(--flake-delay) infinite}
-@keyframes chari-soft-snow{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--flake-drift),calc(100dvh + 14px),0)}}
-@media(prefers-reduced-motion:reduce){.chari-snowfall{display:none}}
 #hdr .pillbtn.cartbtn .n:not(:empty){
  font-size:14px!important;display:grid;place-items:center;
  line-height:1;width:auto;height:18px;min-width:18px;padding:0 3px 1px;
