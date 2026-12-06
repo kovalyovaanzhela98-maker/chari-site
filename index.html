@@ -1010,6 +1010,76 @@ footer{background:var(--blue);color:#fff}
 @media(max-width:720px){#faq .faq-paper{grid-template-columns:minmax(0,1fr);gap:24px}#faq .faq-intro h2 span{display:inline}}
 @media(prefers-reduced-motion:reduce){#faq .faq-arrow::before{transition:none}}
 </style>
+
+<style id="chari-product-color-edition">
+:root{--chari-cloud-ink:url("img/chari-cloud-ink.webp")}
+#catalog{background:#fcf7ed}
+#catalog .catalog-heading{background:#f0d7dc;color:#723c49;text-align:center;border:0;isolation:isolate;overflow:hidden;padding-block:clamp(34px,6.6vw,102px)}
+#catalog .catalog-heading h2{color:inherit;font-size:clamp(50px,8vw,118px);letter-spacing:-.025em}
+#catalog .catalog-toolbar{margin-block:clamp(21px,3vw,34px);gap:10px 24px}
+#catalog .catalog-filters button{border-radius:999px;border-color:#967274;color:#623b45}
+#catalog .catalog-filters button[aria-pressed=true]{background:#743e48;color:#fff4ea;border-color:#743e48}
+#catalog #sgrid.sgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px) clamp(13px,1.9vw,26px)}
+#sgrid.sgrid .catalog-card .pim{background:var(--item-bg,#d8c8db)!important;aspect-ratio:1.04;border-radius:var(--chari-r-lg,17px)}
+#sgrid.sgrid .catalog-card .pim img{padding:10%;z-index:1;filter:drop-shadow(0 8px 10px #2c172626)}
+#sgrid.sgrid .catalog-card .pim img.stk{padding:15%}
+#sgrid.sgrid .catalog-card .pinfo{display:flex;padding:10px 2px 0}
+#sgrid.sgrid .catalog-card .pn{min-height:0;color:#3e2935;line-height:1.3}
+#sgrid .catalog-name{padding:0;text-align:left;color:inherit;font:inherit;background:none;border:0;cursor:pointer}
+#sgrid .catalog-name:hover{text-decoration:underline;text-underline-offset:3px}
+#sgrid.sgrid .catalog-card .catalog-kind{color:#685366}
+#sgrid.sgrid .catalog-card .pp{color:var(--item-ink,#523a58)}
+#sgrid.sgrid .catalog-card .addb{background:var(--item-ink,#523a58);color:#fff;border-color:transparent}
+#sgrid.sgrid .catalog-card .addb:hover{filter:brightness(.88)}
+#sgrid.sgrid .catalog-card .addb.on{background:var(--item-bg,#d8c8db);color:#382a3a;border-color:var(--item-ink,#523a58)}
+@media(hover:hover) and (pointer:fine){#sgrid.sgrid .catalog-card .pim:hover img{padding:0;object-fit:cover;transform:scale(1.40);filter:none}}
+.product-dialog{padding:clamp(12px,4vw,36px);color:#3a2937}
+.product-dialog .mbg{isolation:isolate;overflow:hidden;background:color-mix(in srgb,var(--item-bg) 76%,#2c2338 24%);backdrop-filter:blur(4px)}
+.product-dialog .product-panel{width:min(1020px,100%);max-height:calc(100dvh - clamp(24px,8vw,72px));display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:center;gap:clamp(20px,4vw,52px);padding:clamp(18px,3vw,40px);background:#fff7e9;border-radius:var(--chari-r-lg,17px);box-shadow:0 23px 65px #3021344a;overscroll-behavior:contain}
+.product-dialog .product-close{width:44px;height:44px;right:13px;top:13px;background:#563748;color:white}
+.product-dialog .product-close:hover{background:#392631}
+.product-visual{display:grid;place-items:center;isolation:isolate;position:relative;min-width:0;aspect-ratio:1}
+.product-frame{display:block;width:100%;height:100%;position:absolute;inset:0;color:var(--item-bg);z-index:0}
+.product-visual img{width:82%;height:82%;max-height:min(65vh,450px);object-fit:contain;z-index:2;filter:drop-shadow(0 10px 16px #35283535)}
+.product-copy{min-width:0;position:relative;padding:16px 10px 10px 0}
+.product-kind{font:600 12px/1.3 var(--f);color:#675166}
+.product-dialog .product-copy h3{margin:6px 0 7px;font:400 clamp(35px,5vw,64px)/1.02 var(--disp);color:var(--item-ink);overflow-wrap:anywhere}
+.product-copy .mpr{font:700 clamp(21px,2.4vw,29px)/1.3 var(--f);color:#3c2a38;margin:10px 0 8px}
+.product-copy p{font-size:clamp(13px,1.4vw,16px);line-height:1.6;color:#574659;max-width:42ch}
+.product-dialog .product-cart{width:100%;max-width:340px;min-height:46px;margin:17px 0;border-radius:999px;background:#48313e;color:#fff7ed}
+.product-dialog .product-cart:hover{background:#2f2430}
+.product-dialog .product-cart.is-added{background:var(--item-bg);color:#382a3a;border:1px solid var(--item-ink)}
+.product-facts{margin:3px 0 0;padding-top:13px;border-top:1px solid #d5c3cc;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;color:#413446}
+.product-facts dt{color:var(--item-ink);font-weight:700;font-size:13px}
+.product-facts dd{margin:4px 0 0;font-size:12px;line-height:1.4}
+.product-dialog .mbg::after,#sgrid.sgrid .catalog-card .pim::before,#catalog .catalog-heading::before,#box.issue-feature::after,#faq.faq-section::before,#join.final2::after,.product-visual::before{
+ content:"";position:absolute;inset:0;background:#594267;pointer-events:none;
+ -webkit-mask:var(--chari-cloud-ink) center 52%/cover no-repeat;
+ mask:var(--chari-cloud-ink) center 52%/cover no-repeat;
+ opacity:.15;
+}
+#sgrid.sgrid .catalog-card .pim::before{background:var(--item-ink);z-index:0}
+#sgrid.sgrid .catalog-card:nth-child(3n+2) .pim::before{-webkit-mask-position:68% 32%;mask-position:68% 32%;transform:scaleX(-1)}
+#sgrid.sgrid .catalog-card:nth-child(3n) .pim::before{-webkit-mask-position:35% 78%;mask-position:35% 78%}
+.product-dialog .mbg::after,.product-visual::before{background:var(--item-ink)}
+.product-visual::before{z-index:1;inset:8% 10%;-webkit-mask-size:contain;mask-size:contain}
+#catalog .catalog-heading::before{background:#784350;opacity:.14;z-index:-1}
+#box.issue-feature::after{background:#5b466e;opacity:.13;z-index:-1}
+#faq.faq-section{position:relative;isolation:isolate}
+#faq.faq-section::before{background:#6f537c;opacity:.10;z-index:-1}
+#join.final2::after{background:#dce7bc;opacity:.13;z-index:0}
+#join .f2card,#join .f2stk{isolation:isolate}
+@media(max-width:820px){#catalog #sgrid.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:690px){
+ .product-dialog .product-panel{grid-template-columns:minmax(0,1fr);gap:8px;align-content:start;padding:16px}
+ .product-visual{width:min(100%,360px);margin-inline:auto}
+ .product-visual img{max-height:280px}
+ .product-copy{padding:0 3px 8px}
+ .product-dialog .product-copy h3{font-size:clamp(32px,8vw,52px)}
+ .product-dialog .product-cart{max-width:none}
+}
+@media(prefers-reduced-motion:reduce){#sgrid.sgrid .catalog-card .pim:hover img{transition:none;transform:none;object-fit:contain;padding:10%}}
+</style>
 </head><body>
 <a class="skip-main" href="#site-content">К содержанию</a>
 <div class="scrap-loader" id="scrapLoader" role="status" aria-label="Загружаем чари">
@@ -1351,6 +1421,8 @@ $('#band').innerHTML=`<div class="band-group">${one+one}</div><div class="band-g
 function clubBtn(){ const on=cart.includes(CLUB.id); return `<button type="button" class="btn ${on?'btn-lime':'btn-pink'}" data-add="${CLUB.id}" aria-pressed="${on}">${on?'<svg width="18" height="18"><use href="#i-check"/></svg>В корзине':'<svg width="18" height="18"><use href="#i-bag"/></svg>В корзину'}</button>`; }
 function plus(x){ const on=cart.includes(x.id); return `<button type="button" class="plus" data-add="${x.id}" aria-pressed="${on}" aria-label="${on?'Убрать из корзины':'В корзину'}: ${x.n}"><svg><use href="#${on?'i-check':'i-plus'}"/></svg></button>`; }
 function blobSvg(i,col,cls){ return `<svg class="blob ${cls||''}" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${BLOBS[i%BLOBS.length]}" fill="${col}"/></svg>`; }
+const PRODUCT_TONES={"k1":["#b8c5a5","#386340"],"k2":["#d8a9b5","#7f3b53"],"k3":["#aca3c9","#513d72"],"k4":["#e4b7a4","#7b4739"],"k5":["#c9bd84","#5b5328"],"k6":["#acc3d4","#385c79"],"k7":["#b9c68a","#44552a"],"o1":["#afc7d7","#3a5a71"],"o2":["#dfc178","#65461f"],"o3":["#b7c8b3","#3d5f48"],"o4":["#d4bad9","#5c3b6b"],"o5":["#c9c4a0","#525331"],"o6":["#acbecd","#3a5872"],"o7":["#e5afbd","#82394e"],"o8":["#b9c69e","#40572f"]};
+function productTone(id){const [bg,ink]=PRODUCT_TONES[id]||['#d8c8db','#523a58'];return `--item-bg:${bg};--item-ink:${ink}`;}
 let catalogCategory='all';
 function categoryOf(item){return item.kind==='открытка'?'cards':item.kind.startsWith('стикер')?'stickers':'paper';}
 function renderCatalog(){
@@ -1358,9 +1430,9 @@ function renderCatalog(){
   const n=items.length, word=n%100>=11&&n%100<=14?'товаров':n%10===1?'товар':[2,3,4].includes(n%10)?'товара':'товаров';
   const count=$('#catalogCount'), caption=`${n} ${word}`;
   if(count.textContent!==caption)count.textContent=caption;
-  $('#sgrid').innerHTML=items.map(x=>{const on=cart.includes(x.id);return `<article class="pi catalog-card${on?' on':''}">
+  $('#sgrid').innerHTML=items.map(x=>{const on=cart.includes(x.id);return `<article class="pi catalog-card${on?' on':''}" style="${productTone(x.id)}">
     <button class="pim" type="button" data-open="${x.id}" aria-label="Рассмотреть: ${x.n}" aria-haspopup="dialog"><img loading="lazy" decoding="async" class="${x.kind==='стикер'?'stk':'card'}" src="${IMG(x.img)}" alt=""></button>
-    <div class="pinfo"><span class="catalog-kind">${x.kind}</span><h3 class="pn">${x.n}</h3>
+    <div class="pinfo"><span class="catalog-kind">${x.kind}</span><h3 class="pn"><button type="button" class="catalog-name" data-open="${x.id}" aria-haspopup="dialog">${x.n}</button></h3>
     <div class="pbuy"><span class="pp">${x.p} BYN</span><button type="button" class="addb ${on?'on':''}" data-add="${x.id}" aria-pressed="${on}" aria-label="${on?'Убрать из корзины':'Добавить в корзину'}: ${x.n}"><svg width="19" height="19" aria-hidden="true"><use href="#${on?'i-check':'i-bag'}"/></svg></button></div></div></article>`}).join('');
 }
 function render(){
@@ -1387,13 +1459,22 @@ $('.catalog-filters').addEventListener('click',event=>{
   renderCatalog();
 });
 function openItem(id){
-  const x=ST.find(p=>p.id===id); if(!x) return; lastFocus=document.activeElement; const on=cart.includes(x.id);
-  $('#layer').innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-label="${x.n}"><div class="mbg" data-close></div><div class="mcard">
-    <button class="mx" data-close aria-label="Закрыть"><svg><use href="#i-x"/></svg></button>
-    <div class="mim">${blobSvg(ST.indexOf(x)+3,TINT[x.img]||'#EEE')}<img src="${IMG(x.img)}" alt="${x.n}"></div>
-    <div class="mtx"><span class="tag">${x.kind}</span><h3>${x.n}</h3><p>${x.d}</p><div class="mpr">${x.p} BYN</div>
-    <button type="button" class="btn ${on?'btn-lime':'btn-pink'} btn-block" data-add="${x.id}" data-close>${on?'Убрать из корзины':'В корзину'}</button>
-    <p class="hint">Оплата после запуска — сейчас только бронь.</p></div></div></div>`;
+  const x=ST.find(p=>p.id===id); if(!x) return;
+  lastFocus=document.activeElement;
+  const on=cart.includes(x.id);
+  const fact=x.kind==='стикер'?['Материал','Винил']:x.id==='k5'?['Формат','А5']:x.id==='k7'?['Период','21 день']:['Формат заказа','По отдельности'];
+  $('#layer').innerHTML=`<div class="modal product-dialog" role="dialog" aria-modal="true" aria-labelledby="productTitle" aria-describedby="productDescription" style="${productTone(x.id)}">
+    <div class="mbg" data-close aria-hidden="true"></div><div class="mcard product-panel">
+    <button class="mx product-close" data-close type="button" aria-label="Закрыть"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+    <div class="product-visual">
+      <svg class="product-frame" viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true"><path d="M46 118C1 91 17 26 67 19c32-5 53 7 70 30 18-21 39-30 65-30 29 0 47 10 66 31 16-23 42-35 70-28 43 9 61 66 28 96 24 12 35 33 34 56 0 24-9 40-28 58 22 17 28 40 22 62-5 20-21 34-40 40 0 33-27 56-59 52-20-2-36-14-49-32-14 23-38 34-66 32-27-1-49-16-57-32-14 18-32 31-54 32-36 3-62-23-61-56-20-8-32-21-35-43-4-25 5-44 24-59-19-13-31-30-31-53-1-25 11-43 30-56z" fill="currentColor"/></svg>
+      <img src="${IMG(x.img)}" alt="${x.n}" decoding="async">
+    </div>
+    <div class="product-copy"><span class="product-kind">${x.kind}</span><h3 id="productTitle">${x.n}</h3>
+      <div class="mpr">${x.p} BYN</div><p id="productDescription">${x.d}</p>
+      <button type="button" class="btn product-cart${on?' is-added':''}" data-add="${x.id}" data-product-cart aria-pressed="${on}">${on?'Убрать из корзины':'В корзину'}</button>
+      <dl class="product-facts"><div><dt>${fact[0]}</dt><dd>${fact[1]}</dd></div><div><dt>Предзаказ</dt><dd>Без оплаты сейчас</dd></div></dl>
+    </div></div></div>`;
   document.body.classList.add('lock'); $('#layer .mx').focus();
 }
 document.addEventListener('click',e=>{ const o=e.target.closest('[data-open]'); if(o){ openItem(o.dataset.open); } });
@@ -1481,14 +1562,24 @@ $('#form').addEventListener('submit',async e=>{
 document.addEventListener('click',e=>{
   const t=e.target, a=t.closest('[data-add]');
   if(a){ const id=a.dataset.add, had=cart.includes(id), catalog=a.closest('#catalog'), subscription=a.closest('#subscription'), modal=a.hasAttribute('data-close'), restore=document.activeElement===a; cart=had?cart.filter(x=>x!==id):[...cart,id]; upd();
-    if(modal){lastFocus=$(`#sgrid [data-open="${id}"]`)||lastFocus;closeLayer();}
+    if(a.hasAttribute('data-product-cart')){const opener=lastFocus?.classList.contains('catalog-name')?'.catalog-name':'.pim';lastFocus=$(`#sgrid ${opener}[data-open="${id}"]`)||lastFocus;a.setAttribute('aria-pressed',String(!had));a.classList.toggle('is-added',!had);a.textContent=had?'В корзину':'Убрать из корзины';}
+    else if(modal){lastFocus=$(`#sgrid [data-open="${id}"]`)||lastFocus;closeLayer();}
     else if(restore&&catalog) $(`#sgrid [data-add="${id}"]`)?.focus({preventScroll:true});
     else if(restore&&subscription) $('#subscription [data-add]')?.focus({preventScroll:true});
     if(!had) toast(`<span>Добавили в корзину</span><button type="button" data-goapply>Корзина</button>`); return; }
   if(t.closest('[data-goapply]')){ $('.toast')?.remove(); location.hash='apply'; return; }
   if(t.closest('[data-close]')) closeLayer();
 });
-document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeLayer(); });
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeLayer();return;}
+  if(e.key!=='Tab')return;
+  const dialog=$('#layer .product-dialog');if(!dialog)return;
+  const focusables=[...dialog.querySelectorAll('button:not([disabled]),a[href]')];
+  const first=focusables[0],last=focusables[focusables.length-1];
+  if(!dialog.contains(document.activeElement)){e.preventDefault();(e.shiftKey?last:first)?.focus();return;}
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}
+  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}
+});
 addEventListener('scroll',()=>{ $('#hdr').classList.toggle('scrolled',scrollY>20||route.cur!=='home'); $('#mbar').classList.toggle('on',route.cur==='home'&&(scrollY>420||cart.length>0)); },{passive:true});
 
 const VIEWS=['home','apply','account'];
