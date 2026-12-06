@@ -1080,7 +1080,7 @@ footer{background:var(--blue);color:#fff}
 }
 @media(prefers-reduced-motion:reduce){#sgrid.sgrid .catalog-card .pim:hover img{transition:none;transform:none;object-fit:contain;padding:10%}}
 </style>
-<link rel="stylesheet" href="field-hero.css?v=chari-full-card">
+<link rel="stylesheet" href="field-hero.css?v=chari-mixed-card-hover">
 <script id="chari-entry-position">
 if ('scrollRestoration' in history) history.scrollRestoration='manual';
 if(location.hash==='#box') history.replaceState(history.state,'',location.pathname+location.search);
@@ -1214,6 +1214,12 @@ if(location.hash==='#box') history.replaceState(history.state,'',location.pathna
   <div class="band" aria-hidden="true"><div class="tr" id="band"></div></div>
 
   <section class="sec" id="catalog" aria-labelledby="catalogTitle">
+    <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+      <defs>
+        <clipPath id="catalog-bubbled-edge" clipPathUnits="objectBoundingBox"><path d="M .06 .06 Q .2067 -.052 .3533 .06 Q .50 -.052 .6467 .06 Q .7933 -.052 .94 .06 Q 1.052 .17 .94 .28 Q 1.052 .39 .94 .50 Q 1.052 .61 .94 .72 Q 1.052 .83 .94 .94 Q .7933 1.052 .6467 .94 Q .50 1.052 .3533 .94 Q .2067 1.052 .06 .94 Q -.052 .83 .06 .72 Q -.052 .61 .06 .50 Q -.052 .39 .06 .28 Q -.052 .17 .06 .06 Z"/></clipPath>
+        <clipPath id="catalog-top-wave" clipPathUnits="objectBoundingBox"><path d="M 0 .11 C 0 -.012 .218 -.045 .333 .092 C .435 -.032 .565 -.032 .667 .092 C .782 -.045 1 -.012 1 .11 L 1 1 L 0 1 Z"/></clipPath>
+      </defs>
+    </svg>
     <div class="catalog-heading"><div class="wrap catalog-intro">
       <div class="catalog-intro-copy">
         <p class="catalog-eyebrow"><span aria-hidden="true">✦</span> Каталог</p>
@@ -1436,9 +1442,10 @@ function blobSvg(i,col,cls){ return `<svg class="blob ${cls||''}" viewBox="0 0 1
 const PRODUCT_TONES={"k1":["#b8c5a5","#386340"],"k2":["#d8a9b5","#7f3b53"],"k3":["#aca3c9","#513d72"],"k4":["#e4b7a4","#7b4739"],"k5":["#c9bd84","#5b5328"],"k6":["#acc3d4","#385c79"],"k7":["#b9c68a","#44552a"],"o1":["#afc7d7","#3a5a71"],"o2":["#dfc178","#65461f"],"o3":["#b7c8b3","#3d5f48"],"o4":["#d4bad9","#5c3b6b"],"o5":["#c9c4a0","#525331"],"o6":["#acbecd","#3a5872"],"o7":["#e5afbd","#82394e"],"o8":["#b9c69e","#40572f"]};
 function productTone(id){const [bg,ink]=PRODUCT_TONES[id]||['#d8c8db','#523a58'];return `--item-bg:${bg};--item-ink:${ink}`;}
 const CATALOG_FEATURED=['o1','k6','o2'];
+const CATALOG_CUTS={o1:'rectangle',k6:'scalloped',o2:'wave'};
 function renderCatalog(){
   const items=CATALOG_FEATURED.map(id=>ST.find(item=>item.id===id)).filter(Boolean);
-  $('#sgrid').innerHTML=items.map(x=>`<article class="pi catalog-card" style="${productTone(x.id)}">
+  $('#sgrid').innerHTML=items.map(x=>`<article class="pi catalog-card" data-cut="${CATALOG_CUTS[x.id]||'rectangle'}" style="${productTone(x.id)}">
     <button class="catalog-tile" type="button" data-open="${x.id}" aria-haspopup="dialog" aria-labelledby="product-name-${x.id}" aria-describedby="product-price-${x.id}">
       <span class="pim"><img loading="lazy" decoding="async" class="card" src="${IMG(x.img)}" alt=""></span>
       <span class="pinfo"><span class="pn" id="product-name-${x.id}">${x.n}</span><span class="pp" id="product-price-${x.id}">${x.p} BYN</span></span>
@@ -1448,19 +1455,6 @@ function render(){
   $$('.clubBtn').forEach(e=>e.innerHTML=clubBtn());
   renderCatalog();
 }
-const gridZoom=$('#sgrid');
-gridZoom.addEventListener('pointermove',event=>{
-  if(event.pointerType==='touch'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const target=event.target.closest('.pim');if(!target)return;
-  const rect=target.getBoundingClientRect();if(!rect.width||!rect.height)return;
-  const percent=(relative,size)=>Math.max(0,Math.min(100,relative/size*100))+'%';
-  target.style.setProperty('--photo-x',percent(event.clientX-rect.left,rect.width));
-  target.style.setProperty('--photo-y',percent(event.clientY-rect.top,rect.height));
-});
-gridZoom.addEventListener('pointerout',event=>{
-  const target=event.target.closest('.pim');
-  if(target&&!target.contains(event.relatedTarget)){target.style.removeProperty('--photo-x');target.style.removeProperty('--photo-y');}
-});
 function openItem(id){
   const x=ST.find(p=>p.id===id); if(!x) return;
   lastFocus=document.activeElement;
