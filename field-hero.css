@@ -5,7 +5,7 @@
 #hdr .wrap{position:relative;max-width:1600px;height:var(--field-nav);padding-inline:max(var(--field-inset),env(safe-area-inset-left,0px)) max(var(--field-inset),env(safe-area-inset-right,0px));gap:18px}
 #hdr .logo .word{height:auto;width:clamp(89px,8.2vw,118px)}
 #hdr nav.main{position:absolute;left:50%;transform:translateX(-50%);margin:0;gap:clamp(17px,2.4vw,36px);white-space:nowrap}
-#hdr nav.main a,#hdr .account-link{font:500 14px/1.2 'Geist Mono',monospace;opacity:1}
+#hdr nav.main a,#hdr .account-link{font:500 14px/1.2 'TT2020 Style E',monospace;opacity:1}
 #hdr .hr{align-items:center;gap:clamp(8px,1.35vw,22px)}
 #hdr .account-link{gap:7px;padding:0 4px;color:inherit}
 #hdr .hr svg{height:20px;width:20px;fill:none;flex:none}
@@ -14,11 +14,11 @@
 #hdr .pillbtn.cartbtn .n:not(:empty){position:absolute;right:3px;top:7px;line-height:1;font-size:10px;color:#243623;background:#f0dc8b;min-width:16px;height:16px;padding:0 3px}
 #hdr .currency-control{position:relative;display:flex}
 #hdr .currency-control::after{content:none}
-#hdr .currency-control select{color:inherit;background:transparent;border:0;border-radius:6px;min-height:44px;min-width:58px;padding:0 18px 0 5px;font:550 14px/1 'Geist Mono',monospace;appearance:none;cursor:pointer}
+#hdr .currency-control select{color:inherit;background:transparent;border:0;border-radius:6px;min-height:44px;min-width:58px;padding:0 18px 0 5px;font:550 14px/1 'TT2020 Style E',monospace;appearance:none;cursor:pointer}
 #hdr .currency-control .currency-chevron{width:15px;height:15px;position:absolute;right:3px;top:50%;transform:translateY(-50%);pointer-events:none}
 #hdr .iconbtn.burger{color:inherit;background:transparent;box-shadow:none;border:0;min-width:44px;min-height:44px;border-radius:8px}
 #hdr :is(a,select,button):focus-visible,.field-cta:focus-visible{outline:2px solid #5b3e70;outline-offset:3px;border-radius:6px}
-.field-hero{margin:0;padding-top:calc(var(--field-nav) + env(safe-area-inset-top,0px));font-family:'Geist Mono',monospace;background:#738992;color:var(--field-ink)}
+.field-hero{margin:0;padding-top:calc(var(--field-nav) + env(safe-area-inset-top,0px));font-family:'TT2020 Style E',monospace;background:#738992;color:var(--field-ink)}
 .field-ribbon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;text-align:center;min-height:29px;background:var(--field-butter);font-size:clamp(10px,1.1vw,15px);font-weight:680;line-height:1.2;letter-spacing:.015em;text-transform:uppercase}
 .field-scene{position:relative;isolation:isolate;overflow:hidden}
 .field-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 56%;z-index:-2}
@@ -167,11 +167,11 @@
 .field-cta:hover{background:#d0cc8f;color:#393719}
 .field-cta-icon{width:32px;height:32px;display:grid;place-items:center;flex:none;border-radius:50%;background:#65613F;color:#fff8e6}
 .field-cta-icon svg{width:16px;height:16px}
-.cookie-note{position:fixed;z-index:57;right:max(15px,env(safe-area-inset-right,0px));bottom:calc(var(--field-band) + 10px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:13px;width:max-content;max-width:calc(100vw - 30px);box-sizing:border-box;padding:12px 13px;background:#fffdf9;color:#252029;border:1px solid #342936;border-radius:13px;box-shadow:2px 3px 0 #30252e33;font:500 11px/1.43 "Geist Mono",monospace}
+.cookie-note{position:fixed;z-index:57;right:max(15px,env(safe-area-inset-right,0px));bottom:calc(var(--field-band) + 10px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:13px;width:max-content;max-width:calc(100vw - 30px);box-sizing:border-box;padding:12px 13px;background:#fffdf9;color:#252029;border:1px solid #342936;border-radius:13px;box-shadow:2px 3px 0 #30252e33;font:500 11px/1.43 "TT2020 Style E",monospace}
 .cookie-copy{max-width:202px}
 .cookie-copy strong{display:block;font-size:12px;margin-bottom:2px}
 .cookie-actions{display:flex;gap:6px;flex-shrink:0}
-.cookie-actions button{min-height:36px;border:1px solid #342936;border-radius:999px;padding:3px 9px;font:550 10px/1.2 "Geist Mono",monospace;background:#fffdf9}
+.cookie-actions button{min-height:36px;border:1px solid #342936;border-radius:999px;padding:3px 9px;font:550 10px/1.2 "TT2020 Style E",monospace;background:#fffdf9}
 .cookie-actions button[data-analytics="yes"]{background:#342936;color:#fffdf9}
 .cookie-actions button:hover{box-shadow:inset 0 0 0 1px currentColor}
 .footer-cookie{text-decoration:underline;text-underline-offset:3px}
@@ -211,7 +211,7 @@ body:has(.cookie-note:not([hidden])) .field-word{translate:0 -78px}
  .cookie-actions button{min-height:26px;padding:2px 6px}
  body:has(.cookie-note:not([hidden])) .field-word{translate:0 -93px}
 }
-.field-kicker{text-transform:none;letter-spacing:0;font:650 clamp(13px,1.22vw,17px)/1.2 'Geist Mono',monospace}
+.field-kicker{text-transform:none;letter-spacing:0;font:650 clamp(13px,1.22vw,17px)/1.2 'TT2020 Style E',monospace}
 .field-card h1{font-size:clamp(48px,4.65vw,76px);-webkit-text-stroke:.38px currentColor;paint-order:stroke fill}
 .field-cta{width:100%;justify-content:center;padding:8px 14px;text-align:center;min-height:44px}
 @media(max-width:650px){.field-card h1{font-size:clamp(47px,12.05vw,62px)}}
@@ -225,3 +225,26 @@ body:has(.cookie-note:not([hidden])) .field-word{translate:0 -78px}
 #box .issue-paper-edge::before,#box .issue-paper-edge::after{content:"";position:absolute;inset-inline:0;height:var(--issue-tear)}
 #box .issue-paper-edge::before{top:0;background:linear-gradient(to bottom,#fffdf7 10%,#fffaf0 58%,#ece3da);clip-path:polygon(0.0% 23.1%,0.83% 17.5%,1.66% 10.4%,2.49% 11.8%,3.32% 23.1%,4.15% 38.5%,4.98% 24.5%,5.81% 18.9%,6.64% 20.3%,7.47% 16.1%,8.3% 4.8%,9.14% 7.6%,9.97% 39.9%,10.8% 42.8%,11.63% 48.4%,12.46% 38.5%,13.29% 32.9%,14.12% 20.3%,14.95% 14.6%,15.78% 7.6%,16.61% 9.0%,17.44% 10.4%,18.27% 24.5%,19.1% 28.7%,19.93% 28.7%,20.76% 24.5%,21.59% 38.5%,22.42% 39.9%,23.25% 41.4%,24.08% 11.8%,24.91% 13.2%,25.74% 16.1%,26.58% 25.9%,27.41% 42.8%,28.24% 48.4%,29.07% 39.9%,29.9% 35.7%,30.73% 28.7%,31.56% 24.5%,32.39% 18.9%,33.22% 20.3%,34.05% 18.9%,34.88% 16.1%,35.71% 21.7%,36.54% 34.3%,37.37% 48.4%,38.2% 54.0%,39.03% 51.2%,39.86% 34.3%,40.69% 25.9%,41.52% 23.1%,42.35% 18.9%,43.19% 23.1%,44.02% 31.5%,44.85% 47.0%,45.68% 49.8%,46.51% 41.4%,47.34% 30.1%,48.17% 18.9%,49.0% 9.0%,49.83% 13.2%,50.66% 18.9%,51.49% 23.1%,52.32% 28.7%,53.15% 37.1%,53.98% 39.9%,54.81% 27.3%,55.64% 10.4%,56.47% 2.0%,57.3% 7.6%,58.13% 6.2%,58.96% 23.1%,59.79% 23.1%,60.63% 28.7%,61.46% 42.8%,62.29% 45.6%,63.12% 41.4%,63.95% 35.7%,64.78% 18.9%,65.61% 18.9%,66.44% 27.3%,67.27% 30.1%,68.1% 39.9%,68.93% 39.9%,69.76% 24.5%,70.59% 18.9%,71.42% 13.2%,72.25% 11.8%,73.08% 3.4%,73.91% 14.6%,74.74% 23.1%,75.57% 37.1%,76.4% 41.4%,77.23% 34.3%,78.07% 20.3%,78.9% 18.9%,79.73% 25.9%,80.56% 23.1%,81.39% 31.5%,82.22% 34.3%,83.05% 11.8%,83.88% 9.0%,84.71% 14.6%,85.54% 10.4%,86.37% 21.7%,87.2% 25.9%,88.03% 30.1%,88.86% 35.7%,89.69% 48.4%,90.52% 45.6%,91.35% 45.6%,92.18% 41.4%,93.01% 34.3%,93.84% 20.3%,94.68% 28.7%,95.51% 34.3%,96.34% 45.6%,97.17% 45.6%,98.0% 45.6%,98.83% 41.4%,99.66% 35.7%,100.0% 35.7%,100.0% 89.2%,99.66% 89.2%,98.83% 81.3%,98.0% 81.0%,97.17% 87.7%,96.34% 81.3%,95.51% 81.7%,94.68% 79.0%,93.84% 75.7%,93.01% 71.2%,92.18% 73.4%,91.35% 77.2%,90.52% 87.3%,89.69% 84.3%,88.86% 82.5%,88.03% 81.7%,87.2% 81.3%,86.37% 81.7%,85.54% 86.2%,84.71% 85.8%,83.88% 88.1%,83.05% 87.3%,82.22% 87.0%,81.39% 85.5%,80.56% 84.0%,79.73% 87.0%,78.9% 85.1%,78.07% 84.0%,77.23% 77.2%,76.4% 72.3%,75.57% 79.0%,74.74% 82.8%,73.91% 83.2%,73.08% 83.5%,72.25% 78.7%,71.42% 71.9%,70.59% 70.8%,69.76% 75.3%,68.93% 81.0%,68.1% 83.2%,67.27% 83.5%,66.44% 83.2%,65.61% 85.5%,64.78% 89.6%,63.95% 92.2%,63.12% 91.5%,62.29% 92.2%,61.46% 88.5%,60.63% 83.2%,59.79% 86.2%,58.96% 88.8%,58.13% 93.0%,57.3% 93.0%,56.47% 91.1%,55.64% 93.3%,54.81% 89.2%,53.98% 82.5%,53.15% 81.0%,52.32% 81.3%,51.49% 81.3%,50.66% 87.3%,49.83% 87.0%,49.0% 87.7%,48.17% 82.8%,47.34% 76.8%,46.51% 76.4%,45.68% 73.8%,44.85% 70.4%,44.02% 68.2%,43.19% 77.5%,42.35% 81.0%,41.52% 85.5%,40.69% 87.7%,39.86% 86.2%,39.03% 84.0%,38.2% 82.0%,37.37% 81.7%,36.54% 82.8%,35.71% 87.7%,34.88% 89.2%,34.05% 90.0%,33.22% 89.6%,32.39% 88.5%,31.56% 87.0%,30.73% 86.2%,29.9% 85.5%,29.07% 85.8%,28.24% 84.7%,27.41% 83.2%,26.58% 81.3%,25.74% 81.0%,24.91% 79.5%,24.08% 82.5%,23.25% 83.2%,22.42% 83.2%,21.59% 84.0%,20.76% 81.7%,19.93% 79.5%,19.1% 80.2%,18.27% 84.7%,17.44% 87.7%,16.61% 90.3%,15.78% 93.0%,14.95% 91.5%,14.12% 87.0%,13.29% 84.3%,12.46% 83.2%,11.63% 82.5%,10.8% 77.2%,9.97% 71.9%,9.14% 65.9%,8.3% 73.0%,7.47% 82.0%,6.64% 81.7%,5.81% 81.7%,4.98% 89.2%,4.15% 94.1%,3.32% 96.0%,2.49% 97.1%,1.66% 95.6%,0.83% 95.2%,0.0% 94.1%)}
 #box .issue-paper-edge::after{bottom:0;background:linear-gradient(to top,#fffdf7 10%,#fffaf0 57%,#eee5dc);clip-path:polygon(0.0% 20.4%,0.83% 23.5%,1.66% 27.3%,2.49% 26.6%,3.32% 20.4%,4.15% 12.0%,4.98% 19.6%,5.81% 22.7%,6.64% 21.9%,7.47% 24.2%,8.3% 30.4%,9.14% 28.9%,9.97% 11.2%,10.8% 9.7%,11.63% 6.6%,12.46% 12.0%,13.29% 15.1%,14.12% 21.9%,14.95% 25.0%,15.78% 28.9%,16.61% 28.1%,17.44% 27.3%,18.27% 19.6%,19.1% 17.3%,19.93% 17.3%,20.76% 19.6%,21.59% 12.0%,22.42% 11.2%,23.25% 10.4%,24.08% 26.6%,24.91% 25.8%,25.74% 24.2%,26.58% 18.9%,27.41% 9.7%,28.24% 6.6%,29.07% 11.2%,29.9% 13.5%,30.73% 17.3%,31.56% 19.6%,32.39% 22.7%,33.22% 21.9%,34.05% 22.7%,34.88% 24.2%,35.71% 21.2%,36.54% 14.3%,37.37% 6.6%,38.2% 3.5%,39.03% 5.1%,39.86% 14.3%,40.69% 18.9%,41.52% 20.4%,42.35% 22.7%,43.19% 20.4%,44.02% 15.8%,44.85% 7.4%,45.68% 5.8%,46.51% 10.4%,47.34% 16.6%,48.17% 22.7%,49.0% 28.1%,49.83% 25.8%,50.66% 22.7%,51.49% 20.4%,52.32% 17.3%,53.15% 12.8%,53.98% 11.2%,54.81% 18.1%,55.64% 27.3%,56.47% 31.9%,57.3% 28.9%,58.13% 29.6%,58.96% 20.4%,59.79% 20.4%,60.63% 17.3%,61.46% 9.7%,62.29% 8.1%,63.12% 10.4%,63.95% 13.5%,64.78% 22.7%,65.61% 22.7%,66.44% 18.1%,67.27% 16.6%,68.1% 11.2%,68.93% 11.2%,69.76% 19.6%,70.59% 22.7%,71.42% 25.8%,72.25% 26.6%,73.08% 31.1%,73.91% 25.0%,74.74% 20.4%,75.57% 12.8%,76.4% 10.4%,77.23% 14.3%,78.07% 21.9%,78.9% 22.7%,79.73% 18.9%,80.56% 20.4%,81.39% 15.8%,82.22% 14.3%,83.05% 26.6%,83.88% 28.1%,84.71% 25.0%,85.54% 27.3%,86.37% 21.2%,87.2% 18.9%,88.03% 16.6%,88.86% 13.5%,89.69% 6.6%,90.52% 8.1%,91.35% 8.1%,92.18% 10.4%,93.01% 14.3%,93.84% 21.9%,94.68% 17.3%,95.51% 14.3%,96.34% 8.1%,97.17% 8.1%,98.0% 8.1%,98.83% 10.4%,99.66% 13.5%,100.0% 13.5%,100.0% 59.7%,99.66% 59.7%,98.83% 72.8%,98.0% 73.4%,97.17% 62.2%,96.34% 72.8%,95.51% 72.2%,94.68% 76.6%,93.84% 82.2%,93.01% 89.7%,92.18% 86.0%,91.35% 79.7%,90.52% 62.8%,89.69% 67.8%,88.86% 70.9%,88.03% 72.2%,87.2% 72.8%,86.37% 72.2%,85.54% 64.7%,84.71% 65.3%,83.88% 61.5%,83.05% 62.8%,82.22% 63.4%,81.39% 65.9%,80.56% 68.4%,79.73% 63.4%,78.9% 66.5%,78.07% 68.4%,77.23% 79.7%,76.4% 87.8%,75.57% 76.6%,74.74% 70.3%,73.91% 69.7%,73.08% 69.1%,72.25% 77.2%,71.42% 88.5%,70.59% 90.4%,69.76% 82.8%,68.93% 73.4%,68.1% 69.7%,67.27% 69.1%,66.44% 69.7%,65.61% 65.9%,64.78% 59.0%,63.95% 54.6%,63.12% 55.9%,62.29% 54.6%,61.46% 60.9%,60.63% 69.7%,59.79% 64.7%,58.96% 60.3%,58.13% 53.4%,57.3% 53.4%,56.47% 56.5%,55.64% 52.8%,54.81% 59.7%,53.98% 70.9%,53.15% 73.4%,52.32% 72.8%,51.49% 72.8%,50.66% 62.8%,49.83% 63.4%,49.0% 62.2%,48.17% 70.3%,47.34% 80.3%,46.51% 81.0%,45.68% 85.3%,44.85% 91.0%,44.02% 94.7%,43.19% 79.1%,42.35% 73.4%,41.52% 65.9%,40.69% 62.2%,39.86% 64.7%,39.03% 68.4%,38.2% 71.6%,37.37% 72.2%,36.54% 70.3%,35.71% 62.2%,34.88% 59.7%,34.05% 58.4%,33.22% 59.0%,32.39% 60.9%,31.56% 63.4%,30.73% 64.7%,29.9% 65.9%,29.07% 65.3%,28.24% 67.2%,27.41% 69.7%,26.58% 72.8%,25.74% 73.4%,24.91% 75.9%,24.08% 70.9%,23.25% 69.7%,22.42% 69.7%,21.59% 68.4%,20.76% 72.2%,19.93% 75.9%,19.1% 74.7%,18.27% 67.2%,17.44% 62.2%,16.61% 57.8%,15.78% 53.4%,14.95% 55.9%,14.12% 63.4%,13.29% 67.8%,12.46% 69.7%,11.63% 70.9%,10.8% 79.7%,9.97% 88.5%,9.14% 98.5%,8.3% 86.6%,7.47% 71.6%,6.64% 72.2%,5.81% 72.2%,4.98% 59.7%,4.15% 51.5%,3.32% 48.4%,2.49% 46.5%,1.66% 49.0%,0.83% 49.6%,0.0% 51.5%)}
+
+/* Typewriter copy and pared-back navigation. Display headings remain Santa Catarina. */
+:root{--f:'TT2020 Style E',monospace;--script:'TT2020 Style E',monospace}
+body,button,input,select,textarea{font-family:var(--f)}
+#hdr nav.main a,#hdr nav.main a:nth-child(2),#hdr nav.main a:nth-child(3){background:none;border:0;border-radius:0;color:inherit;padding-inline:clamp(7px,1vw,15px);font-size:16px}
+#hdr nav.main a:hover{filter:none;text-decoration:underline;text-underline-offset:5px}
+#hdr .account-link,#hdr .pillbtn.cartbtn,#hdr .iconbtn.burger{min-width:44px;width:44px;min-height:44px;height:44px;align-self:center;border:0;padding:0;background:transparent;color:inherit;box-shadow:none;border-radius:4px}
+#hdr .pillbtn.cartbtn:hover,#hdr .account-link:hover,#hdr .iconbtn.burger:hover{background:#e8e1de29;color:inherit}
+#hdr .account-link svg,#hdr .pillbtn.cartbtn svg,#hdr .currency-control .currency-chevron,#hdr .wrap>.burger svg{width:24px;height:24px}
+#hdr .currency-control .currency-chevron{right:1px}
+#hdr .currency-control select{min-width:64px;padding-right:24px;font-size:15px}
+.field-cta{min-height:54px;border:0;border-radius:3px;background:#48482e;color:#fff;padding-inline:12px;font-size:clamp(14px,1.22vw,17px)}
+.field-cta:hover{background:#383822;color:#fff}
+@media(max-width:650px){
+ #hdr .currency-control select{min-width:56px;font-size:14px}
+ #hdr .account-link,#hdr .pillbtn.cartbtn,#hdr .iconbtn.burger{min-width:42px;width:42px}
+ .field-cta{min-height:51px}
+}
+@media(max-width:980px) and (orientation:landscape) and (max-height:430px){
+ .field-card h1{margin-block:6px;line-height:.9}
+ .field-cta{min-height:46px;margin-top:8px}
+ .field-card{padding-block:11px}
+}

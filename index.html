@@ -11,7 +11,7 @@
 :root{
   --pink:#F3709C; --blush:#FAC2DF; --blush-2:#FDE6F0; --aqua:#8CEDF6; --lime:#9DC502; --slate:#657187; --ink:#030303;
   --wine:#3D0B1F; --wine-2:#55142D; --forest:#21423A; --forest-2:#2D5A4C; --stone:#ECE9E4; --cream:#FBF5EC; --card:#FFFFFF;
-  --f:'Geist Mono',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f:'TT2020 Style E',system-ui,-apple-system,'Segoe UI',sans-serif;
   --disp:'Santa Catarina',serif;
   --script:'TT2020 Style E',monospace;
   --gut:max(20px,env(safe-area-inset-left,0px)); --gutr:max(20px,env(safe-area-inset-right,0px));
@@ -93,10 +93,10 @@ header.scrolled .pillbtn.ghost{background:transparent;color:var(--ink)}
 
 /* HERO: оборот почтовой открытки. Leotaro — главный, Manrope — второстепенный. тихо, воздушно */
 
-header{color:var(--ink);font-family:'Geist Mono',var(--f)}
-header .pillbtn{font-family:'Geist Mono',var(--f)}
+header{color:var(--ink);font-family:'TT2020 Style E',var(--f)}
+header .pillbtn{font-family:'TT2020 Style E',var(--f)}
 .pillbtn{background:var(--ink);color:#fff}
-.hero{--paper:#F8F2E9;overflow:hidden;--ln:rgba(61,11,31,.22);position:relative;min-height:max(100svh,700px);background:var(--paper);color:var(--wine);font-family:'Geist Mono',var(--f);isolation:isolate;overflow:hidden}
+.hero{--paper:#F8F2E9;overflow:hidden;--ln:rgba(61,11,31,.22);position:relative;min-height:max(100svh,700px);background:var(--paper);color:var(--wine);font-family:'TT2020 Style E',var(--f);isolation:isolate;overflow:hidden}
 .hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.55;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .3 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .pcard{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1.1fr;align-items:center;min-height:inherit;padding:calc(110px + env(safe-area-inset-top,0px)) clamp(20px,5vw,80px) clamp(40px,7vh,72px)}
 
@@ -342,7 +342,7 @@ body.has-mbar footer{padding-bottom:76px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 /* ===== вся страница в стиле hero: голубой, лайм, розовый; Leotaro + Manrope ===== */
-:root{--blue:#0090FF;--lime2:#D4FF00;--hot:#FF0A8C;--mint:#B4F8C8;--cream2:#FBF8F2;--disp:'Santa Catarina',serif;--f:'Geist Mono',system-ui,sans-serif}
+:root{--blue:#0090FF;--lime2:#D4FF00;--hot:#FF0A8C;--mint:#B4F8C8;--cream2:#FBF8F2;--disp:'Santa Catarina',serif;--f:'TT2020 Style E',system-ui,sans-serif}
 body{background:var(--cream2);font-family:var(--f)}
 h1,h2,h3{font-family:'Santa Catarina',serif;font-style:normal;font-weight:400;text-transform:none;letter-spacing:-.01em;line-height:1}
 .btn{font-family:var(--f);font-style:normal;font-weight:600;text-transform:none;letter-spacing:0}
@@ -833,7 +833,7 @@ footer{background:var(--blue);color:#fff}
 }
 @media (max-width:360px){.dn-links{grid-template-columns:1fr}}
 </style><link rel="preload" as="font" href="fonts/santa-catarina.woff2" type="font/woff2" crossorigin>
-<link rel="preload" as="font" href="fonts/geist-mono.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="fonts/tt2020-style-e.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="scrapbook.css">
 <style id="catalog-refresh">
 
@@ -841,7 +841,7 @@ footer{background:var(--blue);color:#fff}
 #box.issue-feature::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 38% 38%,#e1d6e9 0%,transparent 72%);opacity:.85}
 #box .wrap{position:relative;max-width:1260px}
 #subscription.issue-feature-intro{max-width:540px;margin:0 auto;text-align:center;scroll-margin-top:114px;position:relative;z-index:2}
-.issue-feature-label,.issue-piece figcaption,.catalog-kicker{font-family:"Geist Mono",monospace;font-size:clamp(11px,1.15vw,15px);line-height:1.35;letter-spacing:.04em}
+.issue-feature-label,.issue-piece figcaption,.catalog-kicker{font-family:"TT2020 Style E",monospace;font-size:clamp(11px,1.15vw,15px);line-height:1.35;letter-spacing:.04em}
 .issue-feature-intro h2{color:#2e2540;font-size:clamp(42px,7vw,100px);line-height:1;margin:13px 0}
 .issue-feature-intro p{font-size:clamp(15px,1.6vw,18px);line-height:1.55}
 .issue-feature-action{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 18px;margin-block:19px 6px}
@@ -910,7 +910,7 @@ footer{background:var(--blue);color:#fff}
 #hdr .account-link:hover{border-bottom-color:currentColor}
 #hdr .cartbtn{padding-inline:11px;border:1px solid #9a8f84;border-radius:10px}
 #hdr .currency-control{position:relative;min-width:0}
-#hdr .currency-control select{appearance:none;min-height:44px;min-width:65px;max-width:none;padding:0 24px 0 9px;border:1px solid #968786;border-radius:10px;background:#fcf5ee;color:#583739;font-family:"Geist Mono",monospace;font-size:12px}
+#hdr .currency-control select{appearance:none;min-height:44px;min-width:65px;max-width:none;padding:0 24px 0 9px;border:1px solid #968786;border-radius:10px;background:#fcf5ee;color:#583739;font-family:"TT2020 Style E",monospace;font-size:12px}
 #hdr .currency-control::after{content:"";position:absolute;right:9px;top:calc(50% - 3px);width:6px;height:6px;border:solid #583739;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none}
 #hdr .currency-control select:focus-visible,#hdr .account-link:focus-visible,#hdr .cartbtn:focus-visible{outline:2px solid #60343c;outline-offset:3px}
 .scrapbook-hero .msg .cta .hero-inside{display:inline-flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 17px;border:1px solid #8e765d;border-radius:7px;background:#f3e7d8;color:#573538;transform:rotate(-2deg);text-decoration:none}
@@ -940,7 +940,7 @@ footer{background:var(--blue);color:#fff}
 #catalog .catalog-heading h2{margin:0}
 #catalog .catalog-toolbar{margin-block:clamp(22px,3vw,35px)}
 #catalog .catalog-filters{gap:8px}
-#catalog .catalog-filters button{min-width:86px;padding-inline:clamp(13px,2.4vw,27px);border:1px solid #99856f;border-radius:6px;font-family:"Geist Mono",monospace;font-size:12px}
+#catalog .catalog-filters button{min-width:86px;padding-inline:clamp(13px,2.4vw,27px);border:1px solid #99856f;border-radius:6px;font-family:"TT2020 Style E",monospace;font-size:12px}
 #catalog .catalog-filters button[aria-pressed=true]{background:#525032;border-color:#525032}
 #sgrid.sgrid .catalog-card{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
 #sgrid.sgrid .catalog-card .pim{background:transparent!important;aspect-ratio:4/5;isolation:isolate;border-radius:3px;overflow:hidden;cursor:zoom-in}
@@ -1180,7 +1180,7 @@ if(location.hash==='#box') history.replaceState(history.state,'',location.pathna
     <div class="hr">
       <label class="currency-control"><span class="sr-only">Валюта отображения цен</span><select id="currencySelect" aria-label="Валюта отображения цен"><option>BYN</option><option disabled>RUB</option><option disabled>USD</option><option disabled>EUR</option></select><svg class="currency-chevron" aria-hidden="true"><use href="#ci-chevron"/></svg></label>
       <a class="pillbtn cartbtn" href="#apply" aria-label="Корзина"><svg aria-hidden="true"><use href="#ci-bag"/></svg><span class="n" id="cartN"></span></a>
-      <a class="account-link" href="#account" aria-label="Личный кабинет"><svg aria-hidden="true"><use href="#ci-user"/></svg><span>Кабинет</span></a>
+      <a class="account-link" href="#account" aria-label="Личный кабинет"><svg aria-hidden="true"><use href="#ci-user"/></svg></a>
     </div>
   </div>
 </header>
