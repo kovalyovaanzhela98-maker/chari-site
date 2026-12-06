@@ -488,7 +488,7 @@ body,button,input,select,textarea{font-family:var(--f)}
 }
 
 /* A single uninterrupted, almost-white storefront and one browsable row. */
-#catalog{background:#fcfbf7}
+#catalog{background:#f8f3e9}
 #catalog .catalog-heading{background:transparent}
 #catalog .catalog-heading::before{content:none}
 #catalog #sgrid.sgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,3vw,40px);padding:4px 4px 12px}
@@ -509,7 +509,7 @@ body,button,input,select,textarea{font-family:var(--f)}
 #catalog::before{
  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.38;
  background:
-   linear-gradient(to right,#7366592b 1px,transparent 1px) 0 0 / 22px 22px,
-   linear-gradient(to bottom,#7366592b 1px,transparent 1px) 0 0 / 22px 22px,
+   linear-gradient(to right,#7366591a 1px,transparent 1px) 0 0 / 34px 34px,
+   linear-gradient(to bottom,#7366591a 1px,transparent 1px) 0 0 / 34px 34px,
    url('hero-stamp-paper.webp') center / cover no-repeat;
 }
