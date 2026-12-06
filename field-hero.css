@@ -588,3 +588,61 @@ body,button,input,select,textarea{font-family:var(--f)}
 #faq :is(summary,input,button):focus-visible{outline-color:#6b403b}
 #faq .faq-note{grid-column:1/-1;margin:0;font:400 20px/1.5 var(--f)}
 #faq .faq-note a{white-space:nowrap}
+
+/* Lay out the first issue like pieces of paper on a shared table. */
+#box.issue-feature>.wrap{--issue-worktop:clamp(612px,54vw,800px)}
+#box #subscription.issue-feature-intro{margin:0 auto 34px}
+#box .issue-feature-label{display:block;color:#544262;font:400 20px/1.3 var(--f);letter-spacing:0}
+#box #subscription h2{color:#302640;margin:12px 0 18px;font-size:clamp(45px,6.1vw,105px);line-height:1}
+#box .issue-subscribe{
+ display:inline-flex;align-items:center;justify-content:center;
+ min-height:56px;padding:13px clamp(23px,3.8vw,60px);text-align:center;
+ background:#fff8e9;color:#392d48;border:0;border-radius:0;text-decoration:none;
+ font:700 20px/1.2 var(--f);transition:background .16s ease;
+}
+#box .issue-subscribe:hover{background:#f7e9d8}
+#box .issue-subscribe:focus-visible{outline:2px solid #392d48;outline-offset:4px}
+#box .issue-spread{position:relative;margin:0;padding:0 10px;overflow:visible}
+#box .issue-piece{margin-top:0;align-self:start;transform:rotate(var(--issue-slant,0deg))}
+#box .issue-piece figure{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px}
+#box .issue-piece figcaption{order:-1;text-align:center;color:#392d48;font:700 20px/1.2 var(--f);letter-spacing:0;text-wrap:balance}
+#box .issue-piece a,#box .issue-piece img{border-radius:0}
+#box .issue-piece a{width:auto;max-width:100%}
+#box .issue-piece img{
+ display:block;width:auto;max-width:100%;height:auto;
+ max-height:var(--issue-image-height,240px);object-fit:contain;
+ filter:drop-shadow(0 11px 12px #39314735);
+}
+#box .issue-stickers{--issue-slant:-8deg}
+#box .issue-letter{--issue-slant:7deg}
+#box .issue-poster{--issue-slant:-5deg}
+#box .issue-postcard{--issue-slant:5deg}
+#box .issue-bookmarks{--issue-slant:9deg}
+#box .issue-bookmarks figcaption{order:1;background:#fff8e9;padding:7px 12px;transform:rotate(-9deg)}
+@media(min-width:1000px){
+ #box #subscription.issue-feature-intro{position:absolute;top:0;left:50%;transform:translateX(-50%);width:48%;max-width:680px;margin:0;z-index:2}
+ #box .issue-spread{display:block;height:var(--issue-worktop);padding:0}
+ #box .issue-spread .issue-piece{position:absolute;width:var(--issue-width);max-width:100%}
+ #box .issue-stickers{left:1.9%;top:7%;--issue-width:22%;--issue-image-height:calc(var(--issue-worktop)*.44)}
+ #box .issue-letter{right:1.3%;top:12%;--issue-width:23%;--issue-image-height:calc(var(--issue-worktop)*.40)}
+ #box .issue-poster{left:26%;top:37%;--issue-width:23%;--issue-image-height:calc(var(--issue-worktop)*.47)}
+ #box .issue-postcard{left:54%;top:49%;--issue-width:24%;--issue-image-height:calc(var(--issue-worktop)*.43)}
+ #box .issue-bookmarks{left:5%;top:64%;--issue-width:15%;--issue-image-height:calc(var(--issue-worktop)*.26)}
+ #box .issue-bookmarks figcaption{position:absolute;right:5%;bottom:3%;z-index:1}
+}
+@media(max-width:999px){
+ #box .issue-spread{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,36px);max-width:720px;margin-inline:auto;align-items:start}
+ #box .issue-spread .issue-piece{grid-column:auto;width:auto}
+ #box .issue-piece{--issue-image-height:clamp(150px,40vw,280px)}
+ #box .issue-stickers{--issue-slant:-5deg}
+ #box .issue-letter{--issue-slant:4deg;margin-top:12px}
+ #box .issue-poster{--issue-slant:-4deg}
+ #box .issue-postcard{--issue-slant:4deg;margin-top:15px}
+ #box .issue-spread .issue-bookmarks{grid-column:1/-1;width:min(55%,250px);justify-self:center;--issue-slant:7deg;--issue-image-height:clamp(140px,34vw,220px)}
+ #box .issue-bookmarks figure{gap:4px}
+}
+@media(max-width:380px){
+ #box #subscription h2{font-size:clamp(37px,11.8vw,44px)}
+ #box .issue-spread{padding-inline:6px;column-gap:13px}
+}
+@media(prefers-reduced-motion:reduce){#box .issue-subscribe{transition:none}}
