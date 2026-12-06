@@ -232,7 +232,7 @@ body,button,input,select,textarea{font-family:var(--f)}
 #hdr .account-link svg,#hdr .pillbtn.cartbtn svg,#hdr .currency-control .currency-chevron,#hdr .wrap>.burger svg{width:24px;height:24px}
 #hdr .currency-control .currency-chevron{right:1px}
 #hdr .currency-control select{min-width:64px;padding-right:24px;font-size:20px}
-.field-cta{min-height:54px;border:0;border-radius:3px;background:#48482e;color:#fff;padding-inline:12px;font-size:clamp(20px,1.22vw,20px)}
+:root{--hero-cta-inline:12px}.field-cta{min-height:54px;border:0;border-radius:3px;background:#48482e;color:#fff;padding-inline:var(--hero-cta-inline);font-size:clamp(20px,1.22vw,20px)}
 .field-cta:hover{background:#383822;color:#fff}
 @media(max-width:650px){
  #hdr .currency-control select{min-width:56px;font-size:20px}
@@ -294,7 +294,7 @@ body,button,input,select,textarea{font-family:var(--f)}
 :root{--field-title-size:clamp(54px,6.2vw,97px)}.field-card{width:min(100%,max(465px,calc(var(--field-title-size)*4.7 + 84px)));padding:clamp(24px,2.85vw,42px)}
 .field-card h1{margin-top:24px;-webkit-text-stroke:.76px currentColor}
 .field-copy{max-width:none}
-.field-cta{width:auto;max-width:100%;padding-inline:100px}
+:root{--hero-cta-inline:100px}.field-cta{width:auto;max-width:100%;padding-inline:var(--hero-cta-inline)}
 .field-video-toggle:focus-visible{width:auto;height:auto;min-width:44px;min-height:44px;padding:4px 9px;border-radius:8px;font-size:20px}
 #faq details>summary .faq-arrow::before{content:none}
 #faq .faq-arrow{display:grid;place-items:center}
@@ -311,7 +311,7 @@ body,button,input,select,textarea{font-family:var(--f)}
  :root{--field-title-size:clamp(45px,14vw,66px)}.field-card{width:min(100%,410px);min-width:0;padding:22px}
  .field-card h1{margin-top:20px}
  .field-copy{font-size:20px}
- .field-cta{padding-inline:clamp(22px,12vw,70px)}
+ :root{--hero-cta-inline:clamp(22px,12vw,70px)}.field-cta{padding-inline:var(--hero-cta-inline)}
 }
 @media(max-width:650px) and (max-height:675px){
  :root{--field-title-size:clamp(44px,11.3vw,56px)}.field-card{padding:17px 19px}
@@ -325,7 +325,7 @@ body,button,input,select,textarea{font-family:var(--f)}
  :root{--field-title-size:clamp(34px,6.4vw,47px)}.field-card{width:min(45vw,365px);padding:12px 14px}
  .field-card h1{margin-top:12px}
  .field-copy{font-size:20px;line-height:1.16}
- .field-cta{padding-inline:min(6vw,35px)}
+ :root{--hero-cta-inline:min(6vw,35px)}.field-cta{padding-inline:var(--hero-cta-inline)}
 }
 
 /* One ink weight in the stamp copy and one rollover treatment throughout the header. */
@@ -382,7 +382,7 @@ body,button,input,select,textarea{font-family:var(--f)}
  .field-word{width:clamp(107px,28vw,170px)}
  .field-card h1{margin-block:20px}
  .field-copy{line-height:1.24}
- .field-cta{padding-inline:clamp(16px,9vw,66px)}
+ :root{--hero-cta-inline:clamp(16px,9vw,66px)}.field-cta{padding-inline:var(--hero-cta-inline)}
  #cookieNote{inset-inline:14px;top:calc(var(--field-nav) + 10px + env(safe-area-inset-top,0px));bottom:auto;width:min(460px,calc(100vw - 28px));margin-left:auto;max-width:none;flex-wrap:wrap;line-height:1.19}
  #cookieNote .cookie-copy{max-width:none}
  #cookieNote .cookie-actions{width:100%;display:flex;flex-direction:row;flex-wrap:wrap}
@@ -407,7 +407,7 @@ body,button,input,select,textarea{font-family:var(--f)}
  .field-card{width:min(47vw,380px);padding:11px 12px}
  .field-card h1{margin-block:9px;line-height:.83}
  .field-copy{line-height:1.14}
- .field-cta{margin-top:7px;min-height:43px;padding-inline:12px}
+ :root{--hero-cta-inline:12px}.field-cta{margin-top:7px;min-height:43px;padding-inline:var(--hero-cta-inline)}
  .field-word{width:24%;bottom:10px}
  #cookieNote{width:min(350px,48vw);right:12px;left:auto;top:calc(var(--field-nav) + 8px);padding:9px}
 }
@@ -651,3 +651,15 @@ body,button,input,select,textarea{font-family:var(--f)}
  #faq .faq-paper{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);column-gap:clamp(24px,4.7vw,68px)}
 }
 @media(max-width:860px){#faq .faq-paper{grid-template-columns:minmax(0,1fr)}}
+
+#scrapLoader{transition:opacity .22s ease,visibility .22s}
+#join .f2stk,#join .fsk{pointer-events:none;touch-action:auto;cursor:default}
+#join .f2card{max-width:850px}
+#join .f2-lead{max-width:74ch;text-wrap:balance}
+#join .f2card .f2btn{
+ display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;
+ width:min(100%,calc(17ch + 2 * var(--hero-cta-inline,100px)));height:auto;min-height:54px;
+ margin-top:28px;padding:8px 12px;border:0;border-radius:0;text-align:center;
+ background:#48482e;color:#fff;font:620 20px/1.2 var(--f);
+}
+#join .f2card .f2btn:hover{background:#383822;color:#fff}

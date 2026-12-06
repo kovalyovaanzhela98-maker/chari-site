@@ -19,7 +19,7 @@
   color-scheme:light;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:auto}
 body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--f);font-size:20px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body.lock{overflow:hidden}
 a{color:inherit}
@@ -1081,10 +1081,11 @@ footer{background:var(--blue);color:#fff}
 }
 @media(prefers-reduced-motion:reduce){#sgrid.sgrid .catalog-card .pim:hover img{transition:none;transform:none;object-fit:contain;padding:10%}}
 </style>
-<link rel="stylesheet" href="field-hero.css?v=chari-faq-title">
+<link rel="stylesheet" href="field-hero.css?v=chari-entry-and-final">
 <script id="chari-entry-position">
 if ('scrollRestoration' in history) history.scrollRestoration='manual';
-if(location.hash==='#box') history.replaceState(history.state,'',location.pathname+location.search);
+const entrySections=new Set(['#catalog','#catalog-products','#stickers','#box','#subscription','#faq','#join']);
+if(entrySections.has(location.hash)) history.replaceState(history.state,'',location.pathname+location.search);
 </script>
 </head><body>
 <a class="skip-main" href="#site-content">К содержанию</a>
@@ -1095,11 +1096,28 @@ if(location.hash==='#box') history.replaceState(history.state,'',location.pathna
 <script>
 (function(){
  const el=document.getElementById('scrapLoader'),percent=document.getElementById('loaderPercent'),words=document.getElementById('loaderWords');
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.remove();return}
  const phrases=['и можно выдохнуть','и отложим суету','и будет время для себя','тебе письмо ♡'];
- let closed=false,finished=0;
- const close=()=>{if(closed)return;closed=true;el.classList.add('loaded');setTimeout(()=>el.remove(),450)};
+ const started=performance.now(), minimum=1800;
+ let closed=false,finished=0,frame=0,lastPercent=-1,lastPhrase=0;
+ const close=()=>{
+  if(closed)return;
+  closed=true;clearTimeout(deadline);cancelAnimationFrame(frame);
+  if(finished>=3){percent.textContent='100%';words.textContent=phrases[3];}
+  el.classList.add('loaded');setTimeout(()=>el.remove(),250);
+ };
  const deadline=setTimeout(close,2800);
- const step=()=>{if(closed)return;finished++;percent.textContent=Math.round(finished/3*100)+'%';words.textContent=phrases[Math.min(finished,3)];if(finished===3){clearTimeout(deadline);setTimeout(close,300)}};
+ const step=()=>{finished++};
+ const render=now=>{
+  if(closed)return;
+  const elapsed=now-started, value=Math.min(finished>=3?99:94,Math.floor(elapsed/minimum*100));
+  if(value!==lastPercent){percent.textContent=value+'%';lastPercent=value}
+  const phrase=Math.min(2,Math.floor(elapsed/640));
+  if(phrase!==lastPhrase){words.textContent=phrases[phrase];lastPhrase=phrase}
+  if(elapsed>=minimum&&finished>=3){close();return}
+  frame=requestAnimationFrame(render);
+ };
+ frame=requestAnimationFrame(render);
  document.addEventListener('DOMContentLoaded',()=>{
   step();
   const hero=document.querySelector('.field-hero .field-photo');
@@ -1292,11 +1310,10 @@ if(location.hash==='#box') history.replaceState(history.state,'',location.pathna
       <img class="f2load" src="img/chill/s17.webp" alt="" aria-hidden="true">
       <h2>Займи место<br>в первом выпуске</h2>
       <p class="f2-lead">Конверт со стикерами и маленькими ритуалами раз в месяц. Напишем, когда откроется запись.</p>
-      <a class="btn btn-pink f2btn" href="#apply">Оставить заявку</a>
+      <a class="field-cta f2btn" href="#apply">Оставить заявку</a>
       <p class="f2-payment">Без оплаты сейчас</p>
 
     </div>
-    <span class="f2hint" aria-hidden="true">стикеры можно потаскать ✦</span>
   </section>
 </div>
 
@@ -1596,7 +1613,26 @@ addEventListener('resize',()=>updateHeader(),{passive:true});
 addEventListener('scroll',()=>{ updateHeader(); $('#mbar').classList.toggle('on',route.cur==='home'&&(scrollY>420||cart.length>0)); },{passive:true});
 
 const VIEWS=['home','apply','account'];
+let sectionScrollFrame=0;
+function stopSectionScroll(){cancelAnimationFrame(sectionScrollFrame);sectionScrollFrame=0}
+for(const type of ['wheel','touchstart','pointerdown']) addEventListener(type,stopSectionScroll,{passive:true});
+addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' ','Tab','Escape'].includes(e.key))stopSectionScroll()});
+function scrollToSection(target){
+ const from=scrollY, margin=parseFloat(getComputedStyle(target).scrollMarginTop)||0;
+ const to=Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,from+target.getBoundingClientRect().top-margin));
+ const distance=to-from;
+ if(Math.abs(distance)<2||matchMedia('(prefers-reduced-motion: reduce)').matches){scrollTo(0,to);return}
+ const duration=Math.min(800,Math.max(440,360+Math.abs(distance)*.24));
+ const start=performance.now();
+ function step(now){
+  const t=Math.min(1,(now-start)/duration), progress=t*t*(3-2*t);
+  scrollTo(0,from+distance*progress);
+  sectionScrollFrame=t<1?requestAnimationFrame(step):0;
+ }
+ sectionScrollFrame=requestAnimationFrame(step);
+}
 function route(){
+  stopSectionScroll();
   const h=(location.hash||'#home').slice(1);
   const el=!VIEWS.includes(h)&&document.getElementById(h);
   const anchor=el&&$('#v-home').contains(el)?h:null;
@@ -1609,10 +1645,20 @@ function route(){
   if(v==='apply'){ $('#applyMain').hidden=false; $('#applyDone').hidden=true; }
   closeLayer(); $('.toast')?.remove();
   if(h==='site-content') requestAnimationFrame(()=>$('#site-content').focus());
-  else if(anchor) requestAnimationFrame(()=>document.getElementById(anchor).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+  else if(anchor) scrollToSection(el);
   else scrollTo(0,0);
 }
 addEventListener('hashchange',route);
+document.addEventListener('click',event=>{
+ if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey)return;
+ const link=event.target.closest('a[href^="#"]');
+ if(!link||link.hasAttribute('download')||link.target&&link.target!=='_self')return;
+ const hash=link.getAttribute('href'), target=document.getElementById(hash.slice(1));
+ if(hash!=='#home'&&hash!=='#site-content'&&!(target&&$('#v-home').contains(target)))return;
+ event.preventDefault();
+ if(location.hash!==hash)history.pushState(null,'',hash);
+ route();
+});
 $$('[data-field-subscribe],[data-issue-subscribe]').forEach(button=>button.addEventListener('click',()=>{
  if(!cart.includes(CLUB.id)){cart.push(CLUB.id);upd();}
 }));
@@ -1633,11 +1679,6 @@ upd(); route();
  });
 })();
 
-/* стикеры в финальном блоке можно таскать */
-document.querySelectorAll('.fsk').forEach(el=>{let sx,sy,ox=0,oy=0;
-  el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);sx=e.clientX-ox;sy=e.clientY-oy;el.style.zIndex=5;});
-  el.addEventListener('pointermove',e=>{if(!el.hasPointerCapture(e.pointerId))return;ox=e.clientX-sx;oy=e.clientY-sy;el.style.translate=`${ox}px ${oy}px`;});
-  el.addEventListener('pointerup',e=>el.releasePointerCapture(e.pointerId));});
 </script>
 <script src="customer.js"></script>
 <script src="currency-picker.js"></script>
