@@ -973,6 +973,43 @@ footer{background:var(--blue);color:#fff}
 }
 @media(prefers-reduced-motion:reduce){.band #band{animation:none;max-width:100%;overflow:hidden}#sgrid.sgrid .catalog-card .pim:hover img{transition:none;transform:none;object-fit:contain;padding:5%}}
 </style>
+
+<style id="chari-faq-soft-corners">
+:root{--chari-r-sm:8px;--chari-r-md:12px;--chari-r-lg:17px}
+#faq.faq-section{background:#e8e0ec;color:#34283b;padding-block:clamp(42px,8vw,108px);scroll-margin-top:90px}
+#faq .faq-paper{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(24px,6.6vw,88px);align-items:center;padding:clamp(21px,5vw,68px);background:#fffaf7;border:1px solid #dcd0df;border-radius:var(--chari-r-lg)}
+#faq .faq-intro{min-width:0}
+#faq .faq-label{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:var(--chari-r-sm);background:#f0e7f2;color:#583b64;font:600 11px/1.35 var(--f)}
+#faq .faq-intro h2{color:#362739;font-size:clamp(38px,5.25vw,70px);letter-spacing:-.02em;line-height:1.04;margin:17px 0 14px}
+#faq .faq-intro h2 span{display:block;color:#80568b}
+#faq .faq-intro p{max-width:37ch;color:#55485e;line-height:1.6;font-size:clamp(13px,1.3vw,16px)}
+#faq a{color:#644071;text-decoration:underline;text-underline-offset:3px}
+#faq .faq-items{min-width:0;display:grid;gap:10px}
+#faq .faq-item{min-width:0;background:#f4eff5;border:1px solid #e1d7e5;border-radius:var(--chari-r-md)}
+#faq .faq-item[open]{background:#f0e8f2;border-color:#d6c7df}
+#faq summary{list-style:none;cursor:pointer}
+#faq summary::-webkit-details-marker{display:none}
+#faq .faq-item summary{min-height:53px;display:grid;grid-template-columns:minmax(0,1fr) 26px;gap:14px;align-items:center;padding:12px 15px;color:#392d40;font:700 clamp(13px,1.4vw,16px)/1.4 var(--f);border-radius:var(--chari-r-md)}
+#faq .faq-arrow{position:relative;width:26px;height:26px;display:inline-grid;place-items:center;flex:none;border-radius:50%;background:#745681;color:#fff}
+#faq .faq-arrow::before{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-1px) rotate(45deg);transition:transform .15s ease}
+#faq details[open]>summary .faq-arrow::before{transform:translateY(1px) rotate(225deg)}
+#faq .faq-item p{margin:0;padding:0 16px 16px;color:#524359;font:400 clamp(13px,1.24vw,15px)/1.65 var(--f)}
+#faq .faq-more{width:min(100%,760px);margin:18px auto 0;color:#45334d}
+#faq .faq-more>summary{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 10px;min-height:48px;color:#45334d;font:500 13px/1.4 var(--f);padding:7px 10px;border-radius:var(--chari-r-md)}
+#faq .faq-more>summary>span:not(.faq-arrow){text-decoration:underline;text-underline-offset:3px;font-weight:700}
+#faq .faq-more>summary .faq-arrow{width:20px;height:20px}
+#faq .faq-more .chat{margin-top:8px;border-radius:var(--chari-r-lg);box-shadow:none;overflow:hidden}
+#faq :is(summary,input,button):focus-visible{outline:2px solid #745681;outline-offset:3px}
+#hdr :is(.cartbtn,.currency-control select){border-radius:var(--chari-r-md)}
+.scrapbook-hero .msg .cta :is(.go,.hero-inside){border-radius:var(--chari-r-md)}
+.issue-piece :is(a,img){border-radius:var(--chari-r-sm)}
+#catalog .catalog-filters button{border-radius:var(--chari-r-sm)}
+#sgrid.sgrid .catalog-card .pim{border-radius:var(--chari-r-md)}
+.f2card,.account-paper,.dn-card,.mcard{border-radius:var(--chari-r-lg)}
+.f2card .f2btn,.account-paper :is(input,button),.apx-step :is(input,select),.apx-bot .apx-send{border-radius:var(--chari-r-md)}
+@media(max-width:720px){#faq .faq-paper{grid-template-columns:minmax(0,1fr);gap:24px}#faq .faq-intro h2 span{display:inline}}
+@media(prefers-reduced-motion:reduce){#faq .faq-arrow::before{transition:none}}
+</style>
 </head><body>
 <a class="skip-main" href="#site-content">К содержанию</a>
 <div class="scrap-loader" id="scrapLoader" role="status" aria-label="Загружаем чари">
@@ -1133,19 +1170,40 @@ footer{background:var(--blue);color:#fff}
     </div>
   </section>
 
-  <section class="sec chatsec" id="faq">
-    <div class="chatdeco" aria-hidden="true">
-      <img class="cd1" src="img/sh-lime.webp" alt=""><img class="cd2" src="img/sh-ast.webp" alt=""><img class="cd3" src="img/sh-mint.webp" alt="">
-      <svg class="cd4" viewBox="0 0 24 24"><path d="M12 1c1 6.2 3.6 9.6 11 11-7.4 1.4-10 4.8-11 11-1-6.2-3.6-9.6-11-11 7.4-1.4 10-4.8 11-11Z" fill="#fff"/></svg>
-      <svg class="cd5" viewBox="0 0 24 24"><path d="M12 1c1 6.2 3.6 9.6 11 11-7.4 1.4-10 4.8-11 11-1-6.2-3.6-9.6-11-11 7.4-1.4 10-4.8 11-11Z" fill="#fff"/></svg>
-      <img class="cd6" src="img/c-wizard.webp" alt="">
-    </div>
-    <div class="wrap chatw">
-      <div class="chathead">
-        <h2>Спроси у чари</h2>
-        <p>Про выпуск, доставку и заявку. Если вопрос личный, лучше написать нам в <a href="https://www.instagram.com/chari.mail_club/" target="_blank" rel="noopener">Instagram</a>.</p>
+  <section class="sec faq-section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="faq-paper">
+        <div class="faq-intro">
+          <span class="faq-label"><span aria-hidden="true">✦</span> справочник чари</span>
+          <h2 id="faq-title">Частые <span>вопросы</span></h2>
+          <p>Про конверт, заявку и доставку. Если хочешь спросить лично, мы <a href="https://www.instagram.com/chari.mail_club/" target="_blank" rel="noopener">в Instagram ↗</a>.</p>
+        </div>
+        <div class="faq-items">
+          <details class="faq-item" name="chari-faq" open>
+            <summary><span>Что будет в конверте?</span><span class="faq-arrow" aria-hidden="true"></span></summary>
+            <p>В первом выпуске «Диджитал детокс» будут лист стикеров, письмо, постер, открытки и закладки. <a href="#box">Посмотреть выпуск ↗</a></p>
+          </details>
+          <details class="faq-item" name="chari-faq">
+            <summary><span>Сколько стоит подписка?</span><span class="faq-arrow" aria-hidden="true"></span></summary>
+            <p>25 BYN в месяц за конверт. Подавать заявку можно без оплаты. Стоимость доставки уточним перед запуском.</p>
+          </details>
+          <details class="faq-item" name="chari-faq">
+            <summary><span>Как оставить заявку?</span><span class="faq-arrow" aria-hidden="true"></span></summary>
+            <p>Оставь email или Telegram, чтобы мы могли написать, когда откроется запись. Заявка бесплатная и ни к чему не обязывает.</p>
+          </details>
+          <details class="faq-item" name="chari-faq">
+            <summary><span>Куда вы доставляете?</span><span class="faq-arrow" aria-hidden="true"></span></summary>
+            <p>На старте отправляем по Беларуси, Европочтой или Белпочтой. Сроки и тарифы сообщим перед запуском.</p>
+          </details>
+          <details class="faq-item" name="chari-faq">
+            <summary><span>Можно купить что-то по отдельности?</span><span class="faq-arrow" aria-hidden="true"></span></summary>
+            <p>Да, подписка не нужна. Стикеры, открытки, постеры и карточки есть <a href="#catalog">в каталоге ↗</a>.</p>
+          </details>
+        </div>
       </div>
-      <div class="chat" aria-live="polite">
+      <details class="faq-more">
+        <summary>Не нашла свой вопрос? <span>Спросить у чари</span><span class="faq-arrow" aria-hidden="true"></span></summary>
+      <div class="chat">
         <div class="chattop"><div class="ava-stack"><img src="img/c-cat.webp" alt=""></div><div><b>чари</b><span>ответы о почтовом клубе</span></div></div>
         <div class="chatlog" id="chatlog" role="log" aria-label="Переписка с чари"></div>
         <div class="chips" id="chips" role="group" aria-label="Вопросы"></div>
@@ -1156,6 +1214,7 @@ footer{background:var(--blue);color:#fff}
         </form>
         <p class="chat-help" id="chatHelp">Ответы из справочника чари. Личные вопросы — <a href="https://www.instagram.com/chari.mail_club/" target="_blank" rel="noopener">команде в Instagram ↗</a></p>
       </div>
+      </details>
     </div>
   </section>
 
