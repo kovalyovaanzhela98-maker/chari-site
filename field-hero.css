@@ -331,3 +331,18 @@ body,button,input,select,textarea{font-family:var(--f)}
  .field-copy{font-size:12px;line-height:1.16}
  .field-cta{padding-inline:min(6vw,35px)}
 }
+
+/* One ink weight in the stamp copy and one rollover treatment throughout the header. */
+.field-kicker,.field-copy{font-weight:400;font-synthesis:none}
+.field-cta,.field-cta:focus-visible{border-radius:0}
+#hdr .wrap :is(.logo,nav.main a,.account-link,.pillbtn.cartbtn,.iconbtn.burger,.currency-control){transition:opacity .15s ease}
+@media(hover:hover){
+ #hdr .wrap :is(.logo,nav.main a,.account-link,.pillbtn.cartbtn,.iconbtn.burger,.currency-control):hover{opacity:.72;background:transparent;box-shadow:none;filter:none;text-decoration:none}
+ #hdr .wrap :is(.logo,nav.main a,.account-link,.pillbtn.cartbtn,.iconbtn.burger,.currency-control):hover::after{content:none}
+}
+@media(hover:none){
+ #hdr .wrap :is(.logo,nav.main a,.account-link,.pillbtn.cartbtn,.iconbtn.burger,.currency-control):hover{background:transparent;box-shadow:none;filter:none;text-decoration:none}
+}
+@media(prefers-reduced-motion:reduce){
+ #hdr .wrap :is(.logo,nav.main a,.account-link,.pillbtn.cartbtn,.iconbtn.burger,.currency-control){transition:none}
+}
