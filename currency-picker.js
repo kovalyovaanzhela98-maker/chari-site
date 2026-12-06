@@ -73,5 +73,5 @@
   paint();
   trigger.hidden=false;
   native.hidden=true;
-  fallback.hidden=true;
+  fallback.setAttribute('hidden','');
 })();
