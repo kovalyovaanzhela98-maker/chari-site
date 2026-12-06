@@ -1081,7 +1081,7 @@ footer{background:var(--blue);color:#fff}
 }
 @media(prefers-reduced-motion:reduce){#sgrid.sgrid .catalog-card .pim:hover img{transition:none;transform:none;object-fit:contain;padding:10%}}
 </style>
-<link rel="stylesheet" href="field-hero.css?v=product-favorites-type20-fit">
+<link rel="stylesheet" href="field-hero.css?v=product-outlines-2px">
 <script id="chari-entry-position">
 if ('scrollRestoration' in history) history.scrollRestoration='manual';
 if(location.hash==='#box') history.replaceState(history.state,'',location.pathname+location.search);
@@ -1488,10 +1488,8 @@ function openItem(id){
       <div class="product-actions">
         <button type="button" class="btn product-cart${on?' is-added':''}" data-add="${x.id}" data-product-cart aria-pressed="${on}">${on?'Убрать из корзины':'В корзину'}</button>
         <button type="button" class="product-favorite" data-favorite="${x.id}" aria-label="Избранное" aria-pressed="${favorite}" title="${favorite?'Убрать из избранного':'Добавить в избранное'}">
-          <svg width="30" height="30" viewBox="0 0 291 300" aria-hidden="true" focusable="false">
-            <defs><path id="product-favorite-flower" d="M186.986 51.6809L162.284 17.4883C131.786 -16.9014 74.4093 2.54669 71.4243 48.6719C70.5688 61.9236 72.2282 75.917 71.2128 89.2439C58.6573 94.0742 44.7292 96.9799 32.3241 101.984C-11.3781 119.615 -10.5884 181.283 33.6121 198.45C45.7445 203.163 59.0757 206.228 71.3538 210.697C72.0918 223.981 70.5876 237.97 71.4244 251.175C74.3858 297.976 132.867 317.166 162.97 281.636L187.263 248.663C204.632 252.104 224.145 263.685 242.101 262.662C280.12 260.488 304.042 216.513 283.392 183.949L258.93 149.93L282.739 117.127C307.586 78.0857 272.392 28.2005 226.932 38.9079L186.995 51.6809L186.986 51.6809Z"/><clipPath id="product-favorite-inside"><use href="#product-favorite-flower"/></clipPath></defs>
-            <use class="favorite-fill" href="#product-favorite-flower"/>
-            <use class="favorite-stroke" href="#product-favorite-flower" clip-path="url(#product-favorite-inside)"/>
+          <svg width="30" height="30" viewBox="-14 -14 319 328" aria-hidden="true" focusable="false">
+            <path class="favorite-shape" vector-effect="non-scaling-stroke" d="M186.986 51.6809L162.284 17.4883C131.786 -16.9014 74.4093 2.54669 71.4243 48.6719C70.5688 61.9236 72.2282 75.917 71.2128 89.2439C58.6573 94.0742 44.7292 96.9799 32.3241 101.984C-11.3781 119.615 -10.5884 181.283 33.6121 198.45C45.7445 203.163 59.0757 206.228 71.3538 210.697C72.0918 223.981 70.5876 237.97 71.4244 251.175C74.3858 297.976 132.867 317.166 162.97 281.636L187.263 248.663C204.632 252.104 224.145 263.685 242.101 262.662C280.12 260.488 304.042 216.513 283.392 183.949L258.93 149.93L282.739 117.127C307.586 78.0857 272.392 28.2005 226.932 38.9079L186.995 51.6809L186.986 51.6809Z"/>
           </svg>
         </button>
       </div>
