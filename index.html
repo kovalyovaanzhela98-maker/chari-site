@@ -1080,7 +1080,7 @@ footer{background:var(--blue);color:#fff}
 }
 @media(prefers-reduced-motion:reduce){#sgrid.sgrid .catalog-card .pim:hover img{transition:none;transform:none;object-fit:contain;padding:10%}}
 </style>
-<link rel="stylesheet" href="field-hero.css?v=chari-mixed-card-hover">
+<link rel="stylesheet" href="field-hero.css?v=chari-four-products">
 <script id="chari-entry-position">
 if ('scrollRestoration' in history) history.scrollRestoration='manual';
 if(location.hash==='#box') history.replaceState(history.state,'',location.pathname+location.search);
@@ -1441,7 +1441,7 @@ function plus(x){ const on=cart.includes(x.id); return `<button type="button" cl
 function blobSvg(i,col,cls){ return `<svg class="blob ${cls||''}" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${BLOBS[i%BLOBS.length]}" fill="${col}"/></svg>`; }
 const PRODUCT_TONES={"k1":["#b8c5a5","#386340"],"k2":["#d8a9b5","#7f3b53"],"k3":["#aca3c9","#513d72"],"k4":["#e4b7a4","#7b4739"],"k5":["#c9bd84","#5b5328"],"k6":["#acc3d4","#385c79"],"k7":["#b9c68a","#44552a"],"o1":["#afc7d7","#3a5a71"],"o2":["#dfc178","#65461f"],"o3":["#b7c8b3","#3d5f48"],"o4":["#d4bad9","#5c3b6b"],"o5":["#c9c4a0","#525331"],"o6":["#acbecd","#3a5872"],"o7":["#e5afbd","#82394e"],"o8":["#b9c69e","#40572f"]};
 function productTone(id){const [bg,ink]=PRODUCT_TONES[id]||['#d8c8db','#523a58'];return `--item-bg:${bg};--item-ink:${ink}`;}
-const CATALOG_FEATURED=['o1','k6','o2'];
+const CATALOG_FEATURED=['o1','k6','o2','o3'];
 const CATALOG_CUTS={o1:'rectangle',k6:'scalloped',o2:'wave'};
 function renderCatalog(){
   const items=CATALOG_FEATURED.map(id=>ST.find(item=>item.id===id)).filter(Boolean);
