@@ -552,7 +552,7 @@ body,button,input,select,textarea{font-family:var(--f)}
 .product-dialog .product-cart{width:100%;max-width:none;min-height:52px;margin:0;padding:8px 10px;border:2px solid var(--product-action);border-radius:0;background:var(--product-action);color:#fffaf0;font:700 20px/1.16 var(--f);white-space:normal}
 .product-dialog .product-cart:hover{background:#374158;color:#fffaf0}
 .product-dialog .product-cart.is-added,.product-dialog .product-cart.is-added:hover{background:#e8eaf0;color:var(--product-action);border-color:var(--product-action)}
-.product-dialog .product-favorite{display:grid;place-items:center;min-height:52px;padding:0;border:2px solid #434e6861;border-radius:0;background:transparent;color:var(--product-action);cursor:pointer}
+.product-dialog .product-favorite{display:grid;place-items:center;min-height:52px;padding:0;border:2px solid currentColor;border-radius:0;background:transparent;color:var(--product-action);cursor:pointer}
 .product-dialog .product-favorite:focus-visible,.product-dialog .product-cart:focus-visible{outline:2px solid var(--product-action);outline-offset:3px}
 .product-dialog .favorite-shape{fill:currentColor;fill-opacity:0;stroke:currentColor;stroke-width:2px;stroke-linejoin:round}
 @media(hover:hover){.product-dialog .product-favorite:hover .favorite-shape{fill-opacity:.5}}
