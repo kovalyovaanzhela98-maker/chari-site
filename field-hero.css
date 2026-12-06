@@ -486,3 +486,30 @@ body,button,input,select,textarea{font-family:var(--f)}
  #catalog .catalog-intro{grid-template-columns:1fr}
  #catalog .catalog-cta{justify-self:start;min-height:48px}
 }
+
+/* A single uninterrupted, almost-white storefront and one browsable row. */
+#catalog{background:#fcfbf7}
+#catalog .catalog-heading{background:transparent}
+#catalog .catalog-heading::before{content:none}
+#catalog #sgrid.sgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,3vw,40px);padding:4px 4px 12px}
+#catalog #sgrid .catalog-tile{display:flex;flex-direction:column;align-items:stretch;width:100%;height:100%;padding:0;border:0;border-radius:0;background:transparent;color:inherit;text-align:left;cursor:pointer}
+#catalog #sgrid .catalog-tile *{cursor:pointer}
+#catalog #sgrid .catalog-tile:focus-visible{outline:2px solid #6b403b;outline-offset:2px}
+#catalog #sgrid.sgrid .catalog-card .pim{background:none!important;border-radius:0;box-shadow:none;aspect-ratio:1.04}
+#catalog #sgrid.sgrid .catalog-card .pim::before{content:none}
+#catalog #sgrid.sgrid .catalog-card .pim img{border-radius:0}
+#catalog #sgrid.sgrid .catalog-card .pinfo{flex:0 0 auto;align-items:flex-start;padding-inline:0}
+@media(max-width:600px){
+ #catalog #sgrid.sgrid{grid-template-columns:repeat(3,minmax(117px,40%));overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:4px}
+ #catalog #sgrid.sgrid .catalog-card{scroll-snap-align:start}
+}
+
+/* One light sheet behind both the catalogue title and the products. */
+#catalog{position:relative;isolation:isolate}
+#catalog::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.38;
+ background:
+   linear-gradient(to right,#7366592b 1px,transparent 1px) 0 0 / 22px 22px,
+   linear-gradient(to bottom,#7366592b 1px,transparent 1px) 0 0 / 22px 22px,
+   url('hero-stamp-paper.webp') center / cover no-repeat;
+}
