@@ -1081,7 +1081,7 @@ footer{background:var(--blue);color:#fff}
 }
 @media(prefers-reduced-motion:reduce){#sgrid.sgrid .catalog-card .pim:hover img{transition:none;transform:none;object-fit:contain;padding:10%}}
 </style>
-<link rel="stylesheet" href="field-hero.css?v=product-outline-color">
+<link rel="stylesheet" href="field-hero.css?v=chari-faq-peony">
 <script id="chari-entry-position">
 if ('scrollRestoration' in history) history.scrollRestoration='manual';
 if(location.hash==='#box') history.replaceState(history.state,'',location.pathname+location.search);
@@ -1256,7 +1256,7 @@ if(location.hash==='#box') history.replaceState(history.state,'',location.pathna
         <div class="faq-intro">
           <span class="faq-label"><span aria-hidden="true">✦</span> справочник чари</span>
           <h2 id="faq-title">Частые <span>вопросы</span></h2>
-          <p>Про конверт, заявку и доставку. Если хочешь спросить лично, мы <a href="https://www.instagram.com/chari.mail_club/" target="_blank" rel="noopener">в Instagram ↗</a>.</p>
+          <p>Про конверт, заявку и доставку.</p>
         </div>
         <div class="faq-items">
           <details class="faq-item" name="chari-faq" open>
@@ -1280,21 +1280,8 @@ if(location.hash==='#box') history.replaceState(history.state,'',location.pathna
             <p>Да, подписка не нужна. Стикеры, открытки, постеры и карточки есть <a href="#catalog">в каталоге ↗</a>.</p>
           </details>
         </div>
+        <p class="faq-note">Если хочешь спросить лично, мы <a href="https://www.instagram.com/chari.mail_club/" target="_blank" rel="noopener">в Instagram ↗</a>.</p>
       </div>
-      <details class="faq-more">
-        <summary>Не нашла свой вопрос? <span>Спросить у чари</span><span class="faq-arrow" aria-hidden="true"><svg aria-hidden="true" ><use href="#chari-icon-chevron"/></svg></span></summary>
-      <div class="chat">
-        <div class="chattop"><div class="ava-stack"><img src="img/c-cat.webp" alt=""></div><div><b>чари</b><span>ответы о почтовом клубе</span></div></div>
-        <div class="chatlog" id="chatlog" role="log" aria-label="Переписка с чари"></div>
-        <div class="chips" id="chips" role="group" aria-label="Вопросы"></div>
-        <form class="chat-compose" id="chatForm">
-          <label class="sr-only" for="chatQuestion">Твой вопрос о чари</label>
-          <input id="chatQuestion" type="text" placeholder="Напиши свой вопрос…" maxlength="500" autocomplete="off" aria-describedby="chatHelp" required>
-          <button id="chatSend" type="submit" aria-label="Отправить вопрос">↑</button>
-        </form>
-        <p class="chat-help" id="chatHelp">Ответы из справочника чари. Личные вопросы — <a href="https://www.instagram.com/chari.mail_club/" target="_blank" rel="noopener">команде в Instagram ↗</a></p>
-      </div>
-      </details>
     </div>
   </section>
 
@@ -1399,7 +1386,6 @@ if(location.hash==='#box') history.replaceState(history.state,'',location.pathna
 </aside>
 
 
-<script src="answers.js"></script>
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const IMG=n=>`img/${n}.webp`;
@@ -1428,7 +1414,6 @@ const BLOBS=["M90.8 44.6 C90.5 54.3 86.7 74.8 78.3 81.1 C69.9 87.4 50.9 82.9 40.
 const BCOL=['#F7DCEA','#EBF3C4','#DCEBF8','#E9DEF6','#DDF3E4','#FBE6D6'];
 const TINT={"c-cat": "#F0E1DB", "c-tree": "#E4ECD6", "c-wizard": "#E9EFD2", "c-sheet": "#EEDDE1", "c-detox": "#F4D7D9", "c-sudoku": "#EDE0DE", "c-21": "#EDDEE5", "c-grumpy": "#F3D9D8", "c-good": "#E6DEF3", "c-mozhno": "#EBE0E0", "c-mush": "#EFE3DC", "c-newyear": "#F4DAD7", "c-blur": "#F4DFD7", "c-treedraw": "#EFDFDC", "c-dog": "#F4D8D7", "set-frame-800": "#EEDDDE"};
 const ALL=[CLUB,...ST];
-const FAQ=ChariAnswers.entries.map(x=>[x.q,x.a]);
 let cart=store.get('chari-cart2',[]).filter(id=>ALL.some(p=>p.id===id));
 
 const bw=['письма','стикеры','открытки','чари','календарики'];
@@ -1647,30 +1632,6 @@ upd(); route();
  });
 })();
 
-/* FAQ: свободный ввод, известные ответы и безопасная передача команде. */
-(function(){
- const WHO=[['чари','c-cat']];
- const log=$('#chatlog'),chips=$('#chips'),form=$('#chatForm'),input=$('#chatQuestion'),send=$('#chatSend');
- let busy=false,turn=0;
- const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- function add(text,me=false){
-  const row=document.createElement('div');row.className='cm '+(me?'me':'bot');
-  const [name,img]=WHO[turn++%WHO.length];
-  row.innerHTML=(me?'':'<img class="ava" src="img/'+img+'.webp" alt="">')+'<div class="bub">'+(me?'':'<b>'+name+'</b>')+esc(text)+'</div>';
-  log.appendChild(row);while(log.children.length>60)log.firstElementChild.remove();log.scrollTop=log.scrollHeight;
- }
- function ask(text){
-  text=text.trim().slice(0,500);if(!text||busy)return;
-  busy=true;send.disabled=true;chips.querySelectorAll('button').forEach(b=>b.disabled=true);
-  add(text,true);input.value='';
-  const result=ChariAnswers.answer(text);
-  setTimeout(()=>{add(result);busy=false;send.disabled=false;chips.querySelectorAll('button').forEach(b=>b.disabled=false);},matchMedia('(prefers-reduced-motion: reduce)').matches?0:350);
- }
- chips.innerHTML=[0,2,3,4,5,6].map(i=>'<button class="chip" type="button" data-q="'+i+'">'+esc(FAQ[i][0])+'</button>').join('');
- chips.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)ask(FAQ[+b.dataset.q][0]);});
- form.addEventListener('submit',e=>{e.preventDefault();ask(input.value);});
- add('Привет! Что хочешь узнать про чари?');
-})();
 /* стикеры в финальном блоке можно таскать */
 document.querySelectorAll('.fsk').forEach(el=>{let sx,sy,ox=0,oy=0;
   el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);sx=e.clientX-ox;sy=e.clientY-oy;el.style.zIndex=5;});
