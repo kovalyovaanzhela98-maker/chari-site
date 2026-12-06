@@ -1,5 +1,5 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="чари — почтовый клуб стикеров. Конверт со стикерами и маленькими ритуалами раз в месяц по Беларуси."><meta property="og:title" content="чари — почтовый клуб стикеров"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><title>чари — почтовый клуб стикеров</title>
-<link rel="preload" as="image" href="img/issue-detox-cover.webp" fetchpriority="high">
+<link rel="preload" as="image" href="img/chari-field-hero.webp" fetchpriority="high">
 <meta name="claude:viewport-fit-sides" content="cover">
 
 <title>чари — почтовый клуб стикеров</title>
@@ -1080,6 +1080,7 @@ footer{background:var(--blue);color:#fff}
 }
 @media(prefers-reduced-motion:reduce){#sgrid.sgrid .catalog-card .pim:hover img{transition:none;transform:none;object-fit:contain;padding:10%}}
 </style>
+<link rel="stylesheet" href="field-hero.css">
 </head><body>
 <a class="skip-main" href="#site-content">К содержанию</a>
 <div class="scrap-loader" id="scrapLoader" role="status" aria-label="Загружаем чари">
@@ -1096,7 +1097,7 @@ footer{background:var(--blue);color:#fff}
  const step=()=>{if(closed)return;finished++;percent.textContent=Math.round(finished/3*100)+'%';words.textContent=phrases[Math.min(finished,3)];if(finished===3){clearTimeout(deadline);setTimeout(close,300)}};
  document.addEventListener('DOMContentLoaded',()=>{
   step();
-  const hero=document.querySelector('.hero .set');
+  const hero=document.querySelector('.field-hero .field-photo');
   if(!hero||hero.complete)step();else {let done=false;const ready=()=>{if(done)return;done=true;step()};hero.addEventListener('load',ready,{once:true});hero.addEventListener('error',ready,{once:true})}
   if(document.fonts)document.fonts.ready.then(step,step);else step();
  },{once:true});
@@ -1141,6 +1142,8 @@ footer{background:var(--blue);color:#fff}
 <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></symbol>
 </defs></svg>
 
+<!-- Coolicons by Kryston Schwarze, CC BY 4.0: https://coolicons.cool/ -->
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><symbol id="ci-user" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0-8 0M6 21a6 6 0 1 1 12 0"/></symbol><symbol id="ci-bag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2Zm4-2a3 3 0 0 1 6 0"/></symbol><symbol id="ci-chevron" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m8 10l4 4l4-4"/></symbol><symbol id="ci-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 7h14M5 12h14m-7 5h7"/></symbol><symbol id="ci-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m14 17l5-5l-5-5m5 5H5"/></symbol></svg>
 <header id="hdr">
   <div class="wrap">
     <a class="logo" href="#home" aria-label="чари — на главную">
@@ -1153,10 +1156,10 @@ footer{background:var(--blue);color:#fff}
       <a href="#faq">Вопросы</a>
     </nav>
     <div class="hr">
-      <a class="account-link" href="#account" aria-label="Личный кабинет">Кабинет</a>
-      <a class="pillbtn cartbtn" href="#apply" aria-label="Корзина"><svg><use href="#i-bag"/></svg><span class="n" id="cartN"></span></a>
-      <label class="currency-control"><span class="sr-only">Валюта отображения цен</span><select id="currencySelect" aria-label="Валюта отображения цен"><option>BYN</option><option disabled>RUB</option><option disabled>USD</option><option disabled>EUR</option></select></label>
-      <button class="iconbtn burger" id="menuBtn" aria-label="Меню"><svg><use href="#i-menu"/></svg></button>
+      <a class="account-link" href="#account" aria-label="Личный кабинет"><svg aria-hidden="true"><use href="#ci-user"/></svg><span>Кабинет</span></a>
+      <a class="pillbtn cartbtn" href="#apply" aria-label="Корзина"><svg aria-hidden="true"><use href="#ci-bag"/></svg><span class="n" id="cartN"></span></a>
+      <label class="currency-control"><span class="sr-only">Валюта отображения цен</span><select id="currencySelect" aria-label="Валюта отображения цен"><option>BYN</option><option disabled>RUB</option><option disabled>USD</option><option disabled>EUR</option></select><svg class="currency-chevron" aria-hidden="true"><use href="#ci-chevron"/></svg></label>
+      <button class="iconbtn burger" id="menuBtn" aria-label="Меню"><svg aria-hidden="true"><use href="#ci-menu"/></svg></button>
     </div>
   </div>
 </header>
@@ -1180,25 +1183,23 @@ footer{background:var(--blue);color:#fff}
  </div></div>
 </section>
 <div id="v-home">
-  <section class="hero scrapbook-hero">
-    <div class="xrays" aria-hidden="true"></div>
-    <img class="shp bg1" src="img/sh-lime.webp" alt="" aria-hidden="true">
-    <div class="pcard">
-      <div class="msg"><span class="scrap-eyebrow">почтовый клуб · Беларусь</span>
-        <h1>Выдохни. <span>Тебе письмо</span></h1>
-        <p class="t">Раз в месяц — конверт со стикерами и маленькими ритуалами, чтобы отложить телефон и побыть с собой.</p>
-        <div class="cta"><a class="go" href="#apply">Оставить заявку <svg aria-hidden="true"><use href="#i-arr"/></svg></a><a class="ln hero-inside" href="#box"><span>Что внутри</span><svg aria-hidden="true"><use href="#i-arr"/></svg></a></div>
-      </div>
-      <div class="setcol"><img class="hero-tape" src="img/scrap-tape.webp" alt="" aria-hidden="true"><img class="hero-butterfly" src="img/scrap-butterfly.webp" alt="" aria-hidden="true"><span class="hero-note">маленькая пауза<br>в большом дне ♡</span>
-        <div class="pixstar" aria-hidden="true"><i></i></div>
-        <img class="shp burst" src="img/sh-burst.webp" alt="" aria-hidden="true">
-        <img class="shp mint" src="img/sh-mint.webp" alt="" aria-hidden="true">
-        <div class="issue-hero-art" role="group" aria-label="Макеты выпуска «Диджитал детокс»">
-          <img src="img/issue-detox-cover.webp" alt="Постер «Диджитал детокс»" width="618" height="864" class="set issue-hero-cover" fetchpriority="high" decoding="async">
-          <img src="img/issue-detox-stickers.webp" alt="Лист стикеров из выпуска" width="515" height="729" class="issue-hero-sheet" decoding="async">
+  <section class="field-hero" aria-labelledby="field-title">
+    <div class="field-ribbon" aria-hidden="true">
+      <span>Письмо · открытки · стикеры</span>
+      <span>Письмо · открытки · стикеры</span>
+      <span>Письмо · открытки · стикеры</span>
+    </div>
+    <div class="field-scene">
+      <img class="field-photo" src="img/chari-field-hero.webp" alt="" fetchpriority="high" decoding="async">
+      <div class="field-inner">
+        <div class="field-card">
+          <p class="field-kicker">Почтовый клуб CHARI</p>
+          <h1 id="field-title">Письмо<br>в твой ящик.</h1>
+          <p class="field-copy">Раз в месяц отправляем по Беларуси конверт с письмом, открытками и стикерами.</p>
+          <a class="field-cta" href="#box">Смотреть выпуск <svg aria-hidden="true"><use href="#ci-arrow"/></svg></a>
         </div>
-        <img class="shp lime" src="img/sh-lime.webp" alt="" aria-hidden="true">
-        <img class="shp ast" src="img/sh-ast.webp" alt="" aria-hidden="true">
+        <img class="field-sticker" src="img/chill/s16.webp" alt="" aria-hidden="true" width="300" height="300" decoding="async">
+        <svg class="field-word" viewBox="205 238 432 122" fill="currentColor" aria-hidden="true" focusable="false"><use href="#word" x="205" y="238" width="432" height="122"/></svg>
       </div>
     </div>
   </section>

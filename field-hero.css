@@ -1,0 +1,60 @@
+/* CHARI field edition. Isolated to the existing top navigation and landing hero. */
+:root{--field-inset:clamp(20px,4.2vw,64px);--field-nav:72px;--field-ink:#28362a;--field-paper:#edf0cd;--field-butter:#f0dc8b;--field-header:#f5edc7}
+#hdr,#hdr.scrolled{background:var(--field-header);color:var(--field-ink);box-shadow:0 1px 0 #31402a22;backdrop-filter:none;padding-top:env(safe-area-inset-top,0px)}
+#hdr.scrolled{background:#fffaf0}
+#hdr .wrap{position:relative;max-width:1600px;height:var(--field-nav);padding-inline:max(var(--field-inset),env(safe-area-inset-left,0px)) max(var(--field-inset),env(safe-area-inset-right,0px));gap:18px}
+#hdr .logo .word{height:auto;width:clamp(89px,8.2vw,118px)}
+#hdr nav.main{position:absolute;left:50%;transform:translateX(-50%);margin:0;gap:clamp(17px,2.4vw,36px);white-space:nowrap}
+#hdr nav.main a,#hdr .account-link{font:500 14px/1.2 'Geist Mono',monospace;opacity:1}
+#hdr .hr{align-items:center;gap:clamp(8px,1.35vw,22px)}
+#hdr .account-link{gap:7px;padding:0 4px;color:inherit}
+#hdr .hr svg{height:20px;width:20px;fill:none;flex:none}
+#hdr .pillbtn.cartbtn{position:relative;color:#fff9e6;background:#35492d;box-shadow:none;border:0;border-radius:0 0 12px 12px;min-width:49px;min-height:48px;padding:0 12px 0;align-self:start;transform:translateY(calc(-1 * (var(--field-nav) - 48px) / 2));gap:5px}
+#hdr .pillbtn.cartbtn:hover{background:#435a36;color:#fff9e6}
+#hdr .pillbtn.cartbtn .n:not(:empty){position:absolute;right:3px;top:7px;line-height:1;font-size:10px;color:#243623;background:#f0dc8b;min-width:16px;height:16px;padding:0 3px}
+#hdr .currency-control{position:relative;display:flex}
+#hdr .currency-control::after{content:none}
+#hdr .currency-control select{color:inherit;background:transparent;border:0;border-radius:6px;min-height:44px;min-width:58px;padding:0 18px 0 5px;font:550 14px/1 'Geist Mono',monospace;appearance:none;cursor:pointer}
+#hdr .currency-control .currency-chevron{width:15px;height:15px;position:absolute;right:3px;top:50%;transform:translateY(-50%);pointer-events:none}
+#hdr .iconbtn.burger{color:inherit;background:transparent;box-shadow:none;border:0;min-width:44px;min-height:44px;border-radius:8px}
+#hdr :is(a,select,button):focus-visible,.field-cta:focus-visible{outline:2px solid #5b3e70;outline-offset:3px;border-radius:6px}
+.field-hero{margin:0;padding-top:calc(var(--field-nav) + env(safe-area-inset-top,0px));font-family:'Geist Mono',monospace;background:#738992;color:var(--field-ink)}
+.field-ribbon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;text-align:center;min-height:29px;background:var(--field-butter);font-size:clamp(10px,1.1vw,15px);font-weight:680;line-height:1.2;letter-spacing:.015em;text-transform:uppercase}
+.field-scene{position:relative;isolation:isolate;overflow:hidden}
+.field-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 56%;z-index:-2}
+.field-scene::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 58%,#2537222e 80%,#29382246);pointer-events:none;z-index:-1}
+.field-inner{position:relative;min-height:clamp(530px,47vw,750px);max-width:1600px;margin:0 auto;padding:clamp(25px,3vw,48px) var(--field-inset)}
+.field-card{position:relative;z-index:2;max-width:clamp(276px,29vw,402px);padding:clamp(18px,2.15vw,33px);background:var(--field-paper);border:1px solid #66744e;box-shadow:2px 3px 0 #25312131;border-radius:4px}
+.field-kicker{font-size:clamp(11px,1vw,14px);line-height:1.25;text-transform:uppercase;font-weight:650;letter-spacing:.025em}
+.field-card h1{color:inherit;margin:12px 0 11px;font:400 clamp(43px,4.05vw,68px)/.93 'Santa Catarina',serif;letter-spacing:-.025em;text-transform:uppercase;text-wrap:normal}
+.field-copy{font-size:clamp(13px,1.19vw,17px);line-height:1.47;max-width:34ch}
+.field-cta{margin-top:18px;display:inline-flex;align-items:center;gap:14px;min-height:44px;padding:7px 13px;background:#34482d;color:#fff9e5;text-decoration:none;border-radius:7px;font-size:clamp(12px,1.02vw,15px);font-weight:620}
+.field-cta:hover{background:#405b34}
+.field-cta svg{width:18px;height:18px;flex:none}
+.field-sticker{width:clamp(160px,24vw,365px);height:auto;position:absolute;z-index:1;top:clamp(36px,6.6vw,102px);left:54%;transform:translateX(-50%) rotate(9deg);filter:drop-shadow(0 6px 6px #26312138);pointer-events:none}
+.field-word{position:absolute;inset-inline:0;margin-inline:auto;bottom:clamp(24px,4.3vw,65px);width:min(65%,910px);height:auto;color:#fff8e3;pointer-events:none;z-index:1;filter:drop-shadow(0 3px 2px #28352131)}
+@media(max-width:980px){
+ #hdr nav.main{display:none}
+ #hdr .iconbtn.burger{display:inline-flex;align-items:center;justify-content:center}
+}
+@media(max-width:650px){
+ :root{--field-nav:60px;--field-inset:16px}
+ #hdr .wrap{gap:4px}
+ #hdr .hr{gap:4px}
+ #hdr .logo .word{width:87px}
+ #hdr .account-link{width:42px;padding:0}
+ #hdr .account-link span{display:none}
+ #hdr .pillbtn.cartbtn{width:43px;min-width:43px;min-height:46px;padding:0 7px;transform:translateY(-7px)}
+ #hdr .currency-control select{min-width:51px;font-size:13px}
+ #hdr .iconbtn.burger{min-width:42px}
+ .field-ribbon{grid-template-columns:1fr;min-height:25px;font-size:11px}
+ .field-ribbon span:not(:first-child){display:none}
+ .field-inner{min-height:clamp(565px,154vw,700px);padding-top:22px}
+ .field-photo{object-position:center}
+ .field-card{max-width:min(330px,100%);padding:17px}
+ .field-card h1{font-size:clamp(43px,11vw,57px)}
+ .field-copy{font-size:13px}
+ .field-sticker{top:auto;bottom:clamp(110px,29vw,172px);left:58%;width:clamp(140px,40vw,235px)}
+ .field-word{width:82%;bottom:28px}
+}
+@media(max-width:355px){#hdr .logo .word{width:76px}#hdr .hr{gap:1px}#hdr .wrap{padding-inline:10px}.field-card{width:100%}}
