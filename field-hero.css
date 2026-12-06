@@ -466,3 +466,23 @@ body,button,input,select,textarea{font-family:var(--f)}
 #hdr .currency-control:not(.currency-open) .currency-trigger{background:transparent;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 #hdr .wrap .currency-trigger:focus-visible{outline:none}
 #hdr .currency-trigger:focus-visible .currency-code{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+
+/* Catalogue intro: the CHARI typewriter, warm stock and a simple shop link. */
+#catalog{background:#faf5eb}
+#catalog .catalog-heading{background:#f8efdc;color:#392d32;text-align:left;padding-block:clamp(28px,4.2vw,62px)}
+#catalog .catalog-heading::before{background:url('hero-stamp-paper.webp') center 53% / cover no-repeat;-webkit-mask:none;mask:none;opacity:.5}
+#catalog .catalog-intro{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:clamp(18px,4vw,48px)}
+#catalog .catalog-eyebrow{margin:0 0 10px;font:400 16px/1.2 var(--f);color:#674d4d}
+#catalog .catalog-eyebrow span{color:#65613f}
+#catalog .catalog-heading h2{margin:0;color:inherit;font:700 clamp(32px,3.8vw,60px)/1.07 var(--f);letter-spacing:-.025em;text-wrap:balance}
+#catalog .catalog-cta{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px clamp(24px,4vw,58px);background:#45462c;color:#fffaf0;border:0;border-radius:0;text-align:center;text-decoration:none;font:700 clamp(16px,1.3vw,19px)/1.2 var(--f);transition:background .18s ease}
+#catalog .catalog-cta:hover{background:#33351f}
+#catalog .catalog-cta:focus-visible{outline:2px solid #6b403b;outline-offset:4px}
+#catalog-products{scroll-margin-top:calc(var(--field-nav,72px) + 10px);display:flow-root}
+#catalog #sgrid.sgrid .catalog-card .pinfo{gap:4px;padding-top:12px}
+#catalog #sgrid.sgrid .catalog-card .pn{margin:0;min-height:0}
+#catalog #sgrid.sgrid .catalog-card .pp{margin:0;color:#624a50;font-weight:400}
+@media(max-width:670px){
+ #catalog .catalog-intro{grid-template-columns:1fr}
+ #catalog .catalog-cta{justify-self:start;min-height:48px}
+}
