@@ -1415,7 +1415,7 @@ const ST=[
   ['k5','Постер «Диджитал детокс»','issue-detox-cover',12,'постер A5','Напоминание отложить телефон. Плотная бумага.'],
   ['k6','Судоку','c-sudoku',5,'карточка','Карточка с судоку на вечер без экрана.'],
   ['k7','«21 день»','c-21',5,'карточка-челлендж','Трекер привычки на 21 день.'],
-  ['o1','Ворчун','c-grumpy',7,'открытка','Для тех, кто сегодня не в духе.'],
+  ['o1','Ворчун','c-grumpy',7,'открытка',''],
   ['o2','Good things','c-good',7,'открытка','Slow days make big plans.'],
   ['o3','Можно. А зачем?','c-mozhno',7,'открытка','Открытка-коллаж с вопросом на все случаи.'],
   ['o4','Грибочек с какао','c-mush',7,'открытка','Пиксельный уют в зимний вечер.'],
@@ -1476,7 +1476,7 @@ function openItem(id){
   const favorite=favorites.has(x.id);
   const details=x.kind==='стикер'?['Виниловый стикер']:x.id==='k5'?['Формат A5','Плотная бумага']:x.id==='k7'?['Трекер на 21 день']:x.id==='k6'?['Судоку 9 × 9']:x.id==='k4'?['Один лист стикеров']:[];
   details.push('Можно заказать без подписки','Предзаказ без оплаты сейчас');
-  $('#layer').innerHTML=`<div class="modal product-dialog" role="dialog" aria-modal="true" aria-labelledby="productTitle" aria-describedby="productDescription" style="${productTone(x.id)}">
+  $('#layer').innerHTML=`<div class="modal product-dialog" role="dialog" aria-modal="true" aria-labelledby="productTitle" aria-describedby="${x.d?'productDescription':'productFacts'}" style="${productTone(x.id)}">
     <div class="mbg" data-close aria-hidden="true"></div><div class="mcard product-panel">
     <button class="mx product-close" data-close type="button" aria-label="Закрыть"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M6 6L18 18M18 6L6 18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></button>
     <div class="product-visual">
@@ -1484,7 +1484,6 @@ function openItem(id){
       <img src="${IMG(x.img)}" alt="${x.n}" decoding="async">
     </div>
     <div class="product-copy"><span class="product-kind">${x.kind}</span><h3 id="productTitle">${x.n}</h3>
-      <p class="product-sku">Артикул: ${x.id.toUpperCase()}</p>
       <div class="product-price"><span class="mpr">${x.p} BYN</span><span class="product-unit">/ 1 шт.</span></div>
       <div class="product-actions">
         <button type="button" class="btn product-cart${on?' is-added':''}" data-add="${x.id}" data-product-cart aria-pressed="${on}">${on?'Убрать из корзины':'В корзину'}</button>
@@ -1496,7 +1495,7 @@ function openItem(id){
           </svg>
         </button>
       </div>
-      <div class="product-details"><p id="productDescription">${x.d}</p><ul class="product-facts">${details.map(value=>`<li>${value}</li>`).join('')}</ul></div>
+      <div class="product-details">${x.d?`<p id="productDescription">${x.d}</p>`:''}<ul id="productFacts" class="product-facts">${details.map(value=>`<li>${value}</li>`).join('')}</ul></div>
     </div></div></div>`;
   document.body.classList.add('lock'); $('#layer .mx').focus();
 }
