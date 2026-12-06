@@ -419,3 +419,12 @@ body,button,input,select,textarea{font-family:var(--f)}
  #faq .faq-item p,#faq .faq-item a,#faq .chattop span{font-size:16px!important}
  .field-copy br{display:none}
 }
+/* Share one vertical rhythm across all four hero text elements. */
+.field-card{--field-stack-gap:28px}
+.field-card h1{margin-block:var(--field-stack-gap)}
+.field-card .field-cta{margin-top:var(--field-stack-gap)}
+@media(min-width:651px) and (max-height:680px){.field-card{--field-stack-gap:21px}}
+@media(max-width:767px),(max-width:980px) and (pointer:coarse){.field-card{--field-stack-gap:20px}}
+@media(max-width:650px) and (max-height:675px) and (orientation:portrait){.field-card{--field-stack-gap:14px}}
+@media(max-width:980px) and (max-height:430px) and (orientation:landscape){.field-card{--field-stack-gap:14px}}
+@media(max-width:980px) and (max-height:430px) and (orientation:landscape) and (pointer:coarse),(max-width:767px) and (max-height:430px) and (orientation:landscape){.field-card{--field-stack-gap:9px}.field-inner{padding-bottom:4px}}
