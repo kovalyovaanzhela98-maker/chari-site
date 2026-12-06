@@ -618,17 +618,17 @@ body,button,input,select,textarea{font-family:var(--f)}
 #box .issue-poster{--issue-slant:-5deg}
 #box .issue-postcard{--issue-slant:5deg}
 #box .issue-bookmarks{--issue-slant:9deg}
-#box .issue-bookmarks figcaption{order:1;background:#fff8e9;padding:7px 12px;transform:rotate(-9deg)}
+#box .issue-letter figcaption{order:1;background:#fff8e9;padding:7px 12px;transform:rotate(-7deg);max-width:100%}
 @media(min-width:1000px){
  #box #subscription.issue-feature-intro{position:absolute;top:0;left:50%;transform:translateX(-50%);width:48%;max-width:680px;margin:0;z-index:2}
  #box .issue-spread{display:block;height:var(--issue-worktop);padding:0}
  #box .issue-spread .issue-piece{position:absolute;width:var(--issue-width);max-width:100%}
  #box .issue-stickers{left:1.9%;top:7%;--issue-width:22%;--issue-image-height:calc(var(--issue-worktop)*.44)}
- #box .issue-letter{right:1.3%;top:12%;--issue-width:23%;--issue-image-height:calc(var(--issue-worktop)*.40)}
+ #box .issue-letter{right:1.3%;top:12%;--issue-width:23%;--issue-image-height:calc(var(--issue-worktop)*.46)}
  #box .issue-poster{left:26%;top:37%;--issue-width:23%;--issue-image-height:calc(var(--issue-worktop)*.47)}
  #box .issue-postcard{left:54%;top:49%;--issue-width:24%;--issue-image-height:calc(var(--issue-worktop)*.43)}
- #box .issue-bookmarks{left:5%;top:64%;--issue-width:15%;--issue-image-height:calc(var(--issue-worktop)*.26)}
- #box .issue-bookmarks figcaption{position:absolute;right:5%;bottom:3%;z-index:1}
+ #box .issue-bookmarks{left:4%;top:61%;--issue-width:18%;--issue-image-height:calc(var(--issue-worktop)*.34)}
+ #box .issue-letter figcaption{position:absolute;right:4%;bottom:-1%;z-index:1;pointer-events:none}
 }
 @media(max-width:999px){
  #box .issue-spread{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,36px);max-width:720px;margin-inline:auto;align-items:start}
@@ -638,7 +638,7 @@ body,button,input,select,textarea{font-family:var(--f)}
  #box .issue-letter{--issue-slant:4deg;margin-top:12px}
  #box .issue-poster{--issue-slant:-4deg}
  #box .issue-postcard{--issue-slant:4deg;margin-top:15px}
- #box .issue-spread .issue-bookmarks{grid-column:1/-1;width:min(55%,250px);justify-self:center;--issue-slant:7deg;--issue-image-height:clamp(140px,34vw,220px)}
+ #box .issue-spread .issue-bookmarks{grid-column:1/-1;width:min(64%,285px);justify-self:center;--issue-slant:7deg;--issue-image-height:clamp(180px,46vw,270px)}
  #box .issue-bookmarks figure{gap:4px}
 }
 @media(max-width:380px){
