@@ -447,18 +447,18 @@ body,button,input,select,textarea{font-family:var(--f)}
 #hdr .currency-item:disabled{opacity:.42;cursor:default}
 @media(max-width:650px){#hdr .currency-trigger{min-width:59px;padding:0 3px}}
 /* Frosted surfaces for the currency trigger and its open list. */
-#hdr .currency-trigger{background:#fff8ec24}
+#hdr .currency-trigger{background:#fff8ec15}
 #hdr .currency-open .currency-trigger{background:#fff8ece8;color:#35293b}
-#hdr .currency-menu{background:#fff8ecf5;border-color:#fffaf0a6;box-shadow:0 6px 21px #29213228}
+#hdr .currency-menu{background:#fff8ecf5;border-color:#fffaf063;box-shadow:0 6px 21px #29213228}
 #hdr .wrap .hr .currency-control:hover{opacity:1}
 #hdr .currency-control:not(.currency-open):hover .currency-trigger :is(.currency-code,.currency-chevron){opacity:.72}
 #hdr.scrolled:has(.currency-open){backdrop-filter:none;-webkit-backdrop-filter:none}
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
  #hdr .currency-trigger{-webkit-backdrop-filter:blur(8px) saturate(115%);backdrop-filter:blur(8px) saturate(115%)}
- #hdr .currency-open .currency-trigger{background:#fff8ecc5}
- #hdr .currency-menu{background:#fff8ecc9;-webkit-backdrop-filter:blur(16px) saturate(122%);backdrop-filter:blur(16px) saturate(122%)}
+ #hdr .currency-open .currency-trigger{background:#fff8ec85;color:#251e29}
+ #hdr .currency-menu{background:#fff8ec85;color:#251e29;-webkit-backdrop-filter:blur(16px) saturate(122%);backdrop-filter:blur(16px) saturate(122%)}
 }
 #hdr .currency-item+.currency-item{border-color:#6b547a22}
-#hdr .currency-item[aria-selected="true"]{background:#e2d2e7c9}
-#hdr .currency-item:enabled:not([aria-selected="true"]):hover{background:#fff7ee65}
+#hdr .currency-item[aria-selected="true"]{background:#e2d2e780}
+#hdr .currency-item:enabled:not([aria-selected="true"]):hover{background:#fff7ee4d}
 #hdr .currency-item[aria-selected="true"]:enabled:hover{background:#dcccc5e0}
