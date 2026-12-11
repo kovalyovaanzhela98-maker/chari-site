@@ -879,3 +879,7 @@ footer .fwrap{
 
 /* Only the product dialog frame has square corners. */
 .product-dialog .product-panel{border-radius:0}
+
+@media (hover:hover){
+ .product-dialog .product-favorite:hover{background:color-mix(in srgb,var(--product-action) 40%,transparent)}
+}
