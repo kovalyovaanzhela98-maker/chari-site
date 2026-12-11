@@ -69,7 +69,7 @@
   if(stage!=='code')return;
   if(!/^\d{8}$/.test(code.value)){code.setAttribute('aria-invalid','true');tell('Введи восемь цифр из письма');code.focus();return;}
   setBusy(true);
-  try{const user=await call('verify',{email:address,code:code.value});code.value='';showSession(user.email);q('v-account').querySelector('[data-cab-view]:not([hidden]) h2')?.focus();}
+  try{const user=await call('verify',{email:address,code:code.value});code.value='';showSession(user.email);q('v-account').querySelector('[data-cab-view]:not([hidden])')?.focus();}
   catch(e){code.setAttribute('aria-invalid','true');tell(e instanceof SyntaxError || e instanceof TypeError?'Нет связи с кабинетом. Попробуй чуть позже':e.message);code.focus();}
   finally{setBusy(false);}
  });
@@ -124,24 +124,39 @@
     <div class="cab-profile-status" data-cab-session-status></div>
    </aside>
    <div class="cab-content">
-    <section class="cab-profile" data-cab-view="profile" aria-labelledby="cab-profile-title">
-     <h2 id="cab-profile-title" tabindex="-1">Аккаунт</h2>
-     <p class="cab-label">Электронная почта</p><div data-cab-email></div>
-    </section>
-    <section class="cab-orders" data-cab-view="orders" aria-labelledby="cab-orders-title" hidden>
-     <h2 id="cab-orders-title" tabindex="-1">Заказы</h2>
-     <div class="cab-filters" aria-label="Статус заказа" role="group">
-      <button type="button" class="cab-filter" data-filter="all" aria-pressed="true">Все</button>
-      <button type="button" class="cab-filter" data-filter="current" aria-pressed="false">Текущие</button>
-      <button type="button" class="cab-filter" data-filter="past" aria-pressed="false">Прошлые</button>
-      <button type="button" class="cab-filter" data-filter="cancelled" aria-pressed="false">Отменённые</button>
+    <section class="cab-profile" data-cab-view="profile" aria-label="Данные аккаунта" tabindex="-1">
+     <div class="cab-email-row">
+      <div><p class="cab-label">Электронная почта</p><div data-cab-email></div></div>
+      <button type="button" class="cab-link cab-email-edit" aria-expanded="false" aria-controls="cab-email-change">Изменить почту</button>
      </div>
-     <div class="cab-sort"><label for="cab-sort">По дате</label><select id="cab-sort"><option value="desc">Сначала новые</option><option value="asc">Сначала старые</option></select></div>
+     <form id="cab-email-change" class="cab-address-form" hidden>
+      <div><label for="cab-new-email">Новая почта</label><input id="cab-new-email" type="email" placeholder="name@example.com" autocomplete="email" maxlength="254" required></div>
+      <div class="cab-form-actions"><button type="submit" class="cab-add" data-ticket="ink">Подтвердить новую почту</button><button type="button" class="cab-link cab-email-cancel">Отмена</button></div>
+     </form>
+     <p class="cab-message cab-email-message" role="status" hidden></p>
+     <button type="button" class="cab-link cab-email-check" hidden>Проверить подтверждение</button>
+    </section>
+    <section class="cab-orders" data-cab-view="orders" aria-label="Список заказов" tabindex="-1" hidden>
+     <div class="cab-order-controls">
+      <div class="cab-filters" aria-label="Статус заказа" role="group">
+       <button type="button" class="cab-filter" data-filter="all" aria-pressed="true">Все</button>
+       <button type="button" class="cab-filter" data-filter="current" aria-pressed="false">Текущие</button>
+       <button type="button" class="cab-filter" data-filter="transit" aria-pressed="false">В пути</button>
+       <button type="button" class="cab-filter" data-filter="past" aria-pressed="false">Прошлые</button>
+       <button type="button" class="cab-filter" data-filter="cancelled" aria-pressed="false">Отменённые</button>
+      </div>
+      <div class="cab-date-picker">
+       <button type="button" class="cab-date-trigger" aria-expanded="false" aria-controls="cab-date-options" aria-label="Сортировка по дате">
+        <span>Сортировка по дате</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+       </button>
+       <div id="cab-date-options" class="cab-date-options" aria-label="Порядок сортировки" role="group" hidden>
+        <button type="button" data-sort="all" hidden>Все</button><button type="button" data-sort="desc">Сначала новые</button><button type="button" data-sort="asc">Сначала старые</button>
+       </div>
+      </div>
+     </div>
      <div class="cab-order-list" aria-live="polite"></div>
     </section>
-    <section class="cab-addresses" data-cab-view="addresses" aria-labelledby="cab-addresses-title" hidden>
-     <h2 id="cab-addresses-title" tabindex="-1">Адреса доставки</h2>
-     <p class="cab-hint">Можно сохранить несколько адресов и выбрать один основной</p>
+    <section class="cab-addresses" data-cab-view="addresses" aria-label="Сохранённые адреса" tabindex="-1" hidden>
      <p class="cab-message" role="status" hidden></p>
      <button type="button" class="cab-link cab-reload" hidden>Обновить список</button>
      <div class="cab-address-list" role="radiogroup" aria-label="Основной адрес доставки"></div>
@@ -160,18 +175,19 @@
   root.querySelector('[data-cab-email]').append(currentEmail);
   root.querySelector('[data-cab-logout]').append(exit);
   root.querySelector('[data-cab-session-status]').append(status);
-  exit.classList.add('cab-link');
+  exit.classList.remove('ca-plain');exit.classList.add('cab-ticket');
   session.append(root);
-  const el=k=>root.querySelector(k), list=el('.cab-address-list'), info=el('.cab-message'), reload=el('.cab-reload'),
-    add=el('.cab-add'), addressForm=el('.cab-address-form'), field=addressForm.elements, orderList=el('.cab-order-list');
-  const emptyOrders={all:'Заказов пока нет',current:'Текущих заказов пока нет',past:'Прошлых заказов пока нет',cancelled:'Отменённых заказов пока нет'};
-  const orderLabels={current:'Текущий',past:'Завершён',cancelled:'Отменён'};
-  const orderSort=el('#cab-sort');
-  const dateFormat=new Intl.DateTimeFormat('ru-BY',{dateStyle:'medium',timeZone:'Europe/Minsk'});
-  let activeFilter='all', orderRows=[], orderState='loading', orderController;
+  const el=k=>root.querySelector(k), list=el('.cab-address-list'), info=el('.cab-addresses > .cab-message'), reload=el('.cab-reload'),
+    add=el('.cab-addresses > .cab-add'), addressForm=el('#cab-address-form'), field=addressForm.elements, orderList=el('.cab-order-list');
+  const emptyOrders={all:'Заказов пока нет',current:'Текущих заказов пока нет',transit:'Заказов в пути пока нет',past:'Прошлых заказов пока нет',cancelled:'Отменённых заказов пока нет'};
+  const orderLabels={current:'Собираем',transit:'В пути',past:'Доставлен',cancelled:'Отменён'};
+  const dateFormat=new Intl.DateTimeFormat('ru-BY',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Minsk'});
+  const priceFormat=new Intl.NumberFormat('ru-BY',{style:'currency',currency:'BYN'});
+  const orderDateTrigger=el('.cab-date-trigger'), dateMenu=el('.cab-date-options'), datePicker=el('.cab-date-picker'), dateOptions=[...dateMenu.querySelectorAll('[data-sort]')];
+  let orderSort=null,dateChosen=false,activeFilter='all',orderRows=[],orderState='loading',orderController;
   function renderOrders(){
-   const direction=orderSort.value==='asc'?1:-1;
-   const orders=orderRows.filter(o=>activeFilter==='all'||o.status===activeFilter).sort((a,b)=>direction*(a.timestamp-b.timestamp));
+   const direction=orderSort==='asc'?1:-1;
+   const orders=orderRows.filter(o=>activeFilter==='all'||o.status===activeFilter||(activeFilter==='current'&&o.status==='transit')).sort((a,b)=>direction*(a.timestamp-b.timestamp));
    orderList.replaceChildren();
    if(orderState!=='ready'){
     orderList.append(node('p','cab-empty-title',orderState==='loading'?'Загружаем заказы…':'Не удалось загрузить заказы'));
@@ -182,16 +198,53 @@
     orderList.append(node('p','cab-empty-title',emptyOrders[activeFilter]));
     if(activeFilter==='all')orderList.append(node('p','cab-hint','Здесь будут видны заказы, оформленные на сайте'));
    }else for(const o of orders){
-    const row=node('article','cab-order-row');
-    row.append(node('strong','',o.title),node('span','',orderLabels[o.status]),node('span','',dateFormat.format(o.timestamp)));
-    orderList.append(row);
+    const row=node('article','cab-order-row'), details=node('div','cab-order-details'), header=node('p','cab-order-heading'), summary=node('div','cab-order-summary');
+    header.append(node('strong','',o.title));
+    if(o.number)header.append(node('span','cab-order-number',o.number));
+    details.append(header,node('p','cab-order-date',dateFormat.format(o.timestamp)));
+    const delivery=[o.method,o.destination].filter(Boolean).join(' · ');
+    if(delivery)details.append(node('p','cab-order-delivery',delivery));
+    const badge=node('span','cab-order-badge',orderLabels[o.status]);badge.dataset.state=o.status;
+    summary.append(badge);
+    if(o.amount!==null)summary.append(node('p','cab-order-price',priceFormat.format(o.amount)));
+    row.append(details,summary);orderList.append(row);
    }
   }
   for(const button of root.querySelectorAll('[data-filter]'))button.addEventListener('click',()=>{
    activeFilter=button.dataset.filter;
    for(const b of root.querySelectorAll('[data-filter]'))b.setAttribute('aria-pressed',String(b===button));renderOrders();
   });
-  orderSort.addEventListener('change',renderOrders);
+  function setDateOpen(open,focus){
+   dateMenu.hidden=!open;orderDateTrigger.setAttribute('aria-expanded',String(open));
+   if(open){
+    dateOptions[0].hidden=!dateChosen;
+    if(focus){const shown=dateOptions.filter(o=>!o.hidden);(focus==='last'?shown.at(-1):shown.find(o=>o.dataset.sort===(orderSort||'all'))||shown[0]).focus();}
+   }else if(focus)orderDateTrigger.focus();
+  }
+  function showDateLabel(){
+   const label=orderSort?dateOptions.find(o=>o.dataset.sort===orderSort).textContent:'Сортировка по дате';
+   orderDateTrigger.querySelector('span').textContent=label;
+   orderDateTrigger.setAttribute('aria-label',orderSort?'Сортировка по дате: '+label:label);
+   for(const o of dateOptions)o.setAttribute('aria-pressed',String(o.dataset.sort===(orderSort||'all')&&dateChosen));
+  }
+  orderDateTrigger.addEventListener('click',()=>setDateOpen(dateMenu.hidden,false));
+  orderDateTrigger.addEventListener('keydown',e=>{
+   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();setDateOpen(true,e.key==='ArrowUp'?'last':'first');}
+   if(e.key==='Escape'&&!dateMenu.hidden){e.preventDefault();setDateOpen(false,true);}
+  });
+  dateMenu.addEventListener('keydown',e=>{
+   const shown=dateOptions.filter(o=>!o.hidden), index=shown.indexOf(document.activeElement);
+   if(e.key==='Escape'){e.preventDefault();setDateOpen(false,true);}
+   else if(['ArrowDown','ArrowUp','Home','End'].includes(e.key)){
+    e.preventDefault();shown[e.key==='Home'?0:e.key==='End'?shown.length-1:(index+(e.key==='ArrowDown'?1:-1)+shown.length)%shown.length].focus();
+   }
+  });
+  for(const o of dateOptions)o.addEventListener('click',()=>{
+   dateChosen=true;orderSort=o.dataset.sort==='all'?null:o.dataset.sort;
+   showDateLabel();setDateOpen(false,true);renderOrders();
+  });
+  document.addEventListener('click',e=>{if(!dateMenu.hidden&&!datePicker.contains(e.target))setDateOpen(false,false);});
+  datePicker.addEventListener('focusout',e=>{if(e.relatedTarget&&!datePicker.contains(e.relatedTarget))setDateOpen(false,false);});
   async function loadOrders(){
    const start=version;
    orderController?.abort();orderController=new AbortController();
@@ -201,13 +254,61 @@
       headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'orders'})});
     if(!r.ok)throw Error();
     const value=await r.json();if(start!==version)return;
-    orderRows=value.orders.map(o=>({title:o.title,status:o.status,timestamp:Date.parse(o.placed_at)})).filter(o=>Object.hasOwn(orderLabels,o.status)&&Number.isFinite(o.timestamp));
+    orderRows=value.orders.map(o=>({
+     title:o.title,status:o.status,timestamp:Date.parse(o.placed_at),
+     number:o.order_number||(typeof o.id==='string'?'№ '+o.id.slice(0,8).toUpperCase():''),
+     method:o.delivery_method==='belpost'?'Белпочта':o.delivery_method==='europost'?'Европочта':'',
+     destination:o.delivery_label||'',amount:o.total_byn!=null&&Number.isFinite(Number(o.total_byn))?Number(o.total_byn):null
+    })).filter(o=>Object.hasOwn(orderLabels,o.status)&&Number.isFinite(o.timestamp));
     orderState='ready';
    }catch(e){if(start!==version||e.name==='AbortError')return;orderState='error';}
    renderOrders();
   }
   let snapshot=null, version=0, controller, working=false, editing=null;
   function node(tag,className,text){const n=document.createElement(tag);if(className)n.className=className;if(text)n.textContent=text;return n;}
+  const mailEdit=el('.cab-email-edit'), mailForm=el('#cab-email-change'), mailField=el('#cab-new-email'),
+   mailCancel=el('.cab-email-cancel'), mailCheck=el('.cab-email-check'), mailNotice=el('.cab-email-message'), mailSubmit=mailForm.querySelector('button[type=submit]');
+  let mailBusy=false, mailPending=null, mailChangeController;
+  function mailMessage(text=''){mailNotice.textContent=text;mailNotice.hidden=!text;}
+  function showMailForm(open,focus){
+   mailForm.hidden=!open;mailEdit.setAttribute('aria-expanded',String(open));
+   if(!open)mailForm.reset();
+   if(focus)(open?mailField:mailEdit).focus();
+  }
+  async function changeEmail(action,newEmail){
+   if(mailBusy)return;
+   const start=version;
+   mailChangeController=new AbortController();
+   mailBusy=true;mailSubmit.disabled=mailCheck.disabled=mailEdit.disabled=true;
+   if(action==='start')mailMessage('Отправляем письма…');
+   if(action==='status'&&mailPending)mailMessage('Проверяем подтверждение…');
+   try{
+    const response=await fetch('/api/account-email-change',{method:'POST',credentials:'same-origin',cache:'no-store',signal:mailChangeController.signal,
+     headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...(newEmail?{email:newEmail}:{})})});
+    const result=await response.json();if(start!==version)return;
+    if(!response.ok){
+     if(response.status===401){mailMessage('Сеанс закончился. Войди снова. Если уже подтвердила смену, используй новую почту.');return;}
+     throw new Error(result.error||'Не удалось проверить смену почты');
+    }
+    const updated=result.email&&result.email!==currentEmail.textContent;
+    if(result.email){currentEmail.textContent=result.email;address=result.email;}
+    if(action==='start')showMailForm(false,false);
+    mailPending=result.pendingEmail||null;mailCheck.hidden=!mailPending;
+    if(mailPending)mailMessage('Подтверди смену по ссылкам на старой и новой почте. Затем нажми «Проверить подтверждение».');
+    else if(updated)mailMessage('Почта обновлена');
+    else if(action==='status')mailMessage();
+   }catch(e){if(start===version&&e.name!=='AbortError'&&(action==='start'||mailPending))mailMessage(e instanceof TypeError||e instanceof SyntaxError?'Не удалось связаться с кабинетом. Попробуй ещё раз':e.message);}
+   finally{if(start===version){mailBusy=false;mailSubmit.disabled=mailCheck.disabled=mailEdit.disabled=false;}}
+  }
+  mailEdit.addEventListener('click',()=>showMailForm(mailForm.hidden,true));
+  mailCancel.addEventListener('click',()=>showMailForm(false,true));
+  mailCheck.addEventListener('click',()=>void changeEmail('status'));
+  mailForm.addEventListener('submit',e=>{
+   e.preventDefault();mailField.value=mailField.value.trim();
+   if(!mailField.reportValidity())return;
+   if(mailField.value.toLowerCase()===currentEmail.textContent.toLowerCase()){mailMessage('Это уже твоя почта');return;}
+   void changeEmail('start',mailField.value);
+  });
   function tellAddress(text=''){info.textContent=text;info.hidden=!text;}
   function setWorking(value){
    working=value; list.setAttribute('aria-busy',String(value));
@@ -236,16 +337,16 @@
    if(!snapshot.addresses.length)list.append(node('p','cab-address-empty','Сохранённых адресов пока нет'));
    else for(const a of snapshot.addresses){
     const card=node('div','cab-address-card'), choice=node('label','cab-address-choice'), ctrl=node('input');
-    const copy=node('span','cab-address-copy'), meta=node('span','cab-address-meta');
+    const copy=node('span','cab-address-copy');
     ctrl.type='radio';ctrl.name='cab-main-address';ctrl.checked=a.id===snapshot.primary_id;
     card.classList.toggle('is-primary',ctrl.checked);
     ctrl.addEventListener('change',()=>{if(ctrl.checked)void save(snapshot.addresses,a.id,'Основной адрес изменён',a.id);});
+    if(ctrl.checked)copy.append(node('span','cab-badge','Основной'));
     copy.append(node('strong','',a.label),node('span','',a.city+', '+a.address),
      node('span','cab-label',a.method==='belpost'?'Белпочта':'Европочта'));
-    if(ctrl.checked)meta.append(node('span','cab-badge','Основной'));
-    choice.append(ctrl,copy);card.append(choice,meta);
-    const actions=node('div','cab-address-actions'),edit=node('button','cab-link','Изменить'),remove=node('button','cab-link','Удалить');
-    edit.type=remove.type='button';edit.addEventListener('click',()=>editor(true,a));
+    choice.append(ctrl,copy);card.append(choice);
+    const actions=node('div','cab-address-actions'),edit=node('button','cab-ticket','Изменить'),remove=node('button','cab-ticket cab-ticket-muted','Удалить');
+    edit.type=remove.type='button';edit.setAttribute('aria-label','Изменить адрес «'+a.label+'»');remove.setAttribute('aria-label','Удалить адрес «'+a.label+'»');edit.addEventListener('click',()=>editor(true,a));
     remove.addEventListener('click',()=>{
      if(!window.confirm('Удалить этот адрес из аккаунта?'))return;
      const remaining=snapshot.addresses.filter(item=>item.id!==a.id);
@@ -315,10 +416,11 @@
     else link.removeAttribute('aria-current');
    }
    for(const panel of sections)panel.hidden=panel.dataset.cabView!==name;
+   if(name==='profile')void changeEmail('status');
    if(name==='orders'&&!ordersOpened){ordersOpened=true;void loadOrders();}
    if(name==='addresses'&&!addressesOpened){addressesOpened=true;void refresh();}
    if(moveFocus){
-    sections.find(p=>p.dataset.cabView===name).querySelector('h2').focus({preventScroll:true});
+    sections.find(p=>p.dataset.cabView===name).focus({preventScroll:true});
     window.scrollTo({top:0,behavior:'instant'});
    }
   }
@@ -335,7 +437,7 @@
   return {
    open(){view.classList.add('cab-signed-in');showTab();},
    close(){
-    version++;tab='';ordersOpened=addressesOpened=false;controller?.abort();orderController?.abort();snapshot=null;orderRows=[];activeFilter='all';orderSort.value='desc';
+    version++;tab='';ordersOpened=addressesOpened=false;controller?.abort();orderController?.abort();mailChangeController?.abort();mailBusy=false;mailPending=null;mailSubmit.disabled=mailCheck.disabled=mailEdit.disabled=false;mailCheck.hidden=true;showMailForm(false,false);mailMessage();snapshot=null;orderRows=[];activeFilter='all';orderSort=null;dateChosen=false;showDateLabel();setDateOpen(false,false);
     for(const b of root.querySelectorAll('[data-filter]'))b.setAttribute('aria-pressed',String(b.dataset.filter==='all'));
     list.replaceChildren();orderList.replaceChildren();currentEmail.textContent='';reload.hidden=true;
     editor(false,null,false);tellAddress();setWorking(false);view.classList.remove('cab-signed-in');

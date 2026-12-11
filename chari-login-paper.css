@@ -111,7 +111,6 @@
 #v-account .cab-order-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;padding:13px 0;border-bottom:1px solid var(--cab-rule)}
 #v-account .cab-address-list{display:grid;margin:19px 0}
 #v-account .cab-address-card{background:none;border:0;border-bottom:1px solid var(--cab-rule);padding:14px 0 7px;display:grid;gap:0 9px;grid-template-columns:minmax(0,1fr) auto}
-#v-account .cab-address-card:first-child{border-top:1px solid var(--cab-rule)}
 #v-account .cab-address-choice{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;align-items:start;cursor:pointer}
 #v-account .cab-address-copy{display:grid;gap:4px;overflow-wrap:anywhere}
 #v-account .cab-address-choice input,#v-account .cab-check input{appearance:auto;width:20px;height:20px;min-height:0;margin:3px 0 0;padding:0;accent-color:var(--cab-ink)}
@@ -143,3 +142,63 @@
  #v-account .cab-address-meta{padding-left:30px;margin-top:4px}
  #v-account .cab-address-card:not(.is-primary) .cab-address-meta{display:none}
 }
+
+/* Approved cabinet refinements. */
+#v-account .cab-side{display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;gap:16px}
+#v-account .cab-sidebar-exit{margin-top:auto;border:0;padding:0}
+#v-account .cab-profile-status{min-width:0}
+#v-account .cab-email-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;border-bottom:1px solid var(--cab-rule);padding:0 0 19px}
+#v-account .cab-email-row>div{min-width:0}
+#v-account .cab #ca-account-email{font-size:inherit}
+#v-account .cab-email-edit{margin-inline-start:auto;white-space:nowrap}
+#v-account .cab-email-check{margin-top:5px}
+#v-account .cab-order-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;margin-bottom:12px}
+#v-account .cab-filters{border:0;padding:0;gap:1px 17px}
+#v-account .cab-filter{border:0;padding:4px 0;color:var(--cab-dim)}
+#v-account .cab-filter[aria-pressed=true]{color:var(--cab-ink);font-weight:700}
+#v-account .cab-filter:hover{text-decoration:underline;text-underline-offset:.18em}
+#v-account .cab-date-picker{position:relative;margin-inline-start:auto;max-width:100%;flex:none}
+#v-account .cab-date-trigger{display:flex;align-items:center;justify-content:space-between;gap:11px;padding:8px 11px 8px 8px;min-height:44px;border:0;border-radius:6px;color:var(--cab-ink);background:transparent;text-align:start;font:inherit;cursor:pointer}
+#v-account .cab-date-trigger svg{flex:none}
+#v-account .cab-date-trigger[aria-expanded=true]{background:#fff8ec85;backdrop-filter:blur(8px) saturate(115%)}
+#v-account .cab-date-trigger[aria-expanded=true] svg{transform:rotate(180deg)}
+#v-account .cab-date-options{position:absolute;z-index:3;top:calc(100% + 6px);right:0;min-width:100%;padding:5px;border:1px solid #fffaf063;border-radius:10px;background:#fff8ecb3;backdrop-filter:blur(16px) saturate(122%);box-shadow:0 6px 21px #29213228}
+#v-account .cab-date-options button{display:block;width:100%;min-height:44px;padding:8px 11px;text-align:left;background:none;border:0;color:var(--cab-ink);white-space:nowrap;font:inherit;cursor:pointer}
+#v-account .cab-date-options button + button:not([hidden]){border-top:1px solid var(--cab-rule)}
+#v-account .cab-date-options button[hidden] + button{border-top:0!important}
+#v-account .cab-date-options button:hover,#v-account .cab-date-options button:focus-visible{background:#ccc3d14a}
+#v-account .cab-date-options button[aria-pressed=true]{font-weight:bold}
+#v-account .cab-order-list{display:grid;gap:9px;padding-top:0}
+#v-account .cab-order-row{display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:start;gap:12px clamp(23px,4vw,48px);min-height:125px;padding:22px clamp(11px,1.8vw,22px) 28px;border-top:0;border-bottom:1px solid var(--cab-rule)}
+#v-account .cab-order-details{min-width:0;display:grid;gap:9px;overflow-wrap:anywhere}
+#v-account .cab-order-heading{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 13px;color:var(--cab-ink)}
+#v-account .cab-order-number,#v-account .cab-order-date,#v-account .cab-order-delivery{color:var(--cab-dim);font-weight:400}
+#v-account .cab-order-summary{min-height:100%;display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:14px}
+#v-account .cab-order-badge{align-self:flex-end;padding:4px 9px;white-space:nowrap;line-height:1.04;background:#ccc3d16b;color:var(--cab-ink)}
+#v-account .cab-order-badge[data-state=transit]{background:#afb8cd78}
+#v-account .cab-order-badge[data-state=past]{background:#c1bc7770;color:#494528}
+#v-account .cab-order-badge[data-state=cancelled]{background:#f7ddd5;color:#6b403b}
+#v-account .cab-order-price{white-space:nowrap}
+#v-account .cab-address-card{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 24px;padding:17px 0 18px}
+#v-account .cab-address-choice{align-items:center}
+#v-account .cab-badge{align-self:start;justify-self:start;background:#ccc3d194;color:var(--cab-ink);font-size:16px;line-height:1.15;padding:4px 8px;margin-bottom:2px}
+#v-account .cab-address-actions{grid-column:auto;padding:0;margin:0;justify-content:flex-end;align-items:center;gap:9px}
+#v-account .cab-ticket{min-height:48px;color:#fff7e9;border:0;border-radius:0;font:700 20px/1.15 var(--f);padding:8px 14px;cursor:pointer;transition:transform .17s ease;background:radial-gradient(circle at 0 50%,transparent 7.5px,var(--cab-ink) 8px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 7.5px,var(--cab-ink) 8px) right/51% 100% no-repeat}
+#v-account .cab-ticket:hover{transform:translateY(-2px)}
+#v-account .cab-ticket-muted{color:var(--cab-ink);background:radial-gradient(circle at 0 50%,transparent 7.5px,#e6dce7 8px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 7.5px,#e6dce7 8px) right/51% 100% no-repeat;font-weight:400}
+#v-account .cab-sidebar-exit .cab-ticket{display:block;width:100%;text-align:left;padding-left:13px}
+@media(max-width:680px){
+ #v-account .cab-side{gap:10px}
+ #v-account .cab-sidebar-exit{margin:0 0 3px}
+}
+@media(max-width:530px){
+ #v-account .cab-address-card,#v-account .cab-order-row{grid-template-columns:minmax(0,1fr);gap:10px}
+ #v-account .cab-order-summary{flex-direction:row;align-items:center;justify-content:space-between;gap:10px}
+ #v-account .cab-filters{gap:0 12px}
+ #v-account .cab-date-picker{margin-inline-start:0}
+ #v-account .cab-date-options{left:0;right:auto}
+}
+@media(prefers-reduced-motion:reduce){#v-account .cab-ticket{transition:none}}
+#v-account .cab-address-actions{display:grid;grid-template-columns:104px;gap:6px;justify-content:end}
+#v-account .cab-address-actions .cab-ticket{width:100%;min-height:38px;padding:5px 10px;font-size:16px;background-size:51% 100%}
+@media(max-width:530px){#v-account .cab-address-card{grid-template-columns:minmax(0,1fr) auto;gap:8px 10px}}

@@ -42,7 +42,7 @@ export default async function handler(req,res) {
   const id=(await owner.json()).id;
   if(typeof id!=='string'||!UUID.test(id))return unauthorized();
   if(input.action==='orders'){
-   const response=await service('/rest/v1/chari_account_orders?select=id,title,status,placed_at&user_id=eq.'+id+'&order=placed_at.desc,id.asc&limit=1000');
+   const response=await service('/rest/v1/chari_account_orders?select=id,title,status,placed_at,order_number,delivery_method,delivery_label,total_byn&user_id=eq.'+id+'&order=placed_at.desc,id.asc&limit=1000');
    if(response.status===401)return unauthorized();
    if(!response.ok)throw Error();
    return reply(res,200,{orders:await response.json()});
