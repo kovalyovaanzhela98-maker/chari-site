@@ -1,0 +1,70 @@
+/* Account only: the homepage's paper, blue ink and ticket button. */
+#v-account.ca-account{
+ --login-paper:#fff7e9;--login-ink:#414a64;--login-text:#352d3b;--login-muted:#5b4b5e;
+ background:#ded9e5;color:var(--login-text);
+ min-height:100svh;padding:calc(var(--field-nav,72px) + 32px) var(--field-inset,22px) 40px;
+}
+#v-account.ca-account::before{
+ background:linear-gradient(to right,#60567511 1px,transparent 1px) 0 0/38px 38px,
+ linear-gradient(to bottom,#60567511 1px,transparent 1px) 0 0/38px 38px,
+ url('/hero-stamp-paper.webp') center/cover no-repeat;
+ opacity:.54;mix-blend-mode:multiply;
+}
+#v-account .ca-login-card{
+ width:min(100%,520px);border:0;border-radius:0;background:var(--login-paper);
+ padding:clamp(28px,5.2vw,56px) clamp(20px,5.2vw,56px) clamp(27px,4vw,43px);
+ box-shadow:0 12px 28px #43374e19;
+}
+#v-account .ca-login-card::after{
+ inset:0;border:1px solid #6b403b26;border-radius:0;
+}
+#v-account .ca-login-mark{
+ display:grid;place-items:center;width:53px;height:53px;margin:0 auto 13px;
+ color:#6b403b;background:#f7ddd5;transform:rotate(-8deg);
+}
+#v-account .ca-login-mark svg{width:37px;height:37px;}
+#v-account .ca-login-card h1{
+ font-size:clamp(35px,4.2vw,57px);font-weight:500;line-height:1.04;color:var(--login-ink);
+}
+#v-account .ca-login-intro{margin:13px auto 23px;color:var(--login-muted);line-height:1.33;max-width:29ch}
+#v-account .ca-login-form{gap:15px}
+#v-account .ca-method{
+ padding:0;background:transparent;gap:14px;border:0;border-bottom:1px solid #93858d;
+ border-radius:0;margin:0 0 2px;
+}
+#v-account .ca-method span{min-height:45px;padding:4px 2px;border-bottom:2px solid transparent;color:var(--login-muted)}
+#v-account .ca-method input:checked+span{background:transparent;box-shadow:none;border-bottom-color:var(--login-ink);color:var(--login-ink);font-weight:600}
+#v-account .ca-method input:focus-visible+span{outline:2px solid var(--login-ink);outline-offset:1px}
+#v-account .ca-method:has(input:disabled){display:none}
+#v-account .ca-login-form label[for]{color:var(--login-text);margin:0 0 7px}
+#v-account .ca-login-form input:not([type=radio]){
+ min-height:53px;border:1px solid #918394;border-radius:0;background:#fffdf7;
+ color:var(--login-text);padding:11px 12px;
+}
+#v-account .ca-login-form input::placeholder{color:#655b67;opacity:1}
+#v-account .ca-login-form input[aria-invalid=true]{border:2px solid #943b38}
+#v-account .ca-login-form input:focus-visible{outline:2px solid var(--login-ink);outline-offset:2px}
+#v-account .ca-login-form button[type=submit]{min-height:55px;width:100%}
+#v-account .ca-login-message{background:#eee3ed;color:var(--login-text);padding:11px 13px}
+#v-account .ca-demo{
+ margin:17px auto 0;color:var(--login-muted);
+ font-size:20px;line-height:1.29;max-width:32ch;
+}
+#v-account .ca-login-back{
+ display:inline-flex;align-items:center;min-height:44px;margin-top:8px;
+ color:var(--login-ink);font:400 20px/1.2 var(--f);
+ text-decoration:underline;text-underline-offset:4px;
+}
+#v-account .ca-login-back:hover{text-decoration-thickness:2px;}
+@media (max-width:520px){
+ #v-account.ca-account{padding-top:calc(var(--field-nav,64px) + 23px);padding-bottom:32px}
+ #v-account .ca-login-mark{width:46px;height:46px;margin-bottom:12px}
+ #v-account .ca-login-mark svg{width:32px;height:32px}
+ #v-account .ca-login-intro{margin:12px auto 16px}
+ #v-account .ca-login-card h1{font-size:clamp(32px,9vw,44px)}
+}
+
+#v-account .ca-login-contact{display:flex;align-items:stretch;min-width:0;background:#fffdf7;}
+#v-account .ca-login-contact input{min-width:0}
+#v-account #ca-phone-prefix{display:grid;place-items:center;flex:none;padding:0 12px;border:1px solid #918394;border-right:none;background:#eee7ec;color:var(--login-ink)}
+#v-account #ca-phone-prefix:not([hidden])+input{flex:1}

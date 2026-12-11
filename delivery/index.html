@@ -1081,8 +1081,10 @@ footer{background:var(--blue);color:#fff}
 </style>
 <link rel="stylesheet" href="/field-hero.css?v=postcard-variants-1">
 <link rel="stylesheet" href="/chari-pages.css">
-<link rel="stylesheet" href="/chari-delivery.css">
-<link rel="stylesheet" href="/chari-cart-account.css?v=chari-layout-20261211">
+<link rel="stylesheet" href="/chari-delivery.css?v=chari-release-email">
+<link rel="stylesheet" href="/chari-cart-account.css?v=chari-email-release-v1">
+<link rel="stylesheet" href="/chari-login-paper.css?v=chari-release-email">
+<link rel="stylesheet" href="/favorites.css?v=chari-release-email">
 <script id="chari-entry-position">
 const STORE_PAGE=document.documentElement.dataset.storePage;
 if ('scrollRestoration' in history) history.scrollRestoration='manual';
@@ -1193,6 +1195,7 @@ html:has(.chari-cookie-dialog[open]){overflow:hidden}
 
 <!-- Header and interface SVGs supplied by CHARI; use currentColor to preserve the same paths in each view. -->
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><symbol id="chari-icon-user" viewBox="0 0 24 24" fill="none"><path opacity="0.4" d="M7 19C8.34808 17.7161 10.1384 17 12 17C13.8616 17 15.6519 17.7161 17 19M9 10C9 11.6568 10.3432 13 12 13C13.6568 13 15 11.6568 15 10C15 8.34315 13.6568 7 12 7C10.3432 7 9 8.34315 9 10Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M3 12C3 16.9706 7.02944 21 12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></symbol><symbol id="chari-icon-bag" viewBox="0 0 24 24" fill="none"><path opacity="0.4" d="M8 8C8 5.79086 9.79086 4 12 4C14.2091 4 16 5.79086 16 8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M12.0001 8H17.0001C17.9998 8 18.8573 8.85742 19.0001 10L20.0001 18C20.1328 19.062 19.6638 20 19.0001 20H5.00008C4.33634 20 3.86733 19.062 4.00008 18L5.00008 10C5.1429 8.85742 6.00033 8 7.00008 8H12.0001Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></symbol><symbol id="chari-icon-basket" viewBox="0 0 24 24" fill="none"><path opacity="0.4" d="M5 10L9 4M19 10L15 4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M3 10H21M4 10L6 18C6.29385 19.1754 7.11844 20 8 20H16C16.8816 20 17.7061 19.1754 18 18L20 10M10 10V20M14 10V20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></symbol><symbol id="chari-icon-chevron" viewBox="0 0 24 24" fill="none"><path d="M16 14L12 10L8 14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></symbol><symbol id="chari-icon-back" viewBox="0 0 24 24" fill="none"><path d="M14 8L10 12L14 16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></symbol></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><symbol id="chari-icon-favorite" viewBox="-14 -14 319 328"><path d="M186.986 51.6809L162.284 17.4883C131.786 -16.9014 74.4093 2.54669 71.4243 48.6719C70.5688 61.9236 72.2282 75.917 71.2128 89.2439C58.6573 94.0742 44.7292 96.9799 32.3241 101.984C-11.3781 119.615 -10.5884 181.283 33.6121 198.45C45.7445 203.163 59.0757 206.228 71.3538 210.697C72.0918 223.981 70.5876 237.97 71.4244 251.175C74.3858 297.976 132.867 317.166 162.97 281.636L187.263 248.663C204.632 252.104 224.145 263.685 242.101 262.662C280.12 260.488 304.042 216.513 283.392 183.949L258.93 149.93L282.739 117.127C307.586 78.0857 272.392 28.2005 226.932 38.9079L186.995 51.6809L186.986 51.6809Z"/></symbol></svg>
 <header id="hdr">
   <div class="wrap">
     <a class="logo" href="/" aria-label="чари — на главную">
@@ -1214,6 +1217,7 @@ html:has(.chari-cookie-dialog[open]){overflow:hidden}
         <div class="currency-menu" id="currencyMenu" role="listbox" aria-label="Валюта отображения цен" hidden></div>
       </div>
       <a class="pillbtn cartbtn" href="#apply" aria-label="Корзина"><svg aria-hidden="true"><use href="#chari-icon-basket"/></svg><span class="n" id="cartN"></span></a>
+      <a class="pillbtn cartbtn favorites-link" href="#favorites" aria-label="Избранное" title="Избранное"><svg aria-hidden="true"><use href="#chari-icon-favorite"/></svg></a>
       <a class="account-link" href="#account" aria-label="Личный кабинет"><svg aria-hidden="true"><use href="#chari-icon-user"/></svg></a>
       <button type="button" class="iconbtn burger" id="menuBtn" aria-label="Меню" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     </div>
@@ -1223,29 +1227,33 @@ html:has(.chari-cookie-dialog[open]){overflow:hidden}
 <main id="site-content" tabindex="-1">
 <section id="v-account" hidden class="account-view ca-account" aria-labelledby="ca-title">
  <div class="ca-login-card">
-  <div class="ca-login-flower" aria-hidden="true">✿</div>
-  <p class="ca-kicker">CHARI MAIL CLUB</p>
+  <div class="ca-login-mark" aria-hidden="true">
+   <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11h26v18H7zM7 11l13 11 13-11M7 29l8-8m18 8-8-8"/><path fill="#f7ddd5" stroke="none" d="M16 19h8v8h-8z"/><path fill="currentColor" stroke="none" d="M20 18c1.3-2.6 4.3-1.6 4.1.9 2.8.2 3.2 3.4.5 4.5 1.1 2.7-1.7 4.1-3.5 2.2-2 2-4.7.5-3.6-2.2-2.8-.9-2.4-4.1.4-4.5-.2-2.5 2.8-3.5 4.1-.9Z" transform="translate(-.6 .1) scale(.98)"/></svg>
+  </div>
   <h1 id="ca-title">Личный кабинет</h1>
-  <p class="ca-login-intro">Здесь будут твои заказы и выпуски.</p>
-  <form id="emailForm" class="ca-login-form" novalidate>
-   <fieldset class="ca-method"><legend class="ca-sr">Способ входа</legend>
-    <label><input type="radio" name="ca-method" value="email" checked><span>Почта</span></label>
-    <label><input type="radio" name="ca-method" value="phone"><span>Телефон</span></label>
-   </fieldset>
+  <p class="ca-login-intro" id="ca-login-intro">Войди или зарегистрируйся по почте. Пароль не нужен</p>
+  <p id="ca-opening-note" class="ca-login-intro" role="status" hidden></p>
+  <form hidden id="emailForm" class="ca-login-form" novalidate>
    <div id="ca-login-identity">
-    <label for="accountEmail" id="ca-login-label">Электронная почта</label>
-    <input id="accountEmail" type="email" inputmode="email" maxlength="80" placeholder="name@example.com" autocomplete="off" spellcheck="false" aria-describedby="accountMessage ca-demo">
+    <label for="accountEmail">Электронная почта</label>
+    <input id="accountEmail" name="email" type="email" inputmode="email" maxlength="254" placeholder="name@example.com" autocomplete="email" autocapitalize="off" spellcheck="false" aria-describedby="accountMessage" required>
    </div>
    <div id="ca-login-code" hidden>
-    <label for="ca-code">Демо-код</label>
-    <input id="ca-code" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="off" aria-describedby="accountMessage ca-demo" disabled>
+    <label for="ca-code">Код из письма</label>
+    <input id="ca-code" name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="6 цифр" autocomplete="one-time-code" aria-describedby="accountMessage" disabled>
    </div>
-   <button type="submit" class="ca-primary" data-ticket="plum" id="sendCode">Получить код</button>
-   <button type="button" class="ca-plain" data-ticket="quiet" id="ca-login-reset" hidden>Изменить способ входа</button>
+   <button type="submit" class="ca-primary" data-ticket="ink" id="sendCode">Получить код</button>
+   <div class="ca-login-actions" id="ca-code-actions" hidden>
+    <button type="button" class="ca-plain" id="ca-login-reset">Изменить почту</button>
+    <button type="button" class="ca-plain" id="ca-login-resend" disabled>Отправить ещё раз</button>
+   </div>
    <p id="accountMessage" class="ca-login-message" role="status" hidden></p>
   </form>
-  <p id="ca-demo" class="ca-demo">Тестовый вход. Используй вымышленные данные: письма и SMS не отправляются.</p>
-  <a class="ca-plain" data-ticket="quiet" href="#apply">Продолжить без входа</a>
+  <div id="ca-account-session" hidden>
+    <p class="ca-login-intro" id="ca-account-email"></p>
+    <button type="button" class="ca-plain" id="ca-logout">Выйти</button>
+    <p id="ca-session-message" class="ca-login-intro" role="status" hidden></p>
+  </div>
  </div>
 </section>
 <div id="v-home" hidden>
@@ -1355,69 +1363,79 @@ html:has(.chari-cookie-dialog[open]){overflow:hidden}
 </div>
 
 <div id="v-delivery">
-  <section class="ship-page ship-refresh" aria-labelledby="ship-title">
-    <div class="wrap ship-wrap">
-      <div class="ship-hero">
-        <div class="ship-title">
-          <h1 id="ship-title">Доставка</h1>
-          <p>По Беларуси отправляем и конверты клуба, и покупки из каталога</p>
-          <div class="ship-actions">
-            <a class="ship-cta" data-ticket="plum" href="#apply" data-subscribe>Оформить подписку</a>
-            <a class="ship-text-link" href="#ship-terms">Сроки и стоимость</a>
-          </div>
-        </div>
-        <div class="ship-illustration" aria-hidden="true">
-          <svg class="ship-envelope" viewBox="0 0 310 198" fill="none">
-            <path d="M22 18Q145 8 278 21L291 161Q158 181 28 169Z" fill="#F7DDD5" stroke="#6B403B" stroke-width="2.5" stroke-linejoin="round"/>
-            <path d="M24 24 151 110 276 28M30 160l82-61m175 59-89-59" stroke="#6B403B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M153 98c3-10 15-10 18 0 7 0 12 4 10 10-1 5-6 7-11 7 1 7-2 12-8 12-5 0-7-4-10-7-5 4-11 4-14-1-2-4 0-7 3-10-6-3-7-9-3-12 5-4 9-3 15 1Z" fill="#6B403B"/>
-          </svg>
-          <span class="ship-art-dash"></span>
-        </div>
+<section class="ds" aria-labelledby="ds-title">
+ <div class="ds-wrap">
+  <div class="ds-hero">
+   <div class="ds-intro">
+    <p class="ds-eyebrow">Почта CHARI / По Беларуси</p>
+    <h1 id="ds-title">Доставка</h1>
+    <p>Письма клуба и открытки из каталога отправляем по Беларуси. Здесь можно узнать, как получить посылку.</p>
+    <a class="ds-button" data-ticket="ink" href="#ds-methods">Способы доставки</a>
+   </div>
+   <div class="ds-art" aria-hidden="true"><img src="/img/envelope.webp" width="600" height="380" alt=""></div>
+  </div>
+  <section class="ds-section" aria-labelledby="ds-orders-title">
+
+   <h2 id="ds-orders-title">Конверт или заказ из каталога</h2>
+   <div class="ds-order-grid">
+    <article class="ds-note ds-peony"><p class="ds-note-tag">Почтовый клуб</p><h3>Ежемесячный конверт</h3><p>Письмо, открытки и стикеры в одном конверте. Стоимость выпуска: 25 BYN.</p><a href="/#box">Что в конверте →</a></article>
+    <article class="ds-note ds-lavender"><p class="ds-note-tag">Каталог</p><h3>Разовая покупка</h3><p>Открытки можно заказать отдельно, без подписки. При оформлении укажи город и удобный способ получения.</p><a href="/catalog/">В каталог →</a></article>
+   </div>
+  </section>
+  <section class="ds-section ds-route ds-route-open" id="ds-methods" tabindex="-1" aria-labelledby="ds-methods-title">
+
+   <h2 id="ds-methods-title">От Чари до тебя</h2>
+   <fieldset class="ds-carriers">
+    <legend>Выбери службу доставки</legend>
+    <input class="ca-sr" type="radio" name="ds-carrier" id="ds-euro" checked>
+    <input class="ca-sr" type="radio" name="ds-carrier" id="ds-bel">
+    <div class="ds-lanes"><label for="ds-euro">Европочта</label><label for="ds-bel">Белпочта</label></div>
+    <div class="ds-carrier-info ds-euro-info">
+     <h3>В пункт выдачи Европочты</h3><p>Выбери удобный пункт выдачи при оформлении. Статус посылки и срок хранения проверяй по уведомлению или трек-номеру службы.</p>
+    </div>
+    <div class="ds-carrier-info ds-bel-info">
+     <h3>В отделение Белпочты</h3><p>Укажи населённый пункт и почтовые данные при оформлении. Если отправление будет с треком, статус можно проверить у Белпочты.</p>
+    </div>
+   </fieldset>
+   <ol class="ds-steps">
+    <li><span aria-hidden="true">01</span><div><h3>Выбери способ доставки</h3><p>При оформлении укажи город и проверь данные для получения.</p></div></li>
+    <li><span aria-hidden="true">02</span><div><h3>Дождись отправки</h3><p>Если служба выдаст трек-номер, пришлём его после отправки.</p></div></li>
+    <li><span aria-hidden="true">03</span><div><h3>Забери посылку</h3><p>По статусу у службы доставки можно узнать, когда посылка готова к выдаче.</p></div></li>
+   </ol>
+  </section>
+  <section class="ds-section ds-faq ds-faq-home" aria-labelledby="ds-faq-title">
+   <div><h2 id="ds-faq-title">Частые <span>вопросы</span></h2><p>Про отправку, стоимость и получение.</p></div>
+   <div class="ds-faq-list">
+    <details name="ds-faq"><summary><span>Когда отправят первый выпуск?</span><span class="ds-faq-arrow" aria-hidden="true"><svg aria-hidden="true"><use href="#chari-icon-chevron"/></svg></span></summary><p>Дату отправки пока не объявили. Время в пути зависит от города и службы доставки.</p></details>
+    <details name="ds-faq"><summary><span>Входит ли доставка в 25 BYN?</span><span class="ds-faq-arrow" aria-hidden="true"><svg aria-hidden="true"><use href="#chari-icon-chevron"/></svg></span></summary><p>25 BYN — цена конверта. Стоимость и условия доставки первого выпуска ещё уточняем.</p></details>
+    <details name="ds-faq"><summary><span>Как узнать, где посылка?</span><span class="ds-faq-arrow" aria-hidden="true"><svg aria-hidden="true"><use href="#chari-icon-chevron"/></svg></span></summary><p>Если у посылки есть трек-номер, по нему можно проверить статус на сайте службы доставки.</p></details>
+    <details name="ds-faq"><summary><span>Можно поменять пункт выдачи?</span><span class="ds-faq-arrow" aria-hidden="true"><svg aria-hidden="true"><use href="#chari-icon-chevron"/></svg></span></summary><p>Если нужно изменить пункт, напиши нам до отправки.</p></details>
+   </div>
+  </section>
+  <div class="ds-contact">
+   <div><h2>Остались вопросы?</h2><p>Напиши Чари, поможем разобраться.</p></div>
+   <a class="ds-button" data-ticket="ink" href="https://www.instagram.com/chari.mail_club/" target="_blank" rel="noopener noreferrer">Написать в Instagram</a>
+  </div>
+ </div>
+</section>
+</div>
+
+<section id="v-favorites" hidden aria-labelledby="favoritesTitle">
+  <div class="ca-cart-page chari-favorites">
+    <div class="wrap apx">
+      <div class="apx-hd ca-cart-head">
+        <p class="ca-kicker">CHARI MAIL CLUB</p>
+        <h1 id="favoritesTitle" tabindex="-1">Избранное</h1>
+        <p>Твои сохранённые товары</p>
+        <a class="ca-plain favorites-title-link" data-ticket="quiet" href="/catalog/">В каталог</a>
       </div>
-
-      <section class="ship-facts" id="ship-terms" tabindex="-1" aria-labelledby="ship-terms-title">
-        <h2 class="ship-sr" id="ship-terms-title">Сроки и стоимость доставки</h2>
-        <dl>
-          <div><dt>Оплата</dt><dd>На сайте при оформлении</dd></div>
-          <div><dt>Первый выпуск</dt><dd>Дату отправки ещё не объявили</dd></div>
-          <div><dt>Доставка</dt><dd>Европочта или Белпочта</dd></div>
-        </dl>
-      </section>
-
-      <section class="ship-block" aria-labelledby="ship-methods">
-        <h2 id="ship-methods">Куда придёт посылка</h2>
-        <div class="ship-methods">
-          <article class="ship-card ship-peony"><h3>Европочта</h3><p>В пункт выдачи Европочты в твоём городе</p></article>
-          <article class="ship-card ship-leaf"><h3>Белпочта</h3><p>В почтовое отделение в твоём городе</p></article>
-        </div>
-        <p class="ship-method-note">Способ доставки выбираешь при оформлении заказа</p>
-      </section>
-
-      <section class="ship-block" aria-labelledby="ship-process">
-        <h2 id="ship-process">От покупки до получения</h2>
-        <ol class="ship-steps">
-          <li><div class="ship-step-no" aria-hidden="true">01</div><div><h3>Выбери выпуск или товары</h3><p>Посмотри <a href="/#box">первый выпуск</a> или собери заказ <a href="/catalog/">в каталоге</a></p></div></li>
-          <li><div class="ship-step-no" aria-hidden="true">02</div><div><h3>Оформи и оплати заказ</h3><p>Укажи город и способ доставки. Сейчас можно попробовать тестовое оформление без списания</p></div></li>
-          <li><div class="ship-step-no" aria-hidden="true">03</div><div><h3>Забери посылку</h3><p>После отправки её можно будет получить в выбранном пункте или отделении</p></div></li>
-        </ol>
-      </section>
-
-      <section class="ship-block ship-questions" aria-labelledby="ship-faq-title">
-        <h2 id="ship-faq-title">Частые вопросы</h2>
-        <details><summary>Когда посылка будет у меня?</summary><p>Дата отправки и время в пути — разные вещи. Время в пути зависит от города и службы доставки</p></details>
-        <details><summary>Входит ли доставка в 25 BYN?</summary><p>25 BYN — цена конверта. Условия доставки первого выпуска пока уточняем</p></details>
-        <details><summary>Как узнать, где посылка?</summary><p>Если служба доставки выдаст трек-номер, пришлём его после отправки. Проверить статус можно будет на сайте службы доставки</p></details>
-        <details><summary>Можно поменять пункт выдачи?</summary><p>Если после оформления нужно изменить пункт, напиши нам до отправки</p></details>
-      </section>
-
-      <div class="ship-contact">
-        <div><h2>Остались вопросы?</h2><p>Напиши нам в Instagram, поможем разобраться</p></div>
-        <a class="ship-cta" data-ticket="plum" href="https://www.instagram.com/chari.mail_club/" target="_blank" rel="noopener">Написать Чари</a>
+      <div class="apx-cart" aria-labelledby="favoritesListTitle">
+        <div class="apx-ch"><h2 id="favoritesListTitle">Сохранённые товары</h2></div>
+        <div class="cl" id="favoritesList"></div>
       </div>
     </div>
-  </section>
-</div>
+  </div>
+</section>
 
 <div id="v-apply" hidden>
   <div class="ca-cart-page">
@@ -1575,7 +1593,41 @@ $('#layer').addEventListener('click',event=>{
   store.set(FAVORITES_KEY,[...favorites]);
   button.setAttribute('aria-pressed',String(selected));
   button.title=selected?'Убрать из избранного':'Добавить в избранное';
+  renderFavorites();
 });
+function renderFavorites(){
+  const target=$('#favoritesList');
+  const items=CHARI_POSTCARDS.filter(item=>favorites.has(item.id));
+  const pending=document.activeElement?.dataset.favBuy||document.activeElement?.dataset.favRemove;
+  const keepBuy=Boolean(document.activeElement?.dataset.favBuy);
+  target.innerHTML=items.map(x=>{
+    const title=catalogTitle(x)+(x.variant?' · '+x.variant:''), on=cart.includes(x.id);
+    return `<article class="row favorite-row">
+      <button type="button" class="favorite-media" data-open="${x.id}" aria-label="Посмотреть товар"><img src="${IMG(x.img)}" alt=""></button>
+      <div class="favorite-details"><button type="button" data-open="${x.id}"><b>${title}</b></button><small>${x.p} BYN</small></div>
+      <button type="button" class="ca-primary favorite-buy" data-ticket="${on?'quiet':'ink'}" data-fav-buy="${x.id}" aria-disabled="${on}">${on?'В корзине':'Добавить в корзину'}</button>
+      <button type="button" class="favorite-remove" data-fav-remove="${x.id}" aria-label="Убрать из избранного" title="Убрать из избранного"><svg aria-hidden="true"><use href="#chari-icon-favorite"/></svg></button>
+    </article>`;
+  }).join('') || '<div class="ca-cart-empty"><p>Здесь пока пусто. Нажми на цветок в карточке товара, чтобы сохранить его.</p><a class="ca-primary" data-ticket="ink" href="/catalog/">В каталог</a></div>';
+  if(pending&&route.cur==='favorites'){
+    const next=keepBuy?$('[data-fav-buy="'+pending+'"]'):target.querySelector('[data-fav-remove]');
+    (next||$('#favoritesTitle')).focus({preventScroll:true});
+  }
+}
+$('#favoritesList').addEventListener('click',e=>{
+  const add=e.target.closest('[data-fav-buy]'), remove=e.target.closest('[data-fav-remove]');
+  if(add){
+    const id=add.dataset.favBuy;
+    if(cart.includes(id)||!favorites.has(id))return;
+    cart.push(id);upd();
+    toast('<span>Добавили в корзину</span><button type="button" data-ticket="lavender" data-goapply>Корзина</button>');
+  }else if(remove){
+    favorites.delete(remove.dataset.favRemove);
+    store.set(FAVORITES_KEY,[...favorites]);
+    renderFavorites();
+  }
+});
+
 function openItem(id,{switching=false}={}){
   const x=ST.find(p=>p.id===id); if(!x) return;
   const panelScroll=switching?($('#layer .product-panel')?.scrollTop||0):0;
@@ -1628,7 +1680,7 @@ function renderCart(){
 }
 const LIVE=location.protocol==='https:'&&location.hostname==='chari.by';
 function src(){ try{ let s=sessionStorage.getItem('chari-src'); if(!s){ const u=new URLSearchParams(location.search).get('utm_source'); const r=document.referrer&&!document.referrer.includes(location.host)?new URL(document.referrer).hostname.replace(/^www\./,''):''; s=u||r||'прямой заход'; sessionStorage.setItem('chari-src',s);} return s; }catch(e){ return 'неизвестно'; } }
-function upd(){ store.set('chari-cart2',cart); render(); renderCart(); }
+function upd(){ store.set('chari-cart2',cart); render(); renderCart(); renderFavorites(); }
 
 let tt;function toast(html){clearTimeout(tt);$('.toast')?.remove();const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.innerHTML=html;document.body.appendChild(t);tt=setTimeout(()=>t.remove(),2600);}
 
@@ -1636,7 +1688,7 @@ let lastFocus=null;
 function closeLayer(){ if(!$('#layer').innerHTML) return; $('#layer').innerHTML=''; document.body.classList.remove('lock'); lastFocus?.focus?.(); }
 $('#menuBtn').addEventListener('click',()=>{ lastFocus=document.activeElement;
   $('#layer').innerHTML=`<div class="sheet bg-wine" role="dialog" aria-modal="true" aria-label="Меню"><div class="top"><a class="logo" href="/" data-close><svg class="word" viewBox="205 238 432 122" fill="currentColor"><use href="#word" x="205" y="238" width="432" height="122"/></svg></a><button class="iconbtn sheet-close" data-close aria-label="Закрыть">Закрыть</button></div>
-  <nav><a href="#account" data-close>Кабинет</a><a href="#apply" data-close>Корзина${cart.length?' · '+cart.length:''}</a><a href="/" ${navCurrent("home")}>Главная</a><a href="/catalog/" ${navCurrent("catalog")}>Каталог</a><a href="/delivery/" ${navCurrent("delivery")}>Доставка</a></nav>
+  <nav><a href="#account" data-close>Кабинет</a><a href="#favorites" data-close>Избранное</a><a href="#apply" data-close>Корзина${cart.length?' · '+cart.length:''}</a><a href="/" ${navCurrent("home")}>Главная</a><a href="/catalog/" ${navCurrent("catalog")}>Каталог</a><a href="/delivery/" ${navCurrent("delivery")}>Доставка</a></nav>
   <div class="bottom"><a class="btn btn-ghost btn-block" data-ticket="lavender" href="https://www.instagram.com/chari.mail_club/" target="_blank" rel="noopener">@chari.mail_club</a></div></div>`;
   document.body.classList.add('lock'); $('#layer .iconbtn').focus(); });
 
@@ -1704,7 +1756,7 @@ function updateHeader(v=route.cur){
 addEventListener('resize',()=>updateHeader(),{passive:true});
 addEventListener('scroll',updateHeader,{passive:true});
 
-const VIEWS=['home','apply','account','delivery'];
+const VIEWS=['home','apply','account','delivery','favorites'];
 const navCurrent=key=>key===STORE_PAGE?'aria-current="page"':'';
 $$('#hdr nav.main a[data-page]').find(a=>a.dataset.page===STORE_PAGE)?.setAttribute('aria-current','page');
 let sectionScrollFrame=0;
@@ -1729,10 +1781,19 @@ function route(){
   stopSectionScroll();
   const h=(location.hash||'#home').slice(1);
   const el=!VIEWS.includes(h)&&document.getElementById(h);
-  const anchor=el&&((STORE_PAGE==='home'&&$('#v-home').contains(el))||(STORE_PAGE==='delivery'&&$('#v-delivery').contains(el)))?h:null;
-  const v=h==='account'?'account':h==='apply'?'apply':STORE_PAGE==='delivery'?'delivery':'home';
+  const anchor=el&&((STORE_PAGE==='home'&&$('#v-home')?.contains(el))||(STORE_PAGE==='delivery'&&$('#v-delivery')?.contains(el)))?h:null;
+  const v=h==='favorites'?'favorites':h==='account'?'account':h==='apply'?'apply':STORE_PAGE==='delivery'?'delivery':'home';
   route.cur=v; VIEWS.forEach(n=>$('#v-'+n).hidden=n!==v);
   updateHeader(v);
+  for(const a of $$('#hdr .hr a[href="#apply"],#hdr .hr a[href="#account"],#hdr .hr a[href="#favorites"]')){
+    if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  }
+  $$('#hdr nav.main a[data-page]').forEach(a=>{
+    if((v==='home'||v==='delivery')&&a.dataset.page===STORE_PAGE)a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  });
+  if(v==='favorites')renderFavorites();
   document.body.classList.toggle('chat-active',h==='faq');
   closeLayer(); $('.toast')?.remove();
   if(h==='site-content') requestAnimationFrame(()=>$('#site-content').focus());
@@ -1748,7 +1809,7 @@ document.addEventListener('click',event=>{
  const link=event.target.closest('a[href^="#"]');
  if(!link||link.hasAttribute('download')||link.target&&link.target!=='_self')return;
  const hash=link.getAttribute('href'), target=document.getElementById(hash.slice(1));
- if(hash!=='#home'&&hash!=='#site-content'&&!(target&&($('#v-home').contains(target)||$('#v-delivery').contains(target))))return;
+ if(hash!=='#home'&&hash!=='#site-content'&&!(target&&($('#v-home')?.contains(target)||$('#v-delivery')?.contains(target))))return;
  event.preventDefault();
  if(location.hash!==hash)history.pushState(null,'',hash);
  route();
@@ -1778,5 +1839,5 @@ upd(); route();
 </script>
 <script src="/customer.js?v=chari-layout-20261211"></script>
 <script src="/currency-picker.js"></script>
-<script src="/chari-cart-account.js?v=chari-layout-20261211"></script>
+<script src="/chari-cart-account.js?v=chari-email-release-v1"></script>
 </body></html>
