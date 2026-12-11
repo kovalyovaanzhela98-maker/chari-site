@@ -848,3 +848,22 @@ footer .fwrap{
 @media (hover:hover) and (pointer:fine){
   #catalog #sgrid.sgrid .catalog-card .catalog-tile:hover .pim.has-hover-photo img.hover-photo{opacity:1}
 }
+
+.pc-variant-mini {display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:20px;line-height:1.05;margin-block:6px 3px}
+.pc-variant-mini-images {display:flex;gap:3px}
+.pc-variant-mini-images img {width:23px;height:29px;object-fit:contain;filter:drop-shadow(0 1px 1px #351e2433)}
+.pc-variant-picker p {font-size:20px;margin-block:0 6px}
+.pc-variant-buttons {display:flex;gap:8px;flex-wrap:wrap}
+.pc-variant-button {display:grid;place-items:center;width:57px;height:61px;padding:4px;background:#fff6;border:2px solid transparent;color:inherit}
+.pc-variant-button img {width:100%;height:100%;object-fit:contain}
+.pc-variant-button:hover {background:#fff9}
+.pc-variant-button[aria-pressed="true"] {border-color:var(--item-ink,#414a64)}
+.pc-variant-button:focus-visible {outline:2px dashed var(--item-ink,#414a64);outline-offset:3px}
+
+.product-dialog .product-visual .pc-modal-hover{
+ position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;
+ clip-path:url(#product-paper-shape);filter:none;opacity:0;pointer-events:none;z-index:3;
+}
+@media (hover:hover) and (pointer:fine){
+ .product-dialog .product-visual.with-variant-hover:hover .pc-modal-hover{opacity:1}
+}

@@ -5,7 +5,7 @@
 <title>чари — почтовый клуб стикеров</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 
-<script src="/chari-postcards-20261211.js?v=photo-hover-1"></script>
+<script src="/chari-postcards-20261211.js?v=postcard-variants-1"></script>
 <style>
 /* Стиль набора: винный лист с крестиком и лучами, зелёный конверт, постер с повторяющейся прописью, карточка с красной штриховкой, жирный курсив.
    Цвета — розовый чари и комплементарные к нему: винный, тёмно-зелёный; бренд-аква для прописи, лайм — точечно. */
@@ -1079,7 +1079,7 @@ footer{background:var(--blue);color:#fff}
 }
 @media(prefers-reduced-motion:reduce){#sgrid.sgrid .catalog-card .pim:hover img{transition:none;transform:none;object-fit:contain;padding:10%}}
 </style>
-<link rel="stylesheet" href="/field-hero.css?v=photo-hover-1">
+<link rel="stylesheet" href="/field-hero.css?v=postcard-variants-1">
 <link rel="stylesheet" href="/chari-pages.css">
 <link rel="stylesheet" href="/chari-delivery.css">
 <link rel="stylesheet" href="/chari-cart-account.css?v=chari-layout-20261211">
@@ -1548,13 +1548,14 @@ function catalogTitle(x){
   if(x.kind==='стикер')return `Стикер, «${x.n}»`;
   return {k4:'Стикерпак №01',k5:'Постер А5, «Диджитал детокс»',k6:'Карточка, «Судоку»',k7:'Карточка-челлендж, «21 день»'}[x.id]||x.n;
 }
+const postcardVariants=x=>x.variantGroup?CHARI_POSTCARDS.filter(p=>p.variantGroup===x.variantGroup):[];
 function renderCatalog(){
   const featured=CATALOG_FEATURED.map(id=>ST.find(item=>item.id===id)).filter(Boolean);
-  const items=STORE_PAGE==='catalog'?CHARI_POSTCARDS:featured;
+  const items=STORE_PAGE==='catalog'?CHARI_POSTCARDS.filter(p=>!p.variantGroup||p.id===p.variantGroup):featured;
   $('#sgrid').innerHTML=items.map(x=>`<article class="pi catalog-card" data-cut="${CATALOG_CUTS[x.id]||'rectangle'}" style="${productTone(x.id)}">
-    <button class="catalog-tile" type="button" data-open="${x.id}" aria-haspopup="dialog" aria-labelledby="product-name-${x.id}" aria-describedby="product-price-${x.id}">
+    <button class="catalog-tile" type="button" data-open="${x.id}" aria-haspopup="dialog" aria-labelledby="product-name-${x.id}" aria-describedby="product-price-${x.id}${x.variantGroup?' product-variants-'+x.id:''}">
       <span class="pim${x.hover?' has-hover-photo':''}"><img loading="lazy" decoding="async" class="card" src="${IMG(x.img)}" alt="">${x.hover?`<img loading="lazy" decoding="async" class="card hover-photo" src="${IMG(x.hover)}" alt="" aria-hidden="true">`:''}</span>
-      <span class="pinfo"><span class="pn" id="product-name-${x.id}">${catalogTitle(x)}</span><span class="pp" id="product-price-${x.id}">${x.p} BYN</span></span>
+      <span class="pinfo"><span class="pn" id="product-name-${x.id}">${catalogTitle(x)}</span>${x.variantGroup?`<span class="pc-variant-mini" id="product-variants-${x.id}"><span class="pc-variant-mini-images" aria-hidden="true">${postcardVariants(x).map(v=>`<img src="${IMG(v.img)}" loading="lazy" decoding="async" alt="">`).join('')}</span><span>3 цвета</span></span>`:''}<span class="pp" id="product-price-${x.id}">${x.p} BYN</span></span>
     </button></article>`).join('');
 }
 function render(){
@@ -1575,9 +1576,11 @@ $('#layer').addEventListener('click',event=>{
   button.setAttribute('aria-pressed',String(selected));
   button.title=selected?'Убрать из избранного':'Добавить в избранное';
 });
-function openItem(id){
+function openItem(id,{switching=false}={}){
   const x=ST.find(p=>p.id===id); if(!x) return;
-  lastFocus=document.activeElement;
+  const panelScroll=switching?($('#layer .product-panel')?.scrollTop||0):0;
+  if(!switching) lastFocus=document.activeElement;
+  const variants=postcardVariants(x);
   const on=cart.includes(x.id);
   const favorite=favorites.has(x.id);
   const details=x.kind==='стикер'?['Виниловый стикер']:x.id==='k5'?['Формат A5','Плотная бумага']:x.id==='k7'?['Трекер на 21 день']:x.id==='k6'?['Судоку 9 × 9']:x.id==='k4'?['Один лист стикеров']:[];
@@ -1585,12 +1588,14 @@ function openItem(id){
   $('#layer').innerHTML=`<div class="modal product-dialog" role="dialog" aria-modal="true" aria-labelledby="productTitle" aria-describedby="${x.d?'productDescription':'productFacts'}" style="${productTone(x.id)}">
     <div class="mbg" data-close aria-hidden="true"></div><div class="mcard product-panel">
     <button class="mx product-close" data-close type="button" aria-label="Закрыть"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M6 6L18 18M18 6L6 18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></button>
-    <div class="product-visual">
+    <div class="product-visual${x.variant&&x.hover?' with-variant-hover':''}">
       <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><defs><clipPath id="product-paper-shape" clipPathUnits="objectBoundingBox"><path transform="scale(.0025)" d="M46 118 C1 91 17 26 67 19 C99 14 120 26 137 49 C155 28 176 19 202 19 C231 19 249 29 268 50 C284 27 310 15 338 22 C381 31 399 88 366 118 C396 138 403 172 375 200 C403 228 396 262 366 282 C399 312 381 369 338 378 C310 385 284 373 268 350 C249 371 231 381 202 381 C176 381 155 372 137 351 C120 374 99 386 67 381 C17 374 1 309 46 282 C6 266 -5 227 24 200 C-5 173 6 134 46 118 Z"/></clipPath></defs></svg>
-      <img src="${IMG(x.img)}" alt="${x.n}" decoding="async">
+      <img src="${IMG(x.img)}" alt="${x.n}${x.variant?' · '+x.variant:''}" decoding="async">
+      ${x.variant&&x.hover?`<img class="pc-modal-hover" src="${IMG(x.hover)}" alt="" aria-hidden="true" decoding="async">`:''}
     </div>
     <div class="product-copy"><span class="product-kind">${x.kind}</span><h3 id="productTitle">${x.n}</h3>
       <div class="product-price"><span class="mpr">${x.p} BYN</span><span class="product-unit">/ 1 шт.</span></div>
+      ${variants.length?`<div class="pc-variant-picker" role="group" aria-label="Цвет открытки"><p>Цвет: ${x.variant}</p><div class="pc-variant-buttons">${variants.map(v=>`<button type="button" class="pc-variant-button" data-variant="${v.id}" aria-pressed="${v.id===x.id}" aria-label="${v.variant}" title="${v.variant}"><img src="${IMG(v.img)}" alt="" decoding="async"></button>`).join('')}</div></div>`:''}
       <div class="product-actions">
         <button type="button" class="btn product-cart${on?' is-added':''}" data-add="${x.id}" data-product-cart data-ticket="ink" aria-pressed="${on}">${on?'Убрать из корзины':'В корзину'}</button>
         <button type="button" class="product-favorite" data-favorite="${x.id}" aria-label="Избранное" aria-pressed="${favorite}" title="${favorite?'Убрать из избранного':'Добавить в избранное'}">
@@ -1601,15 +1606,24 @@ function openItem(id){
       </div>
       <div class="product-details">${x.d?`<p id="productDescription">${x.d}</p>`:''}<ul id="productFacts" class="product-facts">${details.map(value=>`<li>${value}</li>`).join('')}</ul></div>
     </div></div></div>`;
-  document.body.classList.add('lock'); $('#layer .mx').focus();
+  document.body.classList.add('lock');
+  if(switching){
+    $('#layer .product-panel').scrollTop=panelScroll;
+    $('#layer [data-variant="'+x.id+'"]').focus({preventScroll:true});
+  }
+  else $('#layer .mx').focus();
 }
+$('#layer').addEventListener('click',e=>{
+  const button=e.target.closest('button[data-variant]');
+  if(button&&button.getAttribute('aria-pressed')!=='true')openItem(button.dataset.variant,{switching:true});
+});
 document.addEventListener('click',e=>{ const o=e.target.closest('[data-open]'); if(o){ openItem(o.dataset.open); } });
 function renderCart(){
   const items=cart.map(id=>ALL.find(p=>p.id===id)), sum=items.reduce((t,x)=>t+x.p,0);
   $('#sendBtn').disabled=!items.length;
   $('#sendNote').textContent='';
   $('#cartN').textContent=items.length||''; $('#cartCnt').textContent=items.length?items.length+' '+(items.length%10===1&&items.length%100!==11?'товар':[2,3,4].includes(items.length%10)&&![12,13,14].includes(items.length%100)?'товара':'товаров'):'';
-  $('#cartList').innerHTML=items.length?items.map(x=>`<div class="row"><img ${x.club?'class="cv"':''} src="${IMG(x.img)}" alt=""><div><b>${x.n}</b><small>${x.p} BYN${x.per?' / '+x.per:''}</small></div><button type="button" class="x" data-ticket="quiet" data-add="${x.id}" aria-label="Убрать ${x.n}">Убрать</button></div>`).join('')+`<div class="total"><span>Без доставки</span><span>${sum} BYN</span></div>`
+  $('#cartList').innerHTML=items.length?items.map(x=>`<div class="row"><img ${x.club?'class="cv"':''} src="${IMG(x.img)}" alt=""><div><b>${x.n}${x.variant?' · '+x.variant:''}</b><small>${x.p} BYN${x.per?' / '+x.per:''}</small></div><button type="button" class="x" data-ticket="quiet" data-add="${x.id}" aria-label="Убрать ${x.n}">Убрать</button></div>`).join('')+`<div class="total"><span>Без доставки</span><span>${sum} BYN</span></div>`
     :`<div class="ca-cart-empty"><span class="ca-empty-stars" aria-hidden="true">✦ ✧</span><p>Пока пусто. Добавь подписку или выбери что-нибудь в каталоге.</p><a class="ca-primary" data-ticket="plum" href="/catalog/">В каталог</a><a class="ca-plain" data-ticket="quiet" href="/#box">Посмотреть выпуск ↗</a></div>`;
 }
 const LIVE=location.protocol==='https:'&&location.hostname==='chari.by';
@@ -1663,7 +1677,7 @@ $$('input[name="testPayment"]').forEach(el=>el.addEventListener('change',()=>{$(
 document.addEventListener('click',e=>{
   const t=e.target, a=t.closest('[data-add]');
   if(a){ const id=a.dataset.add, had=cart.includes(id), catalog=a.closest('#catalog'), subscription=a.closest('#subscription'), modal=a.hasAttribute('data-close'), restore=document.activeElement===a; cart=had?cart.filter(x=>x!==id):[...cart,id]; upd();
-    if(a.hasAttribute('data-product-cart')){lastFocus=$(`#sgrid .catalog-tile[data-open="${id}"]`)||lastFocus;a.setAttribute('aria-pressed',String(!had));a.classList.toggle('is-added',!had);a.textContent=had?'В корзину':'Убрать из корзины';}
+    if(a.hasAttribute('data-product-cart')){lastFocus=$(`#sgrid .catalog-tile[data-open="${ST.find(p=>p.id===id)?.variantGroup||id}"]`)||lastFocus;a.setAttribute('aria-pressed',String(!had));a.classList.toggle('is-added',!had);a.textContent=had?'В корзину':'Убрать из корзины';}
     else if(modal){lastFocus=$(`#sgrid [data-open="${id}"]`)||lastFocus;closeLayer();}
     else if(restore&&catalog) $(`#sgrid [data-add="${id}"]`)?.focus({preventScroll:true});
     else if(restore&&subscription) $('#subscription [data-add]')?.focus({preventScroll:true});

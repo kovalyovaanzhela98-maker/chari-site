@@ -4,18 +4,28 @@ const CHARI_POSTCARD_HOVER = {
   'pc-creative-silhouette':'postcard-hover-creative-silhouette',
   'pc-carousel':'postcard-hover-carousel',
   'pc-green-abstract':'postcard-hover-green-abstract',
-  'pc-creative-petals':'postcard-hover-creative-petals'
+  'pc-creative-petals':'postcard-refresh-hover-creative-petals',
+  'pc-shimmer':'postcard-refresh-hover-shimmer',
+  'pc-moon-gold':'postcard-refresh-hover-moon-gold',
+  'pc-moon-mist':'postcard-refresh-hover-moon-mist',
+  'pc-moon-lilac':'postcard-refresh-hover-moon-lilac',
+  'pc-bloom':'postcard-refresh-hover-bloom',
+  'pc-star-lines':'postcard-refresh-hover-star-lines',
+  'pc-flower-shadow':'postcard-refresh-hover-flower-shadow',
 };
 /* Order alternates warm/cool designs in the 4- and 2-column catalog. */
 const CHARI_POSTCARDS = [
   ['pc-carousel','Карусель','postcard-carousel','#adc6dc','#334961','Открытка со светящейся каруселью.'],
-  ['pc-bloom','Время расцветать','postcard-bloom','#ecc3ca','#693e4d','Открытка с розовым цветком.'],
+  ['pc-bloom','Время расцветать','postcard-refresh-bloom','#ecc3ca','#693e4d','Открытка с розовым цветком.'],
   ['pc-creative-silhouette','Be Creative: силуэт','postcard-creative-silhouette','#cbc1d7','#534165','Открытка из серии Be Creative.'],
-  ['pc-flower-shadow','Тень цветка','postcard-flower-shadow','#efc2a8','#683d36','Открытка с тенью цветка на закатном фоне.'],
+  ['pc-moon-gold','Среди ветвей','postcard-refresh-moon-gold','#d8c8a4','#564725','Открытка с месяцем среди ветвей.','Золотистый'],
+  ['pc-moon-mist','Среди ветвей','postcard-refresh-moon-mist','#c9d1c2','#3f5143','Открытка с месяцем среди ветвей.','Серо-зелёный'],
+  ['pc-moon-lilac','Среди ветвей','postcard-refresh-moon-lilac','#d4c6df','#544363','Открытка с месяцем среди ветвей.','Сиреневый'],
+  ['pc-flower-shadow','Тень цветка','postcard-refresh-flower-shadow','#efc2a8','#683d36','Открытка с тенью цветка на закатном фоне.'],
   ['pc-mist-landscape','Туманный пейзаж','postcard-mist-landscape','#d8e0e5','#384c58','Открытка с горами в тумане.'],
-  ['pc-shimmer','Переливы','postcard-shimmer','#d2d3ab','#4c4e38','Открытка с мягкими цветными переливами.'],
-  ['pc-star-lines','Линии и звёзды','postcard-star-lines','#b9becf','#404964','Открытка с тонкими линиями и звёздами.'],
-  ['pc-creative-petals','Be Creative: лепестки','postcard-creative-petals','#bfd0b5','#3f573c','Открытка из серии Be Creative.'],
+  ['pc-shimmer','Переливы','postcard-refresh-shimmer','#d2d3ab','#4c4e38','Открытка с мягкими цветными переливами.'],
+  ['pc-star-lines','Линии и звёзды','postcard-refresh-star-lines','#b9becf','#404964','Открытка с тонкими линиями и звёздами.'],
+  ['pc-creative-petals','Be Creative: лепестки','postcard-refresh-creative-petals','#bfd0b5','#3f573c','Открытка из серии Be Creative.'],
   ['pc-green-abstract','Зелёная абстракция','postcard-green-abstract','#d9ddbf','#485339','Открытка с зелёной акварельной абстракцией.'],
   ['pc-color-flower','Цветок в цвете','postcard-color-flower','#dbc0d6','#644662','Открытка с цветком на ярком фоне.'],
-].map(([id,n,img,bg,ink,d])=>({id,n,img,p:7,kind:'открытка',d,tone:[bg,ink],hover:CHARI_POSTCARD_HOVER[id]}));
+].map(([id,n,img,bg,ink,d,variant])=>({id,n,img,p:7,kind:'открытка',d,tone:[bg,ink],hover:CHARI_POSTCARD_HOVER[id],variant,variantGroup:variant?'pc-moon-gold':null}));
