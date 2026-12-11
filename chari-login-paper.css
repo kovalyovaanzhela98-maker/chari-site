@@ -2,7 +2,8 @@
 #v-account.ca-account{
  --login-paper:#fff7e9;--login-ink:#414a64;--login-text:#352d3b;--login-muted:#5b4b5e;
  background:#ded9e5;color:var(--login-text);
- min-height:100svh;padding:calc(var(--field-nav,72px) + 32px) var(--field-inset,22px) 40px;
+ min-height:100svh;padding-block:calc(var(--field-nav,72px) + 32px) 40px;
+ padding-inline:var(--home-gutter-left) var(--home-gutter-right);
 }
 #v-account.ca-account::before{
  background:linear-gradient(to right,#60567511 1px,transparent 1px) 0 0/38px 38px,
@@ -71,11 +72,11 @@
 
 /* Signed-in cabinet: navigation rail and one flat content pane. */
 #v-account.cab-signed-in{
- place-items:start center;padding-inline:var(--home-gutter-left,var(--field-inset,22px)) var(--home-gutter-right,var(--field-inset,22px));
+ place-items:start center;
  background:#fbf4e7;min-height:calc(100svh - 65px)
 }
 #v-account.cab-signed-in::before{opacity:.12}
-#v-account.cab-signed-in .ca-login-card{width:min(100%,1220px);background:none;box-shadow:none;padding:0;text-align:left}
+#v-account.cab-signed-in .ca-login-card{width:min(100%,calc(1600px - var(--home-gutter-left) - var(--home-gutter-right)));background:none;box-shadow:none;padding:0;text-align:left}
 #v-account.cab-signed-in .ca-login-card::after,#v-account.cab-signed-in .ca-login-mark{display:none}
 #v-account.cab-signed-in .ca-login-card h1{font-size:clamp(39px,6.1vw,76px);margin:0 0 clamp(21px,4vw,47px);text-wrap:initial}
 #v-account .cab{

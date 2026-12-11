@@ -28,7 +28,7 @@
 .ca-demo{margin:15px 0 0;color:#6b514d}
 .ca-cart-page{position:relative;isolation:isolate;background:#f8efdf;color:#392d42;min-height:68vh;padding:calc(var(--field-nav,72px) + 18px) 0 45px}
 #v-apply:has(.ca-cart-page){padding-top:0}
-.ca-cart-page .apx{max-width:1600px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1.26fr) minmax(0,1fr);grid-template-areas:"head head" "cart form";gap:clamp(18px,3vw,44px);align-items:start;padding-top:0;padding-bottom:0}
+.ca-cart-page .apx{max-width:1600px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1.26fr) minmax(0,1fr);grid-template-areas:"head head" "cart form";gap:clamp(18px,3vw,44px);align-items:start;padding-block:0;padding-inline:var(--home-gutter-left) var(--home-gutter-right)}
 .ca-cart-head{grid-area:head;display:grid;gap:8px;align-items:end;grid-template-columns:1fr auto;border-bottom:1px solid #6b403b38;padding:0 0 clamp(16px,2.5vw,36px);margin:0!important}
 .ca-cart-head .ca-kicker{grid-column:1/-1;margin:0}
 .ca-cart-head a{grid-column:2;grid-row:2/4;align-self:end}
