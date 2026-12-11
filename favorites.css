@@ -35,7 +35,7 @@
 @media(prefers-reduced-motion:reduce){.chari-favorites .favorite-buy{transition:none}}
 
 #hdr .hr a:is([href="#account"],[href="#apply"],[href="#favorites"])[aria-current="page"]{
- background:color-mix(in srgb,currentColor 14%,transparent);
+ background:#414a6429!important;opacity:1!important;
  border:0;border-radius:0;box-shadow:none;text-decoration:none;
 }
 @media(max-width:355px){
