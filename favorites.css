@@ -85,3 +85,10 @@ html[data-store-page]{scrollbar-gutter:stable}
   html[data-store-page]::-webkit-scrollbar-thumb{background-color:#686174;border-radius:8px}
  }
 }
+
+/* Lock scrolling only while the home canvas loader is mounted. The stable gutter stays reserved. */
+html[data-store-page="home"]:has(> body > #scrapLoader > canvas){
+ overflow:hidden;
+ overscroll-behavior:none;
+ touch-action:none;
+}
