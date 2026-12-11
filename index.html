@@ -1114,44 +1114,126 @@ html:has(.chari-cookie-dialog[open]){overflow:hidden}
 </style>
 </head><body>
 <a class="skip-main" href="#site-content">К содержанию</a>
-<div class="scrap-loader" id="scrapLoader" role="status" aria-label="Загружаем чари">
- <p class="loader-copy" aria-hidden="true"><span class="loader-type"><span class="loader-measure">Письмо уже в пути</span><span class="loader-words" id="loaderWords"></span></span><svg class="loader-flower" viewBox="0 0 100 100" focusable="false"><path fill="currentColor" d="M93.81 35.97L94.15 38.37L93.71 40.90L92.53 43.44L90.73 45.89L88.45 48.15L85.88 50.15L83.21 51.88L80.64 53.35L78.35 54.61L76.50 55.75L75.19 56.86L74.47 58.06L74.33 59.46L74.73 61.13L75.54 63.15L76.63 65.52L77.82 68.23L78.94 71.21L79.82 74.35L80.31 77.52L80.30 80.56L79.73 83.30L78.58 85.60L76.88 87.33L74.71 88.39L72.16 88.76L69.38 88.43L66.50 87.47L63.65 86.00L60.95 84.17L58.47 82.16L56.28 80.17L54.38 78.39L52.72 76.98L51.26 76.07L49.89 75.76L48.53 76.06L47.05 76.96L45.39 78.35L43.47 80.12L41.26 82.09L38.77 84.08L36.05 85.88L33.19 87.33L30.30 88.26L27.52 88.57L24.98 88.19L22.81 87.10L21.12 85.36L19.99 83.05L19.44 80.30L19.46 77.27L19.98 74.10L20.89 70.97L22.03 68.00L23.25 65.30L24.35 62.93L25.18 60.93L25.59 59.25L25.47 57.86L24.76 56.65L23.45 55.53L21.61 54.38L19.34 53.09L16.78 51.60L14.12 49.85L11.56 47.83L9.30 45.55L7.52 43.09L6.37 40.54L5.95 38.00L6.31 35.60L7.45 33.46L9.29 31.67L11.74 30.30L14.63 29.38L17.80 28.90L21.06 28.79L24.24 28.96L27.18 29.28L29.77 29.60L31.94 29.77L33.66 29.64L34.95 29.10L35.87 28.05L36.54 26.46L37.07 24.35L37.58 21.79L38.21 18.90L39.05 15.83L40.19 12.77L41.65 9.92L43.44 7.47L45.52 5.58L47.80 4.40L50.19 4.00L52.58 4.42L54.85 5.62L56.91 7.52L58.68 9.99L60.12 12.85L61.23 15.92L62.05 19.00L62.65 21.90L63.15 24.46L63.66 26.57L64.31 28.17L65.23 29.22L66.51 29.78L68.23 29.92L70.40 29.77L72.99 29.47L75.94 29.18L79.11 29.03L82.38 29.17L85.54 29.68L88.43 30.62L90.86 32.01L92.69 33.82Z"/></svg></p>
- <span class="loader-percent" id="loaderPercent" aria-hidden="true">0</span>
-</div>
+<div class="scrap-loader" id="scrapLoader" role="status" aria-label="Загружаем CHARI" style="background:#f7ddd5"></div>
 <script>
-(function(){
- const el=document.getElementById('scrapLoader'),percent=document.getElementById('loaderPercent'),words=document.getElementById('loaderWords');
- if(STORE_PAGE!=='home'||location.hash==='#apply'||location.hash==='#account'||matchMedia('(prefers-reduced-motion: reduce)').matches){el.remove();return}
- const phrase='Письмо уже в пути';
- el.classList.add('is-typing');
- const started=performance.now(), minimum=1800;
- let closed=false,finished=0,frame=0,lastPercent=-1,lastLetter=0;
+(() => {
+ const loader=document.getElementById('scrapLoader');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ if(!loader)return;
+ if(STORE_PAGE!=='home'||(location.hash&&location.hash!=='#home')||reduced.matches){loader.remove();return}
+ const shape=new Path2D('M186.986 51.6809L162.284 17.4883C131.786 -16.9014 74.4093 2.54669 71.4243 48.6719C70.5688 61.9236 72.2282 75.917 71.2128 89.2439C58.6573 94.0742 44.7292 96.9799 32.3241 101.984C-11.3781 119.615 -10.5884 181.283 33.6121 198.45C45.7445 203.163 59.0757 206.228 71.3538 210.697C72.0918 223.981 70.5876 237.97 71.4244 251.175C74.3858 297.976 132.867 317.166 162.97 281.636L187.263 248.663C204.632 252.104 224.145 263.685 242.101 262.662C280.12 260.488 304.042 216.513 283.392 183.949L258.93 149.93L282.739 117.127C307.586 78.0857 272.392 28.2005 226.932 38.9079L186.995 51.6809L186.986 51.6809Z');
+ const canvas=document.createElement('canvas');
+ canvas.setAttribute('aria-hidden','true');
+ const ctx=canvas.getContext('2d',{alpha:true});
+ if(!ctx){loader.remove();return}
+ Object.assign(canvas.style,{position:'absolute',inset:'0',width:'100vw',height:'100%',pointerEvents:'none'});
+ loader.prepend(canvas);
+ loader.style.animation='none';loader.style.transition='none';
+ let dpr=1;
+ const clamp=(n)=>Math.min(1,Math.max(0,n)), mix=(a,b,u)=>a+(b-a)*u;
+ const s=(n)=>{const u=clamp(n);return u*u*(3-2*u)};
+ const phase=(t,a,b)=>s((t-a)/(b-a));
+ function mark(x,y,size,angle,color){
+  ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.scale(size/310,size/310);ctx.translate(-145,-150);
+  ctx.fillStyle=color;ctx.fill(shape);ctx.restore();
+ }
+ function cutout(x,y,size,angle){
+  ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.scale(size/310,size/310);ctx.translate(-145,-150);ctx.clip(shape);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+ }
+ function ribbon(x,y,extent,rate,rotation,a,b,fill){
+  ctx.beginPath();
+  const segments=Math.max(50,Math.round(extent/5));
+  for(let i=0;i<=segments;i++){
+   const r=(i/segments)*extent, theta=a+rotation-r/rate;
+   if(i===0)ctx.moveTo(x,y); else ctx.lineTo(x+r*Math.cos(theta),y+r*Math.sin(theta));
+  }
+  for(let i=segments;i>=0;i--){
+   const r=(i/segments)*extent, theta=b+rotation-r/rate;
+   ctx.lineTo(x+r*Math.cos(theta),y+r*Math.sin(theta));
+  }
+  ctx.closePath();ctx.fillStyle=fill;ctx.fill();
+ }
+ const seed=[[.18,.25,0,.98],[.81,.22,1,.95],[.81,.74,2,.8],[.22,.73,3,.83]];
+ function render(t){
+  const w=Math.round(window.innerWidth),h=Math.round(loader.clientHeight);
+  if(!w||!h)return;
+  dpr=Math.min(window.devicePixelRatio || 1,2,3500/Math.max(w,h));
+  const pixelW=Math.round(w*dpr), pixelH=Math.round(h*dpr);
+  if(canvas.width!==pixelW||canvas.height!==pixelH){canvas.width=pixelW;canvas.height=pixelH}
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,w,h);
+  const x=w*.5,y=h*.5, diag=Math.hypot(w,h), size=Math.max(151,Math.min(w,h)*.30);
+  const growth=phase(t,.96,1.53), turn=.12-growth*1.52;
+  const opening=phase(t,1.53,2.13);
+  loader.style.visibility=t>=2.16?'hidden':'visible';loader.style.background='transparent';
+  ctx.fillStyle='#f7ddd5';ctx.fillRect(0,0,w,h);
+  mark(x,y,size*(.94+.06*phase(t,0,.24))+diag*2.7*growth,turn,growth>.5?'#ccc3d1':'#6b403b');
+  const reveal=phase(t,1.04,1.51);
+  if(reveal>0){
+   cutout(x,y,size*.48+diag*3.35*reveal,turn);
+   ctx.fillStyle='#ccc3d1';ctx.fillRect(0,0,w,h);
+   const phi=(t-1.10)*2.34,radius=diag*1.14,rate=Math.max(41,Math.min(w,h)*.143);
+   for(let j=0;j<2;j++){
+    ribbon(x,y,radius,rate,phi,j*Math.PI-.06,j*Math.PI+1.35,'#f7ddd5');
+    ribbon(x,y,radius,rate,phi,j*Math.PI+1.35,j*Math.PI+1.52,'#dcd0df');
+   }
+   for(const [sx,sy,j,m] of seed){
+    const v=phase(t,1.30+j*.026,1.67+j*.04);
+    const x2=mix(x,sx*w,v),y2=mix(y,sy*h,v);
+    if(v>0)mark(x2,y2,Math.min(w,h)*.103*m*v,-.48+j*.39+phi*.26,'#c1bc77');
+   }
+   ctx.restore();
+  }
+  ctx.globalAlpha=1-phase(t,1.43,1.62);
+  ctx.font=`${Math.round(size*.192)}px "TT2020 Style E", monospace`;
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  const label=Math.min(100,Math.floor(t/1.26*100))+'%';
+  if(reveal>.06){ctx.lineJoin='round';ctx.lineWidth=4;ctx.strokeStyle='#6b403b';ctx.strokeText(label,x,y);}
+  ctx.fillStyle='#fff7e9';ctx.fillText(label,x,y);
+  ctx.globalAlpha=1;
+  if(opening>0){
+   ctx.globalCompositeOperation='destination-out';
+   mark(x,y,diag*4.2*Math.pow(opening,.85),-1.19+.93*opening,'#000');
+   ctx.globalCompositeOperation='source-over';
+  }
+ }
+ // Same 0.5x artwork timing as the accepted preview. Pause before 100%
+ // if the first screen is still loading rather than revealing an empty hero.
+ let frame=0, stopped=false, ready=false, previous=performance.now(), motion=0;
+ const SPEED=.5, HOLD=1.19, END=2.16;
  const close=()=>{
-  if(closed)return;
-  closed=true;clearTimeout(deadline);cancelAnimationFrame(frame);
-  if(finished>=3)percent.textContent='100';
-  el.classList.add('loaded');setTimeout(()=>el.remove(),250);
+  if(stopped)return;
+  stopped=true;clearTimeout(deadline);cancelAnimationFrame(frame);
+  window.removeEventListener('hashchange',interrupt);
+  reduced.removeEventListener?.('change',interrupt);
+  loader.remove();
  };
- const deadline=setTimeout(close,2800);
- const step=()=>{finished++};
- const render=now=>{
-  if(closed)return;
-  const elapsed=now-started, value=Math.min(finished>=3?99:94,Math.floor(elapsed/minimum*100));
-  if(value!==lastPercent){percent.textContent=String(value);lastPercent=value}
-  const letters=Math.min(phrase.length,elapsed<510?Math.min(6,Math.max(0,Math.floor((elapsed-100)/50))):6+Math.max(0,Math.floor((elapsed-620)/50)));
-  if(letters!==lastLetter){words.textContent=phrase.slice(0,letters);lastLetter=letters;}
-  if(letters===phrase.length)el.classList.remove('is-typing');
-  if(elapsed>=1290)el.classList.add('is-stamped');
-  if(elapsed>=minimum&&finished>=3){close();return}
-  frame=requestAnimationFrame(render);
+ const interrupt=()=>{
+  if(reduced.matches||(location.hash&&location.hash!=='#home'))close();
  };
- frame=requestAnimationFrame(render);
- document.addEventListener('DOMContentLoaded',()=>{
-  step();
+ const deadline=setTimeout(close,7200);
+ window.addEventListener('hashchange',interrupt);
+ reduced.addEventListener?.('change',interrupt);
+ const assets=()=>{
   const hero=document.querySelector('.field-hero .field-photo');
-  if(!hero||hero.complete)step();else {let done=false;const ready=()=>{if(done)return;done=true;step()};hero.addEventListener('load',ready,{once:true});hero.addEventListener('error',ready,{once:true})}
-  if(document.fonts)document.fonts.ready.then(step,step);else step();
- },{once:true});
+  const paint=!hero||hero.complete?Promise.resolve():new Promise(resolve=>{
+   hero.addEventListener('load',resolve,{once:true});
+   hero.addEventListener('error',resolve,{once:true});
+  });
+  Promise.allSettled([paint,document.fonts?.ready]).then(()=>{ready=true});
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',assets,{once:true});
+ else assets();
+ function tick(now){
+  if(stopped)return;
+  const delta=Math.min(110,Math.max(0,now-previous));previous=now;
+  motion=ready?motion+delta*SPEED/1000:Math.min(HOLD,motion+delta*SPEED/1000);
+  if(motion>=END){close();return}
+  render(motion);frame=requestAnimationFrame(tick);
+ }
+ render(0);
+ frame=requestAnimationFrame(tick);
 })();
 </script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="logo" viewBox="255 130 335 330">
