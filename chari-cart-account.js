@@ -19,7 +19,7 @@
   resend.textContent = wait ? `Повтор через ${wait} с` : 'Отправить ещё раз';
  }
  function showEmail(focus = false) {
-  stage = 'email'; clearInterval(timer); form.hidden = false; session.hidden = true;
+  dashboard.close(); stage = 'email'; clearInterval(timer); form.hidden = false; session.hidden = true;
   intro.hidden = false;
   q('ca-login-identity').hidden = false; email.disabled = false;
   email.removeAttribute('aria-invalid'); email.value = address;
@@ -29,7 +29,7 @@
  }
  function showSession(value) {
   stage = 'session'; clearInterval(timer); form.hidden = intro.hidden = true; session.hidden = false;
-  q('ca-account-email').textContent = value; q('ca-session-message').hidden = true;
+  q('ca-account-email').textContent = value; q('ca-session-message').hidden = true; dashboard.open();
  }
  async function call(action, input = {}) {
   const res = await fetch('/api/account-email', {
@@ -110,5 +110,194 @@
    notice.hidden=false;
   }
  }
+ function buildDashboard(){
+  const view=q('v-account'), currentEmail=q('ca-account-email'), status=q('ca-session-message');
+  const root=document.createElement('div');root.className='cab';
+  root.innerHTML=`
+   <section class="cab-profile cab-panel" aria-labelledby="cab-profile-title">
+    <div><h2 id="cab-profile-title">Аккаунт</h2><p class="cab-label">Электронная почта</p><div data-cab-email></div></div>
+    <div data-cab-logout></div><div class="cab-profile-status" data-cab-session-status></div>
+   </section>
+   <div class="cab-grid">
+    <section class="cab-panel cab-orders" aria-labelledby="cab-orders-title">
+     <h2 id="cab-orders-title">Заказы</h2>
+     <div class="cab-filters" aria-label="Статус заказа" role="group">
+      <button type="button" class="cab-filter" data-filter="all" aria-pressed="true">Все</button>
+      <button type="button" class="cab-filter" data-filter="current" aria-pressed="false">Текущие</button>
+      <button type="button" class="cab-filter" data-filter="past" aria-pressed="false">Прошлые</button>
+      <button type="button" class="cab-filter" data-filter="cancelled" aria-pressed="false">Отменённые</button>
+     </div>
+     <div class="cab-sort"><label for="cab-sort">По дате</label><select id="cab-sort"><option value="desc">Сначала новые</option><option value="asc">Сначала старые</option></select></div>
+     <div class="cab-order-list" aria-live="polite"></div>
+    </section>
+    <section class="cab-panel cab-addresses" aria-labelledby="cab-addresses-title">
+     <h2 id="cab-addresses-title">Адреса доставки</h2>
+     <p class="cab-hint">Можно сохранить несколько адресов и выбрать один основной</p>
+     <p class="cab-message" role="status" hidden></p>
+     <button type="button" class="cab-link cab-reload" hidden>Обновить список</button>
+     <div class="cab-address-list" role="radiogroup" aria-label="Основной адрес доставки"></div>
+     <button type="button" class="cab-add" data-ticket="ink" aria-expanded="false" aria-controls="cab-address-form">Добавить адрес</button>
+     <form id="cab-address-form" class="cab-address-form" hidden>
+      <div><label for="cab-label">Как назвать адрес?</label><input id="cab-label" name="label" placeholder="Например, «Мой» или «Подруги»" maxlength="48" autocomplete="off" required></div>
+      <div><label for="cab-method">Способ доставки</label><select id="cab-method" name="method"><option value="belpost">Белпочта</option><option value="europost">Европочта</option></select></div>
+      <div><label for="cab-city">Город или населённый пункт</label><input id="cab-city" name="city" maxlength="100" autocomplete="address-level2" required></div>
+      <div><label for="cab-detail">Адрес и индекс</label><input id="cab-detail" name="address" maxlength="220" autocomplete="street-address" required></div>
+      <label class="cab-check"><input name="make_primary" type="checkbox"> Сделать основным</label>
+      <p class="cab-hint">Адрес сохранится в аккаунте. <a href="/policy/#account-data" target="_blank" rel="noopener">Подробнее о данных</a></p>
+      <div class="cab-form-actions"><button type="submit" class="cab-add" data-ticket="ink">Сохранить</button><button type="button" class="cab-link cab-cancel">Отменить</button></div>
+     </form>
+    </section>
+   </div>`;
+  root.querySelector('[data-cab-email]').append(currentEmail);
+  root.querySelector('[data-cab-logout]').append(exit);
+  root.querySelector('[data-cab-session-status]').append(status);
+  exit.classList.add('cab-link');
+  session.append(root);
+  const el=k=>root.querySelector(k), list=el('.cab-address-list'), info=el('.cab-message'), reload=el('.cab-reload'),
+    add=el('.cab-add'), addressForm=el('.cab-address-form'), field=addressForm.elements, orderList=el('.cab-order-list');
+  const emptyOrders={all:'Заказов пока нет',current:'Текущих заказов пока нет',past:'Прошлых заказов пока нет',cancelled:'Отменённых заказов пока нет'};
+  const orderLabels={current:'Текущий',past:'Завершён',cancelled:'Отменён'};
+  const orderSort=el('#cab-sort');
+  const dateFormat=new Intl.DateTimeFormat('ru-BY',{dateStyle:'medium',timeZone:'Europe/Minsk'});
+  let activeFilter='all', orderRows=[], orderState='loading', orderController;
+  function renderOrders(){
+   const direction=orderSort.value==='asc'?1:-1;
+   const orders=orderRows.filter(o=>activeFilter==='all'||o.status===activeFilter).sort((a,b)=>direction*(a.timestamp-b.timestamp));
+   orderList.replaceChildren();
+   if(orderState!=='ready'){
+    orderList.append(node('p','cab-empty-title',orderState==='loading'?'Загружаем заказы…':'Не удалось загрузить заказы'));
+    if(orderState==='error'){
+     const retry=node('button','cab-link','Повторить');retry.type='button';retry.addEventListener('click',loadOrders);orderList.append(retry);
+    }
+   }else if(!orders.length){
+    orderList.append(node('p','cab-empty-title',emptyOrders[activeFilter]));
+    if(activeFilter==='all')orderList.append(node('p','cab-hint','Здесь будут видны заказы, оформленные на сайте'));
+   }else for(const o of orders){
+    const row=node('article','cab-order-row');
+    row.append(node('strong','',o.title),node('span','',orderLabels[o.status]),node('span','',dateFormat.format(o.timestamp)));
+    orderList.append(row);
+   }
+  }
+  for(const button of root.querySelectorAll('[data-filter]'))button.addEventListener('click',()=>{
+   activeFilter=button.dataset.filter;
+   for(const b of root.querySelectorAll('[data-filter]'))b.setAttribute('aria-pressed',String(b===button));renderOrders();
+  });
+  orderSort.addEventListener('change',renderOrders);
+  async function loadOrders(){
+   const start=version;
+   orderController?.abort();orderController=new AbortController();
+   orderState='loading';renderOrders();
+   try{
+    const r=await fetch('/api/account-addresses',{method:'POST',credentials:'same-origin',cache:'no-store',signal:orderController.signal,
+      headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'orders'})});
+    if(!r.ok)throw Error();
+    const value=await r.json();if(start!==version)return;
+    orderRows=value.orders.map(o=>({title:o.title,status:o.status,timestamp:Date.parse(o.placed_at)})).filter(o=>Object.hasOwn(orderLabels,o.status)&&Number.isFinite(o.timestamp));
+    orderState='ready';
+   }catch(e){if(start!==version||e.name==='AbortError')return;orderState='error';}
+   renderOrders();
+  }
+  let snapshot=null, version=0, controller, working=false, editing=null;
+  function node(tag,className,text){const n=document.createElement(tag);if(className)n.className=className;if(text)n.textContent=text;return n;}
+  function tellAddress(text=''){info.textContent=text;info.hidden=!text;}
+  function setWorking(value){
+   working=value; list.setAttribute('aria-busy',String(value));
+   for(const button of list.querySelectorAll('button,input'))button.disabled=value;
+   add.disabled=value||!snapshot||snapshot.addresses.length>=12;
+   reload.disabled=value;
+   addressForm.querySelector('button[type=submit]').disabled=value;
+  }
+  function editor(open,current=null,returnFocus=true){
+   editing=current?.id||null;
+   addressForm.hidden=!open;add.setAttribute('aria-expanded',String(open));add.hidden=open;
+   addressForm.reset(); field.label.value=current?.label||'';field.method.value=current?.method||'belpost';
+   field.city.value=current?.city||'';field.address.value=current?.address||'';
+   field.make_primary.checked=!snapshot?.addresses.length||snapshot.primary_id===current?.id;
+   field.make_primary.disabled=!snapshot?.addresses.length||snapshot.primary_id===current?.id;
+   if(open){adjust();field.label.focus();}else if(returnFocus&&!add.disabled)add.focus();
+  }
+  function adjust(){
+   const branch=field.method.value==='europost';
+   el('label[for=cab-detail]').textContent=branch?'Номер или адрес отделения':'Улица, дом, квартира и индекс';
+   field.address.placeholder=branch?'Например, отделение № 12':'Например, ул. Садовая, 12, кв. 4, 220000';
+  }
+  function renderAddresses(){
+   list.replaceChildren();
+   if(!snapshot)return;
+   if(!snapshot.addresses.length)list.append(node('p','cab-address-empty','Сохранённых адресов пока нет'));
+   else for(const a of snapshot.addresses){
+    const card=node('div','cab-address-card'), choice=node('label','cab-address-choice'), ctrl=node('input');
+    const copy=node('span','cab-address-copy'), meta=node('span','cab-address-meta');
+    ctrl.type='radio';ctrl.name='cab-main-address';ctrl.checked=a.id===snapshot.primary_id;
+    card.classList.toggle('is-primary',ctrl.checked);
+    ctrl.addEventListener('change',()=>{if(ctrl.checked)void save(snapshot.addresses,a.id,'Основной адрес изменён',a.id);});
+    copy.append(node('strong','',a.label),node('span','',a.city+', '+a.address),
+     node('span','cab-label',a.method==='belpost'?'Белпочта':'Европочта'));
+    if(ctrl.checked)meta.append(node('span','cab-badge','Основной'));
+    choice.append(ctrl,copy);card.append(choice,meta);
+    const actions=node('div','cab-address-actions'),edit=node('button','cab-link','Изменить'),remove=node('button','cab-link','Удалить');
+    edit.type=remove.type='button';edit.addEventListener('click',()=>editor(true,a));
+    remove.addEventListener('click',()=>{
+     if(!window.confirm('Удалить этот адрес из аккаунта?'))return;
+     const remaining=snapshot.addresses.filter(item=>item.id!==a.id);
+     const selected=a.id===snapshot.primary_id?(remaining[0]?.id||null):snapshot.primary_id;
+     void save(remaining,selected,'Адрес удалён',selected);
+    });
+    actions.append(edit,remove);card.append(actions);card.dataset.address=a.id;list.append(card);
+   }
+   setWorking(working);
+  }
+  async function transmit(data){
+   controller=new AbortController();
+   const res=await fetch('/api/account-addresses',{method:'POST',credentials:'same-origin',cache:'no-store',signal:controller.signal,
+    headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+   const value=await res.json();
+   if(!res.ok)throw Object.assign(new Error(value.error||'Не удалось обновить адреса'),{status:res.status});
+   return value;
+  }
+  async function refresh(){
+   if(working)return;
+   const start=version; setWorking(true); reload.hidden=true; tellAddress('Загружаем адреса…');
+   try{const value=await transmit({action:'list'});if(version!==start)return;snapshot=value;tellAddress();renderAddresses();}
+   catch(e){if(version!==start)return;tellAddress(e.status?e.message:'Не удалось загрузить адреса');reload.hidden=false;}
+   finally{if(version===start)setWorking(false);}
+  }
+  async function save(addresses,primary_id,message,focusId){
+   if(working||!snapshot)return;
+   const start=version;setWorking(true);tellAddress('Сохраняем…');
+   let saved=false;
+   try{
+    const value=await transmit({action:'save',revision:snapshot.revision,addresses,primary_id});
+    if(version!==start)return;
+    snapshot=value;editor(false,null,false);renderAddresses();reload.hidden=true;tellAddress(message);saved=true;
+   }catch(e){if(version!==start)return;renderAddresses();tellAddress(e.status?e.message:'Не удалось сохранить адрес');reload.hidden=e.status!==409&&e.status!==401;}
+   finally{
+    if(version===start){setWorking(false);if(saved)([...list.children].find(r=>r.dataset.address===focusId)?.querySelector('input')||add).focus();}
+   }
+  }
+  add.addEventListener('click',()=>editor(true));
+  el('.cab-cancel').addEventListener('click',()=>editor(false));
+  reload.addEventListener('click',refresh);field.method.addEventListener('change',adjust);
+  addressForm.addEventListener('submit',e=>{
+   e.preventDefault();if(working||!snapshot)return;
+   for(const input of [field.label,field.city,field.address]){
+    input.value=input.value.trim();if(!input.reportValidity())return;
+   }
+   const id=editing||crypto.randomUUID();
+   const a={id,label:field.label.value,city:field.city.value,address:field.address.value,method:field.method.value};
+   const addresses=editing?snapshot.addresses.map(old=>old.id===editing?a:old):[...snapshot.addresses,a];
+   void save(addresses,field.make_primary.checked||!snapshot.primary_id?id:snapshot.primary_id,editing?'Адрес обновлён':'Адрес сохранён',id);
+  });
+  return {
+   open(){view.classList.add('cab-signed-in');void loadOrders();void refresh();},
+   close(){
+    version++;controller?.abort();orderController?.abort();snapshot=null;orderRows=[];activeFilter='all';orderSort.value='desc';
+    for(const b of root.querySelectorAll('[data-filter]'))b.setAttribute('aria-pressed',String(b.dataset.filter==='all'));
+    list.replaceChildren();orderList.replaceChildren();currentEmail.textContent='';reload.hidden=true;
+    editor(false,null,false);tellAddress();setWorking(false);view.classList.remove('cab-signed-in');
+   }
+  };
+ }
+ const dashboard=buildDashboard();
  window.addEventListener('hashchange',loadSession); void loadSession();
 })();
