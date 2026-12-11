@@ -1,0 +1,58 @@
+/* One die-cut label for written actions. The physical button stays rectangular for focus and touch. */
+html body :is(#v-home,#v-account,#v-apply,#cookieNote,#layer,.toast,footer) [data-ticket]{
+ --ticket-fill:var(--ticket-face,#414a64);
+ --ticket-notch:9.5px;
+ box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;
+ min-height:46px;max-width:100%;height:auto;
+ padding:10px clamp(18px,2.1vw,34px);
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+ background:
+  radial-gradient(circle var(--ticket-notch) at 0 50%,transparent 94%,var(--ticket-fill) 100%) left center/50.25% 100% no-repeat,
+  radial-gradient(circle var(--ticket-notch) at 100% 50%,transparent 94%,var(--ticket-fill) 100%) right center/50.25% 100% no-repeat!important;
+ color:var(--ticket-ink,#fff)!important;
+ font:650 20px/1.2 "TT2020 Style E",var(--f),monospace;
+ text-align:center;text-decoration:none!important;white-space:normal;
+}
+[data-ticket="ink"]{--ticket-face:#414a64;--ticket-over:#333d56}
+[data-ticket="cacao"]{--ticket-face:#6b403b;--ticket-over:#57322f}
+[data-ticket="plum"]{--ticket-face:#524057;--ticket-over:#403145}
+[data-ticket="lavender"]{--ticket-face:#ccc3d1;--ticket-over:#bbb0c5;--ticket-ink:#35293b}
+[data-ticket="quiet"]{--ticket-face:#e8dbe5;--ticket-over:#d9c9d6;--ticket-ink:#432f47}
+
+@media (hover:hover){
+ html body :is(#v-home,#v-account,#v-apply,#cookieNote,#layer,.toast,footer) [data-ticket]:hover:not(:disabled){
+  --ticket-fill:var(--ticket-over,#333d56);
+ }
+}
+html body :is(#v-home,#v-account,#v-apply,#cookieNote,#layer,.toast,footer) [data-ticket]:active:not(:disabled){
+ --ticket-fill:var(--ticket-over,#333d56);transform:translateY(1px);
+}
+html body :is(#v-home,#v-account,#v-apply,#cookieNote,#layer,.toast,footer) [data-ticket]:focus-visible{
+ outline:2px solid #414a64;outline-offset:3px;
+}
+#layer .sheet [data-ticket]:focus-visible,.toast [data-ticket]:focus-visible{outline-color:#fffaf0}
+html body :is(#v-home,#v-account,#v-apply,#cookieNote,#layer,.toast,footer) [data-ticket]:disabled{
+ --ticket-fill:#ddd3de;--ticket-ink:#5c4d62;
+ opacity:1;cursor:not-allowed;
+}
+#v-home .field-hero .field-cta[data-ticket]::before{content:none}
+#layer .product-cart[data-ticket][aria-pressed="true"]{
+ --ticket-face:#d9e3f0;--ticket-over:#c8d6e8;--ticket-ink:#2d374e;
+}
+html body :is(#cookieNote,.toast,footer,#v-apply) :is(.cookie-actions button,.footer-cookie,[data-goapply],.apx-cart .x)[data-ticket]{
+ --ticket-notch:7px;min-height:44px;padding-inline:14px;
+}
+#v-apply .apx-cart .x[data-ticket]{width:auto;white-space:nowrap}
+#v-account [data-ticket]{margin-block-end:6px}
+#v-apply .payment-demo [data-ticket="quiet"]{margin-top:8px}
+
+/* Gentle optical emphasis over the regular-weight price. */
+#catalog #sgrid.sgrid .catalog-card .pn{
+ font-weight:400;
+ -webkit-text-stroke:.22px currentColor;
+ paint-order:stroke fill;
+}
+#catalog #sgrid.sgrid .catalog-card .pp{
+ font-weight:400;
+ -webkit-text-stroke:0;
+}
