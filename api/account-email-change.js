@@ -1,10 +1,9 @@
 import {createHash, randomBytes} from 'node:crypto';
 
-const COOKIE='__Host-chari_session';
+import {resolveSession} from './_account-session.js';
 const ORIGIN='https://chari.by';
 const REDIRECT=ORIGIN+'/#account';
 const safeEmail = (value) => typeof value === 'string' && value.length <= 254 && /^[^\s@\u0000-\u001f\u007f]+@[^\s@\u0000-\u001f\u007f]+\.[^\s@\u0000-\u001f\u007f]+$/.test(value);
-const validToken = value => /^[\w.\-]{20,3000}$/.test(value || '');
 const send = (res,status,value) => res.status(status).json(value);
 const expired = (res) => send(res,401,{error:'Сеанс истёк. Войди снова, чтобы поменять почту'});
 
@@ -17,8 +16,6 @@ export default async function handler(req,res) {
      !/^application\/json(?:\s*;|$)/i.test(String(req.headers['content-type']||''))) {
   return send(res,403,{error:'Запрос не с сайта CHARI'});
  }
- const token=String(req.headers.cookie||'').split(';').map(s=>s.trim()).find(s=>s.startsWith(COOKIE+'='))?.slice(COOKIE.length+1);
- if (!validToken(token)) return expired(res);
  const url=process.env.CHARI_SUPABASE_URL, key=process.env.CHARI_SUPABASE_PUBLISHABLE_KEY;
  if (process.env.VERCEL_ENV!=='production' || process.env.CHARI_EMAIL_PUBLIC!=='1' ||
      !/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(url||'') || !/^sb_publishable_[a-zA-Z0-9_-]+$/.test(key||'')) {
@@ -28,11 +25,13 @@ export default async function handler(req,res) {
  if (!['start','status'].includes(input.action)) return send(res,400,{error:'Неизвестное действие'});
  const next=typeof input.email==='string'?input.email.trim().toLowerCase():'';
  if (input.action==='start' && !safeEmail(next)) return send(res,400,{error:'Проверь новый адрес почты'});
- const upstream=async (path,options={})=>fetch(url+'/auth/v1/'+path,{
-  ...options, headers:{apikey:key,Authorization:'Bearer '+token,'Content-Type':'application/json'},
-  signal:AbortSignal.timeout(9000),cache:'no-store',redirect:'error',
- });
  try {
+  const session=await resolveSession(req);
+  if(!session)return expired(res);
+  const upstream=async (path,options={})=>fetch(url+'/auth/v1/'+path,{
+   ...options, headers:{apikey:key,Authorization:'Bearer '+session.access,'Content-Type':'application/json'},
+   signal:AbortSignal.timeout(9000),cache:'no-store',redirect:'error',
+  });
   const who=await upstream('user');
   if (who.status===401 || who.status===403) return expired(res);
   if (!who.ok) throw Error();

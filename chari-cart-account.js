@@ -9,7 +9,7 @@
  const message = q('accountMessage'), resend = q('ca-login-resend'), reset = q('ca-login-reset');
  const intro = q('ca-login-intro'), session = q('ca-account-session'), exit = q('ca-logout');
  const testLink = new URLSearchParams(location.search).get('account-test') === '1';
- let publicLogin=false, accepted=false, notice, agree;
+ let publicLogin=false, accepted=false, notice, agree, remember;
  let address = '', stage = 'email', busy = false, retryAt = 0, timer;
  function tell(value) { message.textContent = value; message.hidden = !value; }
  function setBusy(value) { busy = value; submit.disabled = value; reset.disabled = value; tick(); }
@@ -69,13 +69,13 @@
   if(stage!=='code')return;
   if(!/^\d{8}$/.test(code.value)){code.setAttribute('aria-invalid','true');tell('Введи восемь цифр из письма');code.focus();return;}
   setBusy(true);
-  try{const user=await call('verify',{email:address,code:code.value});code.value='';showSession(user.email);q('v-account').querySelector('[data-cab-view]:not([hidden])')?.focus();}
+  try{const keep=Boolean(remember?.checked),user=await call('verify',{email:address,code:code.value,remember:keep});code.value='';showSession(user.email);if(keep&&user.remembered===false){const status=q('ca-session-message');status.textContent='Долгий вход пока недоступен. Этот сеанс будет короче';status.hidden=false;}q('v-account').querySelector('[data-cab-view]:not([hidden])')?.focus();}
   catch(e){code.setAttribute('aria-invalid','true');tell(e instanceof SyntaxError || e instanceof TypeError?'Нет связи с кабинетом. Попробуй чуть позже':e.message);code.focus();}
   finally{setBusy(false);}
  });
  exit.addEventListener('click',async()=>{
   exit.disabled=true;
-  try {await call('logout');address='';showEmail(true);}
+  try {const result=await call('logout');address='';showEmail(true);if(result.revoked===false)tell('Ты вышла или вышел в этом браузере. Сервер не подтвердил завершение сеанса');}
   catch{const s=q('ca-session-message');s.textContent='Не удалось выйти. Попробуй ещё раз';s.hidden=false;}
   finally{exit.disabled=false;}
  });
@@ -90,6 +90,13 @@
   copy.append('Согласен на использование почты для аккаунта и отправки кода. ',more);
   notice.append(agree,copy);form.insertBefore(notice,submit);
  }
+
+ const rememberOption=document.createElement('label');
+ rememberOption.className='ca-email-notice';
+ remember=document.createElement('input');remember.type='checkbox';remember.checked=true;remember.id='ca-remember';
+ const rememberCopy=document.createElement('span');rememberCopy.textContent='Запомнить вход в этом браузере на 7 дней';
+ rememberOption.append(remember,rememberCopy);
+ q('ca-login-code').append(rememberOption);
  async function loadSession() {
   if(location.hash!=='#account'||stage!=='email'||busy)return;
   const notice=q('ca-opening-note');
@@ -106,7 +113,7 @@
    }
   }catch{
    if(location.hash!=='#account'||stage!=='email'||busy)return;
-   notice.textContent='Вход по почте пока закрыт. Откроем его после запуска кабинета';
+   notice.textContent='Не удалось проверить вход. Обнови страницу или попробуй чуть позже';
    notice.hidden=false;
   }
  }

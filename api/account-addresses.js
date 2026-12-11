@@ -1,3 +1,5 @@
+import {resolveSession} from './_account-session.js';
+
 const TABLE = 'chari_delivery_book';
 const UUID = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/;
 const MAX = 12;
@@ -23,19 +25,19 @@ export default async function handler(req,res) {
  if (!origin || origin.protocol!=='https:' || origin.host!==req.headers.host ||
      !String(req.headers['content-type']||'').toLowerCase().startsWith('application/json'))
   return reply(res,403,{error:'Запрос не с сайта CHARI'});
- const token=String(req.headers.cookie||'').split(';').map(s=>s.trim()).find(s=>s.startsWith('__Host-chari_session='))?.slice('__Host-chari_session='.length);
- if(!token || !/^[\w.\-]{20,3000}$/.test(token))return reply(res,401,{error:'Войди заново, чтобы увидеть адреса'});
  const url=process.env.CHARI_SUPABASE_URL, key=process.env.CHARI_SUPABASE_PUBLISHABLE_KEY;
  if(!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(url||'') || !/^sb_publishable_[a-zA-Z0-9_-]+$/.test(key||''))return reply(res,503,{error:'Адреса пока недоступны'});
  const input=req.body||{};
  if(!['list','save','orders'].includes(input.action))return reply(res,400,{error:'Неизвестное действие'});
  const save=input.action==='save', proposed=save?book(input):null;
  if(save && (!proposed || !Number.isSafeInteger(input.revision) || input.revision<0 || input.revision>=2147483646))return reply(res,400,{error:'Проверь данные адреса'});
- const common={apikey:key,Authorization:'Bearer '+token,'Content-Type':'application/json'};
  const fields='select=addresses,primary_id,revision';
- const service=(path,init={})=>fetch(url+path,{...init,headers:{...common,...init.headers},cache:'no-store',signal:AbortSignal.timeout(9000)});
  const unauthorized=()=>reply(res,401,{error:'Войди заново, чтобы увидеть адреса'});
  try{
+  const session=await resolveSession(req);
+  if(!session)return unauthorized();
+  const common={apikey:key,Authorization:'Bearer '+session.access,'Content-Type':'application/json'};
+  const service=(path,init={})=>fetch(url+path,{...init,headers:{...common,...init.headers},cache:'no-store',signal:AbortSignal.timeout(9000),redirect:'error'});
   const owner=await service('/auth/v1/user');
   if(owner.status===401||owner.status===403)return unauthorized();
   if(!owner.ok)throw Error();
