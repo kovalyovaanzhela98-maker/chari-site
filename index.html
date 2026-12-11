@@ -1099,6 +1099,24 @@ if ('scrollRestoration' in history) history.scrollRestoration='manual';
 const entrySections=new Set(['#catalog','#catalog-products','#stickers','#box','#subscription','#faq','#join']);
 if(entrySections.has(location.hash)) history.replaceState(history.state,'',location.pathname+location.search);
 </script>
+<style>
+@font-face{font-family:ChariCookie;src:url('/fonts/tt2020-style-e.woff2') format('woff2');font-display:swap}
+html:has(.chari-cookie-dialog[open]){overflow:hidden}
+.chari-cookie-dialog{--cookie-gap:max(calc((100vw - 1600px)/2 + var(--field-inset,24px)),var(--field-inset,24px),env(safe-area-inset-right,0px),env(safe-area-inset-bottom,0px));position:fixed;inset:auto var(--cookie-gap) var(--cookie-gap) auto;margin:0;padding:0;border:0;width:min(804px,calc(100% - 2*var(--cookie-gap)));max-width:none;max-height:calc(100% - 2*var(--cookie-gap));overscroll-behavior:contain;background:#fff9ee;color:#35293b;box-shadow:0 6px 24px #33223236;font:27px/1.19 ChariCookie,monospace}
+.chari-cookie-dialog::backdrop{background:#3733454d;backdrop-filter:blur(8px)}
+.chari-cookie-paper{width:100%;padding:40px 48px}
+.chari-cookie-paper p{margin:0 0 26px;color:inherit;font:inherit}
+.chari-cookie-paper a{color:#414a64;text-underline-offset:.15em;text-decoration:underline;text-decoration-thickness:1px;overflow-wrap:anywhere}
+.chari-cookie-okay{background:radial-gradient(circle at 0 50%,#fff9ee 0 8px,transparent 9px),radial-gradient(circle at 100% 50%,#fff9ee 0 8px,transparent 9px),#414a64;color:#fff;display:block;width:194px;min-height:58px;padding:8px 18px;border:0;border-radius:0;font:26px/1.15 ChariCookie,monospace;cursor:pointer}
+.chari-cookie-okay:hover{background-color:#343d54}
+.chari-cookie-paper :focus-visible{outline:2px solid #414a64;outline-offset:4px}
+@media(max-width:600px){
+  .chari-cookie-dialog{font-size:24px;line-height:1.17}
+  .chari-cookie-paper{padding:20px}
+  .chari-cookie-paper p{margin-bottom:20px}
+  .chari-cookie-okay{width:100%;min-height:56px;font-size:24px}
+}
+</style>
 </head><body>
 <a class="skip-main" href="#site-content">К содержанию</a>
 <div class="scrap-loader" id="scrapLoader" role="status" aria-label="Загружаем чари">
@@ -1108,7 +1126,7 @@ if(entrySections.has(location.hash)) history.replaceState(history.state,'',locat
 <script>
 (function(){
  const el=document.getElementById('scrapLoader'),percent=document.getElementById('loaderPercent'),words=document.getElementById('loaderWords');
- if(STORE_PAGE!=='home'||location.hash==='#apply'||location.hash==='#account'||matchMedia('(prefers-reduced-motion: reduce)').matches){el.remove();return}
+ if(location.hash==='#apply'||location.hash==='#account'||matchMedia('(prefers-reduced-motion: reduce)').matches){el.remove();return}
  const phrase='Письмо уже в пути';
  el.classList.add('is-typing');
  const started=performance.now(), minimum=1800;
@@ -1367,13 +1385,12 @@ if(entrySections.has(location.hash)) history.replaceState(history.state,'',locat
   </div>
 </footer>
 <div id="layer"></div>
-<aside class="cookie-note" id="cookieNote" aria-labelledby="cookieHeading" hidden>
-  <div class="cookie-copy"><strong id="cookieHeading">Настройки cookie</strong><p>Корзину запоминаем всегда. Аналитику включим только с твоего согласия.</p></div>
-  <div class="cookie-actions">
-    <button type="button" data-ticket="quiet" data-analytics="no">Только нужные</button>
-    <button type="button" data-ticket="plum" data-analytics="yes">Разрешить аналитику</button>
+<dialog class="chari-cookie-dialog" id="chariCookieDialog" aria-label="Информация о данных сайта">
+  <div class="chari-cookie-paper">
+    <p>Куки помогают запомнить твою корзину. Как мы используем данные, рассказываем в <a href="/policy/" target="_blank" rel="noopener" aria-label="Политика конфиденциальности, откроется в новой вкладке">политике конфиденциальности</a>.</p>
+    <button class="chari-cookie-okay" type="button">Хорошо</button>
   </div>
-</aside>
+</dialog>
 
 
 <script>
@@ -1381,6 +1398,7 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const IMG=n=>`img/${n}.webp`;
 const LIVE=location.protocol==='https:'&&!/claude|claudeusercontent|anthropic/.test(location.hostname);
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const visitedBeforeCookieNotice=store.get('chari-cart2',null)!==null;
 
 const CLUB={id:'club01',n:'Набор для отправки · выпуск №01',img:'issue-detox-cover',p:25,per:'месяц',club:1};
 const ST=[
@@ -1583,18 +1601,21 @@ $$('[data-field-subscribe],[data-issue-subscribe]').forEach(button=>button.addEv
 }));
 upd(); route();
 (() => {
- const key='chari-analytics-choice-v1', note=$('#cookieNote');
- let choice=store.get(key,null), tracked=false;
- function track(){
-  if(!LIVE||tracked||choice!=='yes')return;
-  try { tracked=navigator.sendBeacon('/api/track',new Blob([JSON.stringify({src:src()})],{type:'application/json'})); }catch(e){}
+ const note=$('#chariCookieDialog'), key='chari-cookie-notice-v1', okay=note.querySelector('button');
+ const choice=store.get('chari-analytics-choice-v1',null);
+ if(LIVE&&choice==='yes'){
+   try{navigator.sendBeacon('/api/track',new Blob([JSON.stringify({src:src()})],{type:'application/json'}));}catch(e){}
  }
- note.hidden=choice==='yes'||choice==='no';
- if(choice==='yes')track();
- note.addEventListener('click',e=>{
-  const button=e.target.closest('button[data-analytics]'); if(!button)return;
-  choice=button.dataset.analytics;store.set(key,choice);note.hidden=true;track();
- });
+ const preview=false;
+ if(!preview&&(visitedBeforeCookieNotice||store.get(key,false)||choice==='yes'||choice==='no'))return;
+ const show=()=>{if(!note.open)note.showModal();};
+ const loader=$('#scrapLoader');
+ if(loader){
+   const wait=new MutationObserver(()=>{if(!loader.isConnected){wait.disconnect();show();}});
+   wait.observe(loader.parentNode,{childList:true});
+ }else show();
+ note.addEventListener('close',()=>store.set(key,true));
+ okay.addEventListener('click',()=>note.close());
 })();
 
 </script>
