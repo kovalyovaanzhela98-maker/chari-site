@@ -87,7 +87,7 @@
 #v-account .cab-side{border-inline-end:1px solid var(--cab-rule);padding:3px clamp(14px,2.4vw,34px) 0 0;min-width:0}
 #v-account .cab-menu{display:grid;gap:4px}
 #v-account .cab-nav{
- display:flex;align-items:center;padding:9px 20px 9px 13px;border-inline-start:2px solid transparent;
+ display:flex;align-items:center;padding:9px 10px 9px 26px;border-inline-start:2px solid transparent;
  min-height:46px;color:var(--cab-ink);text-decoration:none
 }
 #v-account .cab-nav:hover{background:#ccc3d133}
@@ -133,7 +133,7 @@
  #v-account .cab{grid-template-columns:minmax(0,1fr);gap:24px;min-height:0}
  #v-account .cab-side{border-inline-end:0;border-bottom:1px solid var(--cab-rule);padding:0 0 8px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
  #v-account .cab-menu{display:flex;flex-wrap:wrap;gap:4px 8px}
- #v-account .cab-nav{border-inline:0;border-bottom:2px solid transparent;padding:8px 14px 8px 7px;min-height:44px}
+ #v-account .cab-nav{border-inline:0;border-bottom:2px solid transparent;padding:8px 7px 8px 14px;min-height:44px}
  #v-account .cab-sidebar-exit{border:0;margin:0;padding:0}
  #v-account .cab-profile-status{flex-basis:100%}
 }
@@ -186,7 +186,7 @@
 #v-account .cab-ticket{min-height:48px;color:#fff7e9;border:0;border-radius:0;font:700 20px/1.15 var(--f);padding:8px 14px;cursor:pointer;transition:transform .17s ease;background:radial-gradient(circle at 0 50%,transparent 7.5px,var(--cab-ink) 8px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 7.5px,var(--cab-ink) 8px) right/51% 100% no-repeat}
 #v-account .cab-ticket:hover{transform:translateY(-2px)}
 #v-account .cab-ticket-muted{color:var(--cab-ink);background:radial-gradient(circle at 0 50%,transparent 7.5px,#e6dce7 8px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 7.5px,#e6dce7 8px) right/51% 100% no-repeat;font-weight:400}
-#v-account .cab-sidebar-exit .cab-ticket{display:block;width:100%;text-align:left;padding-left:13px;padding-right:28px}
+#v-account .cab-sidebar-exit .cab-ticket{display:block;width:100%;text-align:left;padding-left:26px}
 @media(max-width:680px){
  #v-account .cab-side{gap:10px}
  #v-account .cab-sidebar-exit{margin:0 0 3px}
