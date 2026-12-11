@@ -72,3 +72,14 @@
 
 /* Keep the viewport width steady when switching between long and short store views. */
 html[data-store-page]{scrollbar-gutter:stable}
+
+/* Hide the track without removing the native thumb or changing the gutter width. */
+@media (forced-colors:none){
+ html[data-store-page]{scrollbar-color:#686174 transparent}
+ html[data-store-page]>body{scrollbar-color:auto}
+ @supports not (scrollbar-color:auto){
+  html[data-store-page]::-webkit-scrollbar{background-color:transparent}
+  html[data-store-page]::-webkit-scrollbar-track{background-color:transparent}
+  html[data-store-page]::-webkit-scrollbar-thumb{background-color:#686174;border-radius:8px}
+ }
+}
