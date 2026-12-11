@@ -563,17 +563,17 @@ body,button,input,select,textarea{font-family:var(--f)}
 /* FAQ on warm paper: quiet, borderless questions and a separate contact line. */
 #faq.faq-section{background:#f7ddd5;color:#422e2d}
 #faq.faq-section::before{background:#6b403b;opacity:.075}
-#faq .faq-paper{row-gap:clamp(17px,2.1vw,28px);background:#fffaf6;border-color:#e6c6bd}
-#faq .faq-label{background:#f7ddd5;color:#6b403b}
-#faq .faq-intro h2{color:#422e2d;font-size:var(--field-title-size)}
+#faq .faq-paper{row-gap:clamp(17px,2.1vw,28px);background:#fffaf6;border-color:#e6c6bd;border-radius:0}
+#faq .faq-intro h2{color:#422e2d;font-size:var(--field-title-size);margin-top:0}
 #faq .faq-intro h2 span,#faq a{color:#6b403b}
 #faq .faq-intro p,#faq .faq-item p,#faq .faq-note{color:#4b3935}
-#faq .faq-item{background:#f8f0e9;border:0;box-shadow:none}
-#faq .faq-item[open]{background:#f5e6da}
-#faq .faq-item summary{color:#422e2d}
-#faq .faq-arrow{background:#6b403b;color:#fffaf6}
+#faq .faq-item{background:rgb(238 226 214 / .60);border:0;border-radius:0;box-shadow:none}
+#faq .faq-item[open]{background:rgb(209 156 120 / .20)}
+#faq .faq-item summary{color:#422e2d;border-radius:0}
+#faq .faq-arrow{background:#896158;color:#fffaf6}
 #faq :is(summary,input,button):focus-visible{outline-color:#6b403b}
-#faq .faq-intro .faq-note{margin:12px 0 0;max-width:none;font:400 20px/1.5 var(--f)}
+#faq .faq-intro p{margin:0;line-height:1.5}
+#faq .faq-intro .faq-note{max-width:none}
 #faq .faq-note a{white-space:nowrap}
 
 /* Lay out the first issue like pieces of paper on a shared table. */
@@ -639,7 +639,7 @@ body,button,input,select,textarea{font-family:var(--f)}
 #faq .faq-item p{line-height:1.5}
 @media(max-width:1024px){
  #faq .faq-paper{grid-template-columns:minmax(0,1fr);gap:clamp(23px,3.5vw,36px);padding:clamp(18px,4vw,36px)}
- #faq .faq-intro h2{font-size:clamp(37px,7vw,63px);margin:14px 0 10px}
+ #faq .faq-intro h2{font-size:clamp(37px,7vw,63px);margin:0 0 10px}
  #faq .faq-intro h2 span{display:inline}
 }
 @media(max-width:480px){
