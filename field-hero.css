@@ -867,3 +867,12 @@ footer .fwrap{
 @media (hover:hover) and (pointer:fine){
  .product-dialog .product-visual.with-variant-hover:hover .pc-modal-hover{opacity:1}
 }
+
+/* Cross-fade photos in place, without rotating the photo underneath. */
+@media (prefers-reduced-motion:no-preference){
+ #catalog #sgrid.sgrid .catalog-card .catalog-tile .pim.has-hover-photo img.hover-photo,
+ .product-dialog .product-visual .pc-modal-hover{transition:opacity 300ms ease-in-out}
+}
+@media (hover:hover) and (pointer:fine){
+ #catalog #sgrid.sgrid .catalog-card .catalog-tile:hover .pim.has-hover-photo img:not(.hover-photo){transform:none}
+}
