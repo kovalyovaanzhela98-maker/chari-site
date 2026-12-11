@@ -1363,7 +1363,7 @@ if(entrySections.has(location.hash)) history.replaceState(history.state,'',locat
   <div class="wrap fwrap">
     <a class="logo" href="#home" aria-label="чари"><svg class="word" viewBox="205 238 432 122" fill="currentColor"><use href="#word" x="205" y="238" width="432" height="122"/></svg></a>
     <span>делаем повседневность теплее ♡</span>
-    <div class="links"><a class="ig" href="https://www.instagram.com/chari.mail_club/" target="_blank" rel="noopener">@chari.mail_club</a><a href="#faq">Вопросы</a><a href="admin.html">Вход для команды</a><button type="button" class="footer-cookie" id="cookiePreferences">Настройки cookie</button></div>
+    <div class="links"><a class="ig" href="https://www.instagram.com/chari.mail_club/" target="_blank" rel="noopener">@chari.mail_club</a><a href="#faq">Вопросы</a><a href="admin.html">Вход для команды</a></div>
   </div>
 </footer>
 <div id="layer"></div>
@@ -1583,7 +1583,7 @@ $$('[data-field-subscribe],[data-issue-subscribe]').forEach(button=>button.addEv
 }));
 upd(); route();
 (() => {
- const key='chari-analytics-choice-v1', note=$('#cookieNote'), prefs=$('#cookiePreferences');
+ const key='chari-analytics-choice-v1', note=$('#cookieNote');
  let choice=store.get(key,null), tracked=false;
  function track(){
   if(!LIVE||tracked||choice!=='yes')return;
@@ -1591,7 +1591,6 @@ upd(); route();
  }
  note.hidden=choice==='yes'||choice==='no';
  if(choice==='yes')track();
- prefs.addEventListener('click',()=>{note.hidden=false;note.querySelector('button').focus({preventScroll:true});});
  note.addEventListener('click',e=>{
   const button=e.target.closest('button[data-analytics]'); if(!button)return;
   choice=button.dataset.analytics;store.set(key,choice);note.hidden=true;track();
