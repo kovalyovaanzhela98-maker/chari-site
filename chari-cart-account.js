@@ -69,7 +69,7 @@
   if(stage!=='code')return;
   if(!/^\d{8}$/.test(code.value)){code.setAttribute('aria-invalid','true');tell('Введи восемь цифр из письма');code.focus();return;}
   setBusy(true);
-  try{const user=await call('verify',{email:address,code:code.value});code.value='';showSession(user.email);exit.focus();}
+  try{const user=await call('verify',{email:address,code:code.value});code.value='';showSession(user.email);q('v-account').querySelector('[data-cab-view]:not([hidden]) h2')?.focus();}
   catch(e){code.setAttribute('aria-invalid','true');tell(e instanceof SyntaxError || e instanceof TypeError?'Нет связи с кабинетом. Попробуй чуть позже':e.message);code.focus();}
   finally{setBusy(false);}
  });
@@ -114,13 +114,22 @@
   const view=q('v-account'), currentEmail=q('ca-account-email'), status=q('ca-session-message');
   const root=document.createElement('div');root.className='cab';
   root.innerHTML=`
-   <section class="cab-profile cab-panel" aria-labelledby="cab-profile-title">
-    <div><h2 id="cab-profile-title">Аккаунт</h2><p class="cab-label">Электронная почта</p><div data-cab-email></div></div>
-    <div data-cab-logout></div><div class="cab-profile-status" data-cab-session-status></div>
-   </section>
-   <div class="cab-grid">
-    <section class="cab-panel cab-orders" aria-labelledby="cab-orders-title">
-     <h2 id="cab-orders-title">Заказы</h2>
+   <aside class="cab-side">
+    <nav class="cab-menu" aria-label="Разделы личного кабинета">
+     <a class="cab-nav" data-cab-tab="profile" href="#account">Аккаунт</a>
+     <a class="cab-nav" data-cab-tab="orders" href="?cabinet=orders#account">Заказы</a>
+     <a class="cab-nav" data-cab-tab="addresses" href="?cabinet=addresses#account">Адреса доставки</a>
+    </nav>
+    <div class="cab-sidebar-exit" data-cab-logout></div>
+    <div class="cab-profile-status" data-cab-session-status></div>
+   </aside>
+   <div class="cab-content">
+    <section class="cab-profile" data-cab-view="profile" aria-labelledby="cab-profile-title">
+     <h2 id="cab-profile-title" tabindex="-1">Аккаунт</h2>
+     <p class="cab-label">Электронная почта</p><div data-cab-email></div>
+    </section>
+    <section class="cab-orders" data-cab-view="orders" aria-labelledby="cab-orders-title" hidden>
+     <h2 id="cab-orders-title" tabindex="-1">Заказы</h2>
      <div class="cab-filters" aria-label="Статус заказа" role="group">
       <button type="button" class="cab-filter" data-filter="all" aria-pressed="true">Все</button>
       <button type="button" class="cab-filter" data-filter="current" aria-pressed="false">Текущие</button>
@@ -130,8 +139,8 @@
      <div class="cab-sort"><label for="cab-sort">По дате</label><select id="cab-sort"><option value="desc">Сначала новые</option><option value="asc">Сначала старые</option></select></div>
      <div class="cab-order-list" aria-live="polite"></div>
     </section>
-    <section class="cab-panel cab-addresses" aria-labelledby="cab-addresses-title">
-     <h2 id="cab-addresses-title">Адреса доставки</h2>
+    <section class="cab-addresses" data-cab-view="addresses" aria-labelledby="cab-addresses-title" hidden>
+     <h2 id="cab-addresses-title" tabindex="-1">Адреса доставки</h2>
      <p class="cab-hint">Можно сохранить несколько адресов и выбрать один основной</p>
      <p class="cab-message" role="status" hidden></p>
      <button type="button" class="cab-link cab-reload" hidden>Обновить список</button>
@@ -288,10 +297,45 @@
    const addresses=editing?snapshot.addresses.map(old=>old.id===editing?a:old):[...snapshot.addresses,a];
    void save(addresses,field.make_primary.checked||!snapshot.primary_id?id:snapshot.primary_id,editing?'Адрес обновлён':'Адрес сохранён',id);
   });
+  const sections=[...root.querySelectorAll('[data-cab-view]')], nav=[...root.querySelectorAll('[data-cab-tab]')];
+  let tab='', ordersOpened=false, addressesOpened=false;
+  function tabURL(name){
+   const url=new URL(location.href);url.hash='account';
+   if(name==='profile')url.searchParams.delete('cabinet');else url.searchParams.set('cabinet',name);
+   return url;
+  }
+  function showTab(moveFocus=false){
+   const key=new URLSearchParams(location.search).get('cabinet');
+   const name=key==='orders'||key==='addresses'?key:'profile';
+   if(tab===name&&!moveFocus)return;
+   tab=name;
+   for(const link of nav){
+    link.href=tabURL(link.dataset.cabTab);
+    if(link.dataset.cabTab===name)link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+   }
+   for(const panel of sections)panel.hidden=panel.dataset.cabView!==name;
+   if(name==='orders'&&!ordersOpened){ordersOpened=true;void loadOrders();}
+   if(name==='addresses'&&!addressesOpened){addressesOpened=true;void refresh();}
+   if(moveFocus){
+    sections.find(p=>p.dataset.cabView===name).querySelector('h2').focus({preventScroll:true});
+    window.scrollTo({top:0,behavior:'instant'});
+   }
+  }
+  for(const link of nav)link.addEventListener('click',e=>{
+   if(e.button!==0||e.ctrlKey||e.shiftKey||e.altKey||e.metaKey)return;
+   e.preventDefault();
+   const url=tabURL(link.dataset.cabTab);
+   if(url.href!==location.href)history.pushState(null,'',url);
+   showTab(true);
+  });
+  const syncTab=()=>{if(!session.hidden&&location.hash==='#account')showTab();};
+  window.addEventListener('popstate',syncTab);
+  window.addEventListener('hashchange',syncTab);
   return {
-   open(){view.classList.add('cab-signed-in');void loadOrders();void refresh();},
+   open(){view.classList.add('cab-signed-in');showTab();},
    close(){
-    version++;controller?.abort();orderController?.abort();snapshot=null;orderRows=[];activeFilter='all';orderSort.value='desc';
+    version++;tab='';ordersOpened=addressesOpened=false;controller?.abort();orderController?.abort();snapshot=null;orderRows=[];activeFilter='all';orderSort.value='desc';
     for(const b of root.querySelectorAll('[data-filter]'))b.setAttribute('aria-pressed',String(b.dataset.filter==='all'));
     list.replaceChildren();orderList.replaceChildren();currentEmail.textContent='';reload.hidden=true;
     editor(false,null,false);tellAddress();setWorking(false);view.classList.remove('cab-signed-in');
