@@ -6,6 +6,7 @@
  const email = q('accountEmail'), code = q('ca-code'), submit = q('sendCode');
  const message = q('accountMessage'), resend = q('ca-login-resend'), reset = q('ca-login-reset');
  const intro = q('ca-login-intro'), session = q('ca-account-session'), exit = q('ca-logout');
+ const testLink = new URLSearchParams(location.search).get('account-test') === '1';
  let address = '', stage = 'email', busy = false, retryAt = 0, timer;
  function tell(value) { message.textContent = value; message.hidden = !value; }
  function setBusy(value) { busy = value; submit.disabled = value; reset.disabled = value; tick(); }
@@ -29,7 +30,7 @@
  }
  async function call(action, input = {}) {
   const res = await fetch('/api/account-email', {
-   method: 'POST', credentials: 'same-origin', cache: 'no-store', headers: {'Content-Type': 'application/json'},
+   method: 'POST', credentials: 'same-origin', cache: 'no-store', headers: {'Content-Type': 'application/json',...(testLink?{'X-Chari-Account-Test':'1'}:{})},
    body: JSON.stringify({action,...input})
   });
   const result = await res.json();
@@ -82,7 +83,10 @@
    if(location.hash!=='#account'||stage!=='email'||busy)return;
    notice.hidden=true;
    if(u.email)showSession(u.email);
-   else form.hidden=false;
+   else {
+    if(testLink)intro.textContent='Тестовый вход для владельца CHARI. Введи почту, чтобы получить код';
+    form.hidden=false;
+   }
   }catch{
    if(location.hash!=='#account'||stage!=='email'||busy)return;
    notice.textContent='Вход по почте пока закрыт. Откроем его после запуска кабинета';

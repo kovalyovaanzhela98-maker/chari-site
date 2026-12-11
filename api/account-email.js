@@ -1,3 +1,5 @@
+import { createHash, timingSafeEqual } from 'node:crypto';
+
 const COOKIE='__Host-chari_session';
 const safeEmail = email => typeof email==='string' && email.length<=254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 const send = (res,status,value) => res.status(status).json(value);
@@ -16,16 +18,22 @@ export default async function handler(req,res) {
  const url=process.env.CHARI_SUPABASE_URL, key=process.env.CHARI_SUPABASE_PUBLISHABLE_KEY;
  const live = process.env.CHARI_EMAIL_PUBLIC === '1' && process.env.VERCEL_ENV === 'production';
  const pilot = process.env.CHARI_EMAIL_PILOT?.trim().toLowerCase();
+ const pilotHash = process.env.CHARI_EMAIL_PILOT_SHA256 || '';
+ const privateLive = process.env.VERCEL_ENV === 'production' && /^[a-f0-9]{64}$/.test(pilotHash) && req.headers['x-chari-account-test'] === '1';
+ const preview = process.env.VERCEL_ENV === 'preview' && safeEmail(pilot);
+ const allowedPilot = address => privateLive
+  ? timingSafeEqual(createHash('sha256').update(address).digest(),Buffer.from(pilotHash,'hex'))
+  : preview && address===pilot;
  if(!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(url||'') || !/^sb_publishable_[a-zA-Z0-9_-]+$/.test(key||'')){
   return send(res,503,{error:'Вход пока не подключён'});
  }
- if(!live && (process.env.VERCEL_ENV!=='preview' || !safeEmail(pilot)))return send(res,503,{error:'Вход пока не подключён'});
+ if(!live && !preview && !privateLive)return send(res,503,{error:'Вход пока не подключён'});
  const {action,email:input,code}=req.body||{};
  const email=typeof input==='string'?input.trim().toLowerCase():'';
  const token=String(req.headers.cookie||'').split(';').map(s=>s.trim()).find(s=>s.startsWith(COOKIE+'='))?.slice(COOKIE.length+1);
  if(action==='logout'){res.setHeader('Set-Cookie',cookie('',0));return send(res,200,{ok:true});}
  if((action==='send'||action==='verify')&&!safeEmail(email))return send(res,400,{error:'Проверь адрес почты'});
- if((action==='send'||action==='verify')&&!live&&email!==pilot)return send(res,403,{error:'Этот черновик принимает только тестовую почту'});
+ if((action==='send'||action==='verify')&&!live&&!allowedPilot(email))return send(res,403,{error:'В тестовом режиме доступна только почта владельца'});
  if(action==='verify'&&(typeof code!=='string'||!/^\d{6}$/.test(code)))return send(res,400,{error:'Введи шесть цифр из письма'});
  const upstream=async(path,body,access)=>{
   const headers={apikey:key,'Content-Type':'application/json'};
@@ -37,7 +45,7 @@ export default async function handler(req,res) {
    if(!token || !/^[\w.\-]{20,3000}$/.test(token))return send(res,200,{email:null});
    const r=await upstream('user',null,token);
    if(!r.ok){res.setHeader('Set-Cookie',cookie('',0));return send(res,200,{email:null});}
-   const data=await r.json();return send(res,200,{email:safeEmail(data.email)?data.email:null});
+   const data=await r.json();return send(res,200,{email:safeEmail(data.email)&&(live||allowedPilot(data.email))?data.email:null});
   }
   if(action==='send'){
    let payload={email,create_user:live}; // The pilot is limited to the already created test account.
