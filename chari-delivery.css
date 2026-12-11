@@ -100,12 +100,17 @@
 .ds details[open] .ds-faq-arrow svg{transform:none;}
 @media(max-width:390px){.ds .ds-faq-home{padding:15px}.ds .ds-faq-home summary,.ds .ds-faq-home details>p{padding-inline:10px}}
 
-/* A dedicated stationery surface for the actual CHARI envelope. */
-.ds .ds-art{isolation:isolate;padding:clamp(20px,3.8vw,60px);background:#dcd4e5;overflow:hidden}
+/* Low-contrast side light on a matte CHARI lavender surface. */
+.ds .ds-art{
+ isolation:isolate;padding:clamp(20px,3.8vw,60px);overflow:hidden;
+ background:
+  radial-gradient(ellipse at 2% 0%,#f2ebf5 0%,transparent 71%),
+  linear-gradient(155deg,#e1d8e6 0%,#ded4e3 54%,#ccc3d1 100%);
+}
 .ds .ds-art::before{
  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
- background:repeating-linear-gradient(128deg,#5a456314 0 1px,transparent 1px 28px),url('/hero-stamp-paper.webp') center / cover no-repeat;
- opacity:.54;mix-blend-mode:multiply;
+ background:url("/img/chari-delivery-paper-grain.svg") repeat center / 230px 230px;
+ opacity:.13;mix-blend-mode:soft-light;
 }
 .ds .ds-art img{
  display:block;width:min(100%,560px);height:auto;max-height:none;object-fit:contain;transform:none;filter:none;
