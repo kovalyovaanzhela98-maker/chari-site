@@ -99,3 +99,21 @@
 .ds .ds-faq-arrow svg{width:24px;height:24px;transform:rotate(180deg);}
 .ds details[open] .ds-faq-arrow svg{transform:none;}
 @media(max-width:390px){.ds .ds-faq-home{padding:15px}.ds .ds-faq-home summary,.ds .ds-faq-home details>p{padding-inline:10px}}
+
+/* A dedicated stationery surface for the actual CHARI envelope. */
+.ds .ds-art{isolation:isolate;padding:clamp(20px,3.8vw,60px);background:#dcd4e5;overflow:hidden}
+.ds .ds-art::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:repeating-linear-gradient(128deg,#5a456314 0 1px,transparent 1px 28px),url('/hero-stamp-paper.webp') center / cover no-repeat;
+ opacity:.54;mix-blend-mode:multiply;
+}
+.ds .ds-art img{
+ display:block;width:min(100%,560px);height:auto;max-height:none;object-fit:contain;transform:none;filter:none;
+}
+.ds-order-grid .ds-note{display:flex;flex-direction:column;align-items:flex-start}
+.ds-order-grid .ds-note>p:not(.ds-note-tag){margin-bottom:18px}
+.ds-order-grid .ds-note>a{margin-top:auto;align-self:flex-start}
+@media(max-width:620px){
+ .ds .ds-art{aspect-ratio:auto;min-height:0;padding:16px clamp(18px,7vw,35px)}
+ .ds .ds-art img{width:min(100%,360px)}
+}
