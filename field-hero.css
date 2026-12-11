@@ -528,7 +528,8 @@ body,button,input,select,textarea{font-family:var(--f)}
 @media(max-width:355px){:root{--field-inset:10px}}
 
 /* Product details: price and actions first, then the actual CHARI specs. */
-.product-dialog{--product-action:#434e68}
+.product-dialog{--product-action:#414a64}
+.product-dialog .product-cart[data-ticket="ink"]{--ticket-face:var(--product-action)}
 .product-dialog .product-copy{display:grid;align-content:center;gap:8px;padding:24px 0 0}
 .product-dialog .product-copy h3{margin:0;color:#302b35}
 .product-dialog .product-kind,.product-dialog .product-copy .product-sku{margin:0;font:400 20px/1.2 var(--f);color:#54586a;overflow-wrap:anywhere}
@@ -539,10 +540,9 @@ body,button,input,select,textarea{font-family:var(--f)}
 .product-dialog .product-cart{width:100%;max-width:none;min-height:52px;margin:0;padding:8px 10px;border:2px solid var(--product-action);border-radius:0;background:var(--product-action);color:#fffaf0;font:700 20px/1.16 var(--f);white-space:normal}
 .product-dialog .product-cart:hover{background:#374158;color:#fffaf0}
 .product-dialog .product-cart.is-added,.product-dialog .product-cart.is-added:hover{background:#e8eaf0;color:var(--product-action);border-color:var(--product-action)}
-.product-dialog .product-favorite{display:grid;place-items:center;min-height:52px;padding:0;border:2px solid currentColor;border-radius:0;background:transparent;color:var(--product-action);cursor:pointer}
+.product-dialog .product-favorite{display:grid;place-items:center;min-height:52px;padding:0;border:0;border-radius:0;background:color-mix(in srgb,var(--product-action) 30%,transparent);color:var(--product-action);cursor:pointer}
 .product-dialog .product-favorite:focus-visible,.product-dialog .product-cart:focus-visible{outline:2px solid var(--product-action);outline-offset:3px}
-.product-dialog .favorite-shape{fill:currentColor;fill-opacity:0;stroke:currentColor;stroke-width:2px;stroke-linejoin:round}
-@media(hover:hover){.product-dialog .product-favorite:hover .favorite-shape{fill-opacity:.5}}
+.product-dialog .favorite-shape{fill:currentColor;fill-opacity:.5;stroke:none}
 .product-dialog .product-favorite[aria-pressed="true"] .favorite-shape{fill-opacity:1}
 .product-dialog .product-details{margin-top:12px;padding-top:14px;border-top:1px solid #434e6833}
 .product-dialog #productDescription,.product-dialog .product-facts{margin:0;color:#363542;font:400 20px/1.36 var(--f);max-width:42ch}
