@@ -72,11 +72,6 @@
 .field-card::before{content:"";position:absolute;inset:0;background:#f8efdc url('hero-stamp-paper.webp') center / cover no-repeat;z-index:-1}
 .field-cta{background:#565333}
 .field-cta:hover{background:#454327}
-.field-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 56%;z-index:-2;opacity:0;pointer-events:none}
-.field-video-ready .field-video{opacity:1}
-.field-video-toggle{position:absolute;z-index:3;right:clamp(10px,2vw,26px);bottom:clamp(10px,2vw,25px);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#272634b8;color:#fff7e8}
-.field-video-toggle:hover{background:#242133}
-.field-video-toggle svg{width:18px;height:18px}
 .field-stickers{position:absolute;inset:0;z-index:1;pointer-events:none}
 .field-sticker{position:absolute;height:auto;top:auto;bottom:auto;left:auto;transform:none;filter:none}
 .field-sticker-1{left:52%;top:12%;width:clamp(125px,21vw,322px);transform:translateX(-50%) rotate(-12deg)}
@@ -100,7 +95,6 @@
  .field-sticker-2{left:80%;top:auto;bottom:clamp(159px,26vh,220px);width:clamp(62px,20vw,105px)}
  .field-sticker-3{left:79%;top:auto;bottom:clamp(81px,13vh,122px);width:clamp(51px,16vw,83px)}
  .field-sticker-4{left:14%;top:auto;bottom:clamp(103px,19vh,176px);width:clamp(45px,14vw,76px)}
- .field-video-toggle{width:40px;height:40px;bottom:10px;right:8px}
 }
 @media(max-width:650px) and (max-height:675px){
  :root{--field-min:340px}
@@ -138,7 +132,6 @@
  .field-sticker-4{left:74%;bottom:50px}
  .field-word{width:44%;left:44%;bottom:11px}
 }
-@media(prefers-reduced-motion:reduce){.field-video,.field-video-toggle{display:none!important}}
 
 /* Transparent navigation, postcard-style action, and a quiet cookie card. */
 #hdr,#hdr.scrolled{background:none;box-shadow:none;border:0;backdrop-filter:none;color:#fff7e8}
@@ -156,13 +149,11 @@
 #hdr .pillbtn.cartbtn:hover{background:#b3a5bb55;color:inherit}
 #hdr .currency-control select{color:inherit}
 #hdr .iconbtn.burger{min-width:42px;width:42px;min-height:42px;height:42px}
-#hdr .wrap>.burger svg{width:21px;height:21px}
 #hdr:not(.scrolled) :is(.account-link,.pillbtn.cartbtn,.currency-control,.burger):focus-within{outline-color:#FFF8E8}
 .field-hero{padding-top:0}
 .field-inner{padding-top:calc(var(--field-nav) + env(safe-area-inset-top,0px) + clamp(20px,3vw,44px));min-height:max(var(--field-min),calc(100vh - var(--field-band)));min-height:max(var(--field-min),calc(100svh - var(--field-band)))}
 .field-scene::after{background:linear-gradient(180deg,#172315bf 0%,#26302353 70px,transparent 174px,transparent 68%,#23312136)}
 .field-word{inset-inline:auto;right:var(--field-inset);margin:0;bottom:clamp(18px,4.2vh,45px);width:clamp(116px,25vw,390px)}
-.field-video-toggle{right:auto;left:var(--field-inset);bottom:clamp(10px,2vw,25px)}
 .field-cta{padding:5px 5px 5px 15px;min-height:44px;gap:14px;border:1px solid #65613F;border-radius:999px;background:#C1BC77;color:#393719}
 .field-cta:hover{background:#d0cc8f;color:#393719}
 .field-cta-icon{width:32px;height:32px;display:grid;place-items:center;flex:none;border-radius:50%;background:#65613F;color:#fff8e6}
@@ -229,7 +220,7 @@ body,button,input,select,textarea{font-family:var(--f)}
 #hdr nav.main a:hover{filter:none;text-decoration:underline;text-underline-offset:5px}
 #hdr .account-link,#hdr .pillbtn.cartbtn,#hdr .iconbtn.burger{min-width:44px;width:44px;min-height:44px;height:44px;align-self:center;border:0;padding:0;background:transparent;color:inherit;box-shadow:none;border-radius:4px}
 #hdr .pillbtn.cartbtn:hover,#hdr .account-link:hover,#hdr .iconbtn.burger:hover{background:#e8e1de29;color:inherit}
-#hdr .account-link svg,#hdr .pillbtn.cartbtn svg,#hdr .currency-control .currency-chevron,#hdr .wrap>.burger svg{width:24px;height:24px}
+#hdr .account-link svg,#hdr .pillbtn.cartbtn svg,#hdr .currency-control .currency-chevron{width:24px;height:24px}
 #hdr .currency-control .currency-chevron{right:1px}
 #hdr .currency-control select{min-width:64px;padding-right:24px;font-size:20px}
 :root{--hero-cta-inline:12px}.field-cta{min-height:54px;border:0;border-radius:3px;background:#48482e;color:#fff;padding-inline:var(--hero-cta-inline);font-size:clamp(20px,1.22vw,20px)}
@@ -252,7 +243,6 @@ body,button,input,select,textarea{font-family:var(--f)}
 .field-card h1 span{display:block}
 .field-copy{line-height:1.26;max-width:49ch}
 .cookie-note{position:fixed;z-index:10020}
-.field-video-toggle:not(:focus-visible){width:1px;height:1px;margin:-1px;padding:0;border:0;clip-path:inset(50%);white-space:nowrap;overflow:hidden}
 @media(min-width:651px) and (max-height:680px){
  :root{--field-title-size:clamp(53px,min(9.3vw,15vh),100px)}
  .field-card h1{margin-block:10px 11px}
@@ -290,12 +280,10 @@ body,button,input,select,textarea{font-family:var(--f)}
 #hdr.scrolled{background:#CCC3D1;color:#35293b}
 #hdr.over-ticker:not(.scrolled){color:#35293b}
 #hdr .currency-control .currency-chevron{transform:translateY(-50%) rotate(180deg)}
-#hdr .wrap>.burger{font-size:20px;width:auto;padding-inline:5px}
 :root{--field-title-size:clamp(54px,6.2vw,97px)}.field-card{width:min(100%,max(465px,calc(var(--field-title-size)*4.7 + 84px)));padding:clamp(24px,2.85vw,42px)}
 .field-card h1{margin-top:24px;-webkit-text-stroke:.76px currentColor}
 .field-copy{max-width:none}
 :root{--hero-cta-inline:100px}.field-cta{width:auto;max-width:100%;padding-inline:var(--hero-cta-inline)}
-.field-video-toggle:focus-visible{width:auto;height:auto;min-width:44px;min-height:44px;padding:4px 9px;border-radius:8px;font-size:20px}
 #faq details>summary .faq-arrow::before{content:none}
 #faq .faq-arrow{display:grid;place-items:center}
 #faq .faq-arrow svg,#ddBtn svg{display:block;width:24px;height:24px;transform:rotate(180deg);transition:transform .2s}
@@ -356,16 +344,15 @@ body,button,input,select,textarea{font-family:var(--f)}
 
 
 /* Mobile storefront: 16 px minimum for copy and controls, with the stamp at the foot of the hero. */
-#hdr .wrap>.burger svg{transform:rotate(180deg)}
 @media(max-width:767px),(max-width:980px) and (pointer:coarse){
  #hdr .currency-control select,#hdr .pillbtn.cartbtn .n:not(:empty),
- .field-kicker,.field-copy,.field-cta,.field-video-toggle:focus-visible,
+ .field-kicker,.field-copy,.field-cta,
  #catalog .catalog-filters button,#catalog #catalogCount,
  #sgrid.sgrid .catalog-card .catalog-kind,#sgrid.sgrid .catalog-card .catalog-name,#sgrid.sgrid .catalog-card .pp,
  #box .issue-feature-label,#box .issue-piece figcaption,#band i,
  #faq .faq-label,#faq .faq-intro p,#faq .faq-intro p a,#faq .faq-item summary,#faq .faq-more>summary,
  #faq .bub,#faq .bub b,#faq .chips .chip,#faq .chat-help,#faq input,#faq button,#faq .faq-answer,
- #join .f2card a,#join .f2hint,#join .f2-payment,#mbarT,#mbarT span,#mbar .btn,
+ #join .f2card a,#join .f2hint,#join .f2-payment,
  footer .fwrap,footer .fwrap :is(a,button,span),
  #cookieNote,#cookieNote strong,#cookieNote .cookie-copy,#cookieNote .cookie-actions button,
  #layer .sheet-close,#layer .product-close,#layer .product-kind,#layer .product-copy p,#layer .product-facts :is(dt,dd),
@@ -647,10 +634,18 @@ body,button,input,select,textarea{font-family:var(--f)}
 }
 @media(prefers-reduced-motion:reduce){#box .issue-subscribe{transition:none}}
 
-@media(min-width:861px){
- #faq .faq-paper{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);column-gap:clamp(24px,4.7vw,68px)}
+/* Keep the intro at the top and give the accordion the wider column. */
+#faq .faq-paper{align-items:start;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);column-gap:clamp(24px,3.8vw,60px)}
+#faq .faq-item p{line-height:1.5}
+@media(max-width:1024px){
+ #faq .faq-paper{grid-template-columns:minmax(0,1fr);gap:clamp(23px,3.5vw,36px);padding:clamp(18px,4vw,36px)}
+ #faq .faq-intro h2{font-size:clamp(37px,7vw,63px);margin:14px 0 10px}
+ #faq .faq-intro h2 span{display:inline}
 }
-@media(max-width:860px){#faq .faq-paper{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){
+ #faq .faq-item summary{gap:9px;padding:12px}
+ #faq .faq-item p{padding:0 12px 14px}
+}
 
 #scrapLoader{transition:opacity .22s ease,visibility .22s}
 #join .f2stk,#join .fsk{pointer-events:none;touch-action:auto;cursor:default}
@@ -681,6 +676,38 @@ body,button,input,select,textarea{font-family:var(--f)}
  display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;
  padding-bottom:var(--home-gutter-left);
 }
+ top:calc(var(--field-nav) + env(safe-area-inset-top,0px) + 8px);
+ right:var(--home-gutter-right);bottom:auto;left:auto;
+}
+
+#join.final2[data-background-hidden]{background:none}
+#join.final2[data-background-hidden]::after{content:none}
+#join[data-background-hidden] .f2stk{display:none}
+
+
+footer .fwrap{
+ display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;
+ column-gap:clamp(24px,6vw,96px);margin-top:0;border:0;
+ padding-block:clamp(28px,4vw,55px) calc(clamp(16px,2.1vw,22px) + env(safe-area-inset-bottom,0px));
+}
+.footer-details{display:grid;justify-items:start;gap:14px}
+.footer-documents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px clamp(20px,4vw,56px)}
+.footer-documents a,.footer-details .footer-cookie{
+ color:inherit;text-align:left;text-decoration:none;line-height:1.35;
+}
+.footer-documents a:hover,.footer-details .footer-cookie:hover{text-decoration:underline;text-underline-offset:.2em}
+.footer-details :is(a,button):focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:760px){.footer-documents{grid-template-columns:1fr}}
+@media(max-width:520px){footer .fwrap{grid-template-columns:1fr}}
+
+/* Small-screen navigation and an unobstructed document footer. */
+@media(max-width:980px){
+ #hdr .hr{margin-inline-end:0}
+ #hdr .hr .burger{flex:none;width:44px;min-width:44px;height:44px;min-height:44px}
+ #hdr .hr .burger svg{width:24px;height:24px}
+ .field-copy-break{display:none}
+}
+@media(min-width:981px){#hdr .hr .burger{display:none}}
 
 /* CHARI hero: the approved straight-cut stamp and ink-blue ticket. */
 .field-hero .field-card{
@@ -808,15 +835,3 @@ body,button,input,select,textarea{font-family:var(--f)}
  #v-home .field-hero .field-card .field-copy{grid-area:1/2/3/3}
  #v-home .field-hero .field-card .field-cta{grid-area:3/2;min-height:46px;padding-block:9px}
 }
-
-/* The public demo never asks for a real card or contact information. */
-.payment-demo{align-self:start;padding:clamp(20px,3vw,34px);background:#fffaf0;color:#35293b}
-.payment-demo h2{margin:0 0 16px}
-.payment-demo fieldset{margin:0 0 20px;padding:12px 0;border:0}
-.payment-demo legend{font-weight:bold}
-.payment-demo label{display:flex;align-items:center;gap:12px;min-height:44px}
-.payment-demo input[type=radio]{width:20px;height:20px;accent-color:#414a64}
-.payment-demo #testPay{width:100%;min-height:48px;background:#414a64;color:white}
-.payment-demo #testPay:disabled{opacity:.55;cursor:not-allowed}
-.payment-demo .test-pay-result:not(:empty){padding:12px 0}
-.payment-demo a{display:inline-block;margin-top:12px;color:inherit}

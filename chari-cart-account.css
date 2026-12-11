@@ -1,0 +1,63 @@
+.ca-sr{position:absolute;width:1px;height:1px;overflow:hidden;white-space:nowrap;clip-path:inset(50%)}
+.ca-account{background:#e8dfeb;position:relative;min-height:calc(100svh - 65px);padding:calc(var(--field-nav,72px) + 32px) var(--field-inset,22px) 48px;display:grid;place-items:center;isolation:isolate;color:#392d42}
+.ca-account::before,.ca-cart-page::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:url('/hero-stamp-paper.webp') center/cover;mix-blend-mode:multiply;opacity:.34}
+.ca-account[hidden],.ca-account [hidden],.ca-cart-page [hidden]{display:none!important}
+.ca-login-card{width:min(100%,520px);box-sizing:border-box;padding:clamp(23px,4.4vw,47px);background:#fff8e9;position:relative;text-align:center;border-radius:4px;box-shadow:0 12px 40px #442d4b14;border:1px solid #6b403b26}
+.ca-login-card::after{content:"";position:absolute;inset:7px;pointer-events:none;border:1px dashed #6b403b45;border-radius:2px}
+.ca-login-flower{font-size:38px;line-height:1;color:#6b403b;margin-bottom:12px}
+.ca-kicker{font:500 20px/1.1 'TT2020 Style E',monospace;text-transform:uppercase;letter-spacing:.03em;color:#6b403b;margin:0 0 12px}
+.ca-login-card h1,.ca-cart-head h1{font:500 clamp(41px,5.1vw,76px)/1.01 'Santa Catarina',serif;color:#392d42;margin:0;text-wrap:balance}
+.ca-login-card h1{font-size:clamp(37px,5vw,58px)}
+.ca-login-intro,.ca-login-form,.ca-plain,.ca-login-message,.ca-demo{font:400 20px/1.34 'TT2020 Style E',monospace}
+.ca-login-intro{margin:12px auto 21px;max-width:29ch}
+.ca-login-form{display:grid;gap:14px;text-align:left;position:relative}
+.ca-method{display:grid;grid-template-columns:1fr 1fr;gap:5px;border:0;padding:4px;margin:0;background:#e8dfeb;border-radius:3px;min-width:0}
+.ca-method label{position:relative;min-width:0;cursor:pointer}
+.ca-method input{position:absolute;opacity:0;width:1px;height:1px}
+.ca-method span{display:grid;place-items:center;min-height:46px;padding:4px;color:#392d42;text-align:center}
+.ca-method input:checked+span{background:#fff8e9;color:#6b403b;box-shadow:0 1px 5px #442d4b18}
+.ca-method input:focus-visible+span{outline:2px solid #6b403b;outline-offset:1px}
+.ca-login-form label[for]{display:block;margin:0 0 5px}
+.ca-login-form input:not([type=radio]){width:100%;min-height:52px;padding:11px 12px;background:#fffdf6;border:1px solid #8a748e;border-radius:3px;color:#392d42;font:inherit;box-sizing:border-box}
+.ca-login-form input[aria-invalid=true]{border:2px solid #8a423d}
+.ca-primary{display:grid;place-items:center;padding:12px 14px;min-height:52px;border:0;background:#5a405e;color:#fff8e9;font:500 20px/1.22 'TT2020 Style E',monospace;cursor:pointer;text-decoration:none;text-align:center;border-radius:2px}
+.ca-primary:hover{background:#4b324e}
+.ca-plain{padding:0;border:0;background:none;color:#5a405e;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:center}
+.ca-login-card>.ca-plain{display:inline-block;margin-top:8px}
+.ca-login-message{margin:0;padding:10px;background:#ede1eb;color:#392d42}
+.ca-demo{margin:15px 0 0;color:#6b514d}
+.ca-cart-page{position:relative;isolation:isolate;background:#f8efdf;color:#392d42;min-height:68vh;padding:calc(var(--field-nav,72px) + 18px) 0 45px}
+#v-apply:has(.ca-cart-page){padding-top:0}
+.ca-cart-page .apx{max-width:1600px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1.26fr) minmax(0,1fr);grid-template-areas:"head head" "cart form";gap:clamp(18px,3vw,44px);align-items:start;padding-top:0;padding-bottom:0}
+.ca-cart-head{grid-area:head;display:grid;gap:8px;align-items:end;grid-template-columns:1fr auto;border-bottom:1px solid #6b403b38;padding:0 0 clamp(16px,2.5vw,36px);margin:0!important}
+.ca-cart-head .ca-kicker{grid-column:1/-1;margin:0}
+.ca-cart-head a{grid-column:2;grid-row:2/4;align-self:end}
+.ca-cart-head p:not(.ca-kicker){font:400 20px/1.35 'TT2020 Style E',monospace;color:#6b514d;margin:0;max-width:47ch}
+.ca-cart-page .apx-cart,.ca-cart-page .apx-form{margin:0;padding:clamp(15px,2.7vw,37px);position:static;inset:auto;min-width:0;border-radius:4px;box-shadow:0 12px 34px #50333f12;border:0}
+.ca-cart-page .apx-cart{grid-area:cart;background:#e8deeb;color:#392d42}
+.ca-cart-page .apx-form{grid-area:form;background:#fff9ed;color:#392d42}
+.ca-cart-page .apx-cart h2,.ca-cart-page .apx-form h2{color:#392d42;font:500 clamp(29px,3.8vw,48px)/1 'Santa Catarina',serif;margin:0 0 9px}
+.ca-cart-page .apx-ch{align-items:center;margin-bottom:8px;gap:14px;flex-wrap:wrap}
+.ca-cart-page .cl .row{grid-template-columns:clamp(52px,6.1vw,89px) minmax(0,1fr) auto;gap:clamp(9px,1.3vw,19px);align-items:center;border-bottom:1px solid #6b403b26;padding-block:12px}
+.ca-cart-page .cl .row img{height:clamp(54px,7vw,96px);width:100%;object-fit:contain;background:#fff9ed;border-radius:2px}
+.ca-cart-page .cl .row b,.ca-cart-page .cl .row small,.ca-cart-page .cl .row .x,.ca-cart-page .cl .hint,.ca-cart-page .total,.ca-cart-page .ca-cart-empty,.ca-cart-page .apx-form :is(p,label,b,small,button,input,span){font-size:20px;line-height:1.26}
+.ca-cart-page .cl .row .x{min-height:44px;background:transparent;text-decoration:underline;text-underline-offset:3px;padding-inline:0;color:#604660}
+.ca-cart-page .cl .row small,.ca-cart-page .cl .hint{color:#604f63}
+.ca-cart-page .total{margin-top:14px}
+.ca-cart-page #sendBtn{background:#5a405e;color:#fff8e9;border:0;border-radius:2px;box-shadow:none}
+.ca-cart-page .ca-cart-empty{display:grid;gap:10px;justify-items:start;padding:17px 0;font-family:'TT2020 Style E',monospace}
+.ca-cart-page .ca-cart-empty p{margin:0}
+.ca-cart-page .ca-checkout-note{color:#6b514d;font:400 20px/1.32 'TT2020 Style E',monospace;margin:0 0 14px}
+.ca-cart-page .ca-empty-stars{font-size:30px;color:#6b403b}
+@media(max-width:850px){.ca-cart-page .apx{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "cart" "form"}}
+@media(max-width:520px){.ca-cart-head{grid-template-columns:1fr}.ca-cart-head a{grid-column:1;grid-row:auto;justify-self:start;margin-top:3px}.ca-cart-page .cl .row{grid-template-columns:62px minmax(0,1fr)}.ca-cart-page .cl .row .x{grid-column:2;justify-self:start}.ca-cart-page .apx-form .seg{grid-template-columns:1fr}.ca-account{min-height:100svh;padding-top:calc(var(--field-nav,72px) + 20px);padding-bottom:30px}}
+.ca-cart-page .apx-n{background:#e8deeb;color:#5a405e}
+.ca-cart-page .apx-cart .total{border-top-color:#6b403b60}
+.ca-cart-page .apx-cart .total span:last-child{color:#5a405e}
+.ca-cart-page .apx-cart .cl .x:hover{color:#392d42;background:#fff9ed80}
+.ca-cart-page .apx-form .seg{grid-template-columns:repeat(auto-fit,minmax(min(100%,138px),1fr))}
+.ca-cart-page .seg input:checked+span{border-color:#6d5775;background:#f1e7f0;box-shadow:inset 0 0 0 1px #6d5775}
+.ca-cart-page .seg input:checked+span b{color:#5a405e}
+.ca-cart-page .seg input:focus-visible+span,.ca-cart-page .dd-btn:focus-visible,.ca-cart-page .apx-tg:focus-within{box-shadow:0 0 0 3px #d8c6df;border-color:#6d5775}
+.ca-cart-page .apx-form .hint{color:#6b514d}
+@media(max-width:520px){.ca-cart-page .apx-form .seg{grid-template-columns:1fr}}

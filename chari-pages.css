@@ -1,0 +1,44 @@
+/* Separate storefront pages, sharing the homepage's grid, fonts and navigation. */
+html[data-store-page="catalog"] #v-home > :not(#catalog){display:none!important}
+#hdr nav.main a[aria-current="page"],.sheet nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:.35em;text-decoration-thickness:1px}
+html[data-store-page="catalog"] #catalog{padding-top:calc(var(--field-nav,72px) + 10px);padding-bottom:clamp(52px,8vw,110px)}
+#catalog .catalog-page-intro{display:none}
+html[data-store-page="catalog"] #catalog .catalog-intro-copy,html[data-store-page="catalog"] #catalog .catalog-cta{display:none}
+html[data-store-page="catalog"] #catalog .catalog-page-intro{display:block}
+html[data-store-page="catalog"] #catalog .catalog-heading h1,.ship-page h1{font:400 clamp(54px,7vw,112px)/.91 "Santa Catarina",serif;color:#302339;margin:0 0 17px}
+#catalog .catalog-page-intro .catalog-page-desc{font:400 20px/1.35 "TT2020 Style E",monospace;color:#473343;max-width:37ch;margin:0}
+html[data-store-page="catalog"] #catalog #sgrid.sgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2.1vw,30px);overflow:visible;overscroll-behavior:auto;scroll-snap-type:none}
+html[data-store-page="catalog"] #catalog #sgrid.sgrid .catalog-card .pn{overflow-wrap:anywhere}
+html[data-store-page="catalog"] #catalog #sgrid.sgrid .catalog-card .pinfo{min-height:84px}
+@media(max-width:720px){
+ html[data-store-page="catalog"] #catalog #sgrid.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html[data-store-page="catalog"] #catalog #sgrid.sgrid .catalog-card .pinfo{padding-inline:13px;min-height:78px}
+ html[data-store-page="catalog"] #catalog #sgrid .catalog-card[data-cut="wave"] .catalog-tile{border-bottom-left-radius:30px;border-bottom-right-radius:30px}
+}
+.ship-page{padding:calc(var(--field-nav,72px) + clamp(24px,4vw,54px)) 0 clamp(56px,8vw,113px);color:#32243b;background-color:#f7f0e5;background-image:linear-gradient(#6B403B0a 1px,transparent 1px),linear-gradient(90deg,#6B403B0a 1px,transparent 1px);background-size:38px 38px;font:400 20px/1.35 "TT2020 Style E",monospace}
+.ship-page .ship-wrap{max-width:1600px;margin:0 auto;padding-inline:max(var(--field-inset,22px),env(safe-area-inset-left))}
+.ship-hero{position:relative;isolation:isolate;display:grid;grid-template-columns:1.55fr 1fr;align-items:center;min-height:clamp(245px,31vw,460px);padding:clamp(26px,5.5vw,86px);background:#ccc3d1;overflow:hidden}
+.ship-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:url('/hero-stamp-paper.webp') center / cover;mix-blend-mode:multiply;opacity:.29}
+.ship-hero h1{margin-top:14px}
+.ship-title>p:last-child{max-width:38ch;margin:0;color:#3e3044}
+.ship-kicker{margin:0;color:#473849}
+.ship-illustration{position:relative;transform:rotate(9deg);max-width:370px;width:100%;margin-inline:auto}
+.ship-envelope{display:block;width:100%;overflow:visible;filter:drop-shadow(0 11px 6px #6b403b26)}
+.ship-art-dash{position:absolute;width:34%;height:13%;border-top:2px dashed #6b403b89;left:-9%;bottom:5%;transform:rotate(-18deg);border-radius:50%}
+.ship-block{margin-top:clamp(43px,6.6vw,94px)}
+.ship-page h2{color:#32243b;font:400 clamp(36px,4.1vw,67px)/1.01 "Santa Catarina",serif;margin:0 0 clamp(13px,2vw,28px)}
+.ship-methods,.ship-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(13px,2vw,26px)}
+.ship-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;margin:0;list-style:none;gap:clamp(13px,2vw,26px)}
+.ship-card{padding:clamp(20px,3vw,42px);background:#fffaf0;border-radius:4px}
+.ship-card h3{margin:0 0 8px;color:#31243a;font:700 clamp(21px,2.2vw,30px)/1.11 "TT2020 Style E",monospace}
+.ship-card p,.ship-contact p{margin:0;font:inherit;max-width:39ch}
+.ship-peony{background:#f7ddd5}.ship-leaf{background:#dbdcb0}
+.ship-step-no{display:block;color:#6b403b;margin-bottom:12px}
+.ship-steps li:nth-child(2){background:#ecdfe6}.ship-steps li:nth-child(3){background:#e2e5ef}
+.ship-notes article{border-top:2px solid #6b403b72}
+.ship-contact{margin-top:clamp(39px,6vw,80px);padding:clamp(19px,4vw,56px);background:#ccc3d1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px}
+.ship-contact h2{margin-bottom:5px}
+.ship-cta{background:#6b403b;color:#fff8ee;text-decoration:none;min-height:50px;display:inline-grid;place-items:center;padding:12px 25px;white-space:nowrap;justify-self:start}
+.ship-cta:hover{background:#51322f}.ship-cta:focus-visible{outline:2px solid #302339;outline-offset:3px}
+@media(max-width:740px){.ship-hero{grid-template-columns:1fr auto;align-items:end;gap:8px}.ship-illustration{width:clamp(63px,20vw,140px);opacity:.87}.ship-steps{grid-template-columns:1fr}}
+@media(max-width:520px){.ship-hero{grid-template-columns:minmax(0,1fr);padding:24px}.ship-title{position:relative;z-index:1}.ship-illustration{position:absolute;right:13px;top:14px;width:56px;opacity:.72}.ship-title .ship-kicker{max-width:calc(100% - 34px)}.ship-methods,.ship-notes,.ship-contact{grid-template-columns:1fr}}
