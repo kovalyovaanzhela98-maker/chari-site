@@ -1,5 +1,5 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="чари — почтовый клуб стикеров. Конверт со стикерами и маленькими ритуалами раз в месяц по Беларуси."><meta property="og:title" content="чари — почтовый клуб стикеров"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><title>чари — почтовый клуб стикеров</title>
-<link rel="preload" as="image" href="img/chari-field-hero.webp" fetchpriority="high">
+<link rel="preload" as="image" href="/img/chari-cloud-moon-2048.jpg" fetchpriority="high">
 <meta name="claude:viewport-fit-sides" content="cover">
 
 <title>чари — почтовый клуб стикеров</title>
@@ -832,6 +832,16 @@ footer{background:var(--blue);color:#fff}
   .dn-ig,.dn-home{justify-content:center;padding:0 12px}
 }
 @media (max-width:360px){.dn-links{grid-template-columns:1fr}}
+#scrapLoader .loader-copy{--type-size:clamp(20px,4.7vw,52px);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);margin:0;padding:0;display:flex;align-items:center;gap:clamp(15px,3.35vw,34px);font:400 var(--type-size)/1.15 "TT2020 Style E",monospace;white-space:nowrap;color:#4f5139}
+#scrapLoader .loader-type{position:relative;display:block;margin:0;min-height:0;font:inherit;color:inherit}
+#scrapLoader .loader-measure{visibility:hidden}
+#scrapLoader .loader-words{position:absolute;inset:0;text-align:left}
+#scrapLoader.is-typing .loader-words::after{content:"";display:inline-block;width:2px;height:.86em;margin-inline-start:2px;background:currentColor;vertical-align:-.05em}
+#scrapLoader .loader-flower{flex:none;width:clamp(18px,3.6vw,36px);height:auto;color:#60343c;opacity:0}
+#scrapLoader.is-stamped .loader-flower{animation:chari-loader-stamp 220ms cubic-bezier(.16,1,.3,1) both}
+@keyframes chari-loader-stamp{from{opacity:0;transform:translateY(-.55em) scale(.65)}to{opacity:1;transform:translateY(0) scale(1)}}
+#scrapLoader .loader-percent{position:absolute;right:max(22px,env(safe-area-inset-right));bottom:max(19px,env(safe-area-inset-bottom));display:block;left:auto;top:auto;margin:0;font:400 clamp(49px,11vw,154px)/.95 "Santa Catarina",serif;letter-spacing:-.05em;color:#60343c}
+#scrapLoader .loader-percent::after{content:"%";margin-inline-start:.26em;font-family:"TT2020 Style E",monospace;font-size:.44em;letter-spacing:0}
 </style><link rel="preload" as="font" href="fonts/santa-catarina.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="fonts/tt2020-style-e.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="scrapbook.css?v=type-20">
@@ -1081,7 +1091,8 @@ footer{background:var(--blue);color:#fff}
 }
 @media(prefers-reduced-motion:reduce){#sgrid.sgrid .catalog-card .pim:hover img{transition:none;transform:none;object-fit:contain;padding:10%}}
 </style>
-<link rel="stylesheet" href="field-hero.css?v=chari-clean-draft">
+<link rel="stylesheet" href="field-hero.css?v=chari-visual-release">
+<script src="/hero-stamp.js" defer></script>
 <script id="chari-entry-position">
 if ('scrollRestoration' in history) history.scrollRestoration='manual';
 const entrySections=new Set(['#catalog','#catalog-products','#stickers','#box','#subscription','#faq','#join']);
@@ -1090,20 +1101,21 @@ if(entrySections.has(location.hash)) history.replaceState(history.state,'',locat
 </head><body>
 <a class="skip-main" href="#site-content">К содержанию</a>
 <div class="scrap-loader" id="scrapLoader" role="status" aria-label="Загружаем чари">
- <p class="loader-copy">Ещё чуть-чуть, <span id="loaderWords">и можно выдохнуть</span></p>
- <span class="loader-percent" id="loaderPercent" aria-hidden="true">0%</span>
+ <p class="loader-copy" aria-hidden="true"><span class="loader-type"><span class="loader-measure">Письмо уже в пути</span><span class="loader-words" id="loaderWords"></span></span><svg class="loader-flower" viewBox="0 0 100 100" focusable="false"><path fill="currentColor" d="M93.81 35.97L94.15 38.37L93.71 40.90L92.53 43.44L90.73 45.89L88.45 48.15L85.88 50.15L83.21 51.88L80.64 53.35L78.35 54.61L76.50 55.75L75.19 56.86L74.47 58.06L74.33 59.46L74.73 61.13L75.54 63.15L76.63 65.52L77.82 68.23L78.94 71.21L79.82 74.35L80.31 77.52L80.30 80.56L79.73 83.30L78.58 85.60L76.88 87.33L74.71 88.39L72.16 88.76L69.38 88.43L66.50 87.47L63.65 86.00L60.95 84.17L58.47 82.16L56.28 80.17L54.38 78.39L52.72 76.98L51.26 76.07L49.89 75.76L48.53 76.06L47.05 76.96L45.39 78.35L43.47 80.12L41.26 82.09L38.77 84.08L36.05 85.88L33.19 87.33L30.30 88.26L27.52 88.57L24.98 88.19L22.81 87.10L21.12 85.36L19.99 83.05L19.44 80.30L19.46 77.27L19.98 74.10L20.89 70.97L22.03 68.00L23.25 65.30L24.35 62.93L25.18 60.93L25.59 59.25L25.47 57.86L24.76 56.65L23.45 55.53L21.61 54.38L19.34 53.09L16.78 51.60L14.12 49.85L11.56 47.83L9.30 45.55L7.52 43.09L6.37 40.54L5.95 38.00L6.31 35.60L7.45 33.46L9.29 31.67L11.74 30.30L14.63 29.38L17.80 28.90L21.06 28.79L24.24 28.96L27.18 29.28L29.77 29.60L31.94 29.77L33.66 29.64L34.95 29.10L35.87 28.05L36.54 26.46L37.07 24.35L37.58 21.79L38.21 18.90L39.05 15.83L40.19 12.77L41.65 9.92L43.44 7.47L45.52 5.58L47.80 4.40L50.19 4.00L52.58 4.42L54.85 5.62L56.91 7.52L58.68 9.99L60.12 12.85L61.23 15.92L62.05 19.00L62.65 21.90L63.15 24.46L63.66 26.57L64.31 28.17L65.23 29.22L66.51 29.78L68.23 29.92L70.40 29.77L72.99 29.47L75.94 29.18L79.11 29.03L82.38 29.17L85.54 29.68L88.43 30.62L90.86 32.01L92.69 33.82Z"/></svg></p>
+ <span class="loader-percent" id="loaderPercent" aria-hidden="true">0</span>
 </div>
 <script>
 (function(){
  const el=document.getElementById('scrapLoader'),percent=document.getElementById('loaderPercent'),words=document.getElementById('loaderWords');
- if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.remove();return}
- const phrases=['и можно выдохнуть','и отложим суету','и будет время для себя','тебе письмо ♡'];
+ if(STORE_PAGE!=='home'||location.hash==='#apply'||location.hash==='#account'||matchMedia('(prefers-reduced-motion: reduce)').matches){el.remove();return}
+ const phrase='Письмо уже в пути';
+ el.classList.add('is-typing');
  const started=performance.now(), minimum=1800;
- let closed=false,finished=0,frame=0,lastPercent=-1,lastPhrase=0;
+ let closed=false,finished=0,frame=0,lastPercent=-1,lastLetter=0;
  const close=()=>{
   if(closed)return;
   closed=true;clearTimeout(deadline);cancelAnimationFrame(frame);
-  if(finished>=3){percent.textContent='100%';words.textContent=phrases[3];}
+  if(finished>=3)percent.textContent='100';
   el.classList.add('loaded');setTimeout(()=>el.remove(),250);
  };
  const deadline=setTimeout(close,2800);
@@ -1111,9 +1123,11 @@ if(entrySections.has(location.hash)) history.replaceState(history.state,'',locat
  const render=now=>{
   if(closed)return;
   const elapsed=now-started, value=Math.min(finished>=3?99:94,Math.floor(elapsed/minimum*100));
-  if(value!==lastPercent){percent.textContent=value+'%';lastPercent=value}
-  const phrase=Math.min(2,Math.floor(elapsed/640));
-  if(phrase!==lastPhrase){words.textContent=phrases[phrase];lastPhrase=phrase}
+  if(value!==lastPercent){percent.textContent=String(value);lastPercent=value}
+  const letters=Math.min(phrase.length,elapsed<510?Math.min(6,Math.max(0,Math.floor((elapsed-100)/50))):6+Math.max(0,Math.floor((elapsed-620)/50)));
+  if(letters!==lastLetter){words.textContent=phrase.slice(0,letters);lastLetter=letters;}
+  if(letters===phrase.length)el.classList.remove('is-typing');
+  if(elapsed>=1290)el.classList.add('is-stamped');
   if(elapsed>=minimum&&finished>=3){close();return}
   frame=requestAnimationFrame(render);
  };
@@ -1203,7 +1217,7 @@ if(entrySections.has(location.hash)) history.replaceState(history.state,'',locat
   <h2>Войти по почте</h2><p>Пришлём одноразовый код. Пароль придумывать не нужно.</p>
   <form id="emailForm"><label for="accountEmail">Email</label><input id="accountEmail" type="email" autocomplete="email" required maxlength="80" placeholder="anya@mail.ru"><button type="submit" class="btn btn-pink" id="sendCode">Получить код</button><p class="hint">Нажимая «Получить код», ты просишь создать кабинет для этой почты и отправить письмо для входа.</p></form>
   <form id="codeForm" hidden><label for="accountCode">Код из письма</label><input id="accountCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" minlength="6" maxlength="10" required placeholder="Код из письма"><button type="submit" class="btn btn-pink">Войти</button><button type="button" class="account-secondary" id="changeEmail">Другая почта / запросить новый код</button></form>
-  <a class="account-secondary" href="#apply">Оставить заявку без входа →</a>
+  <a class="account-secondary" href="#apply">Попробовать тестовую оплату без входа</a>
  </div>
  <div id="accountDashboard" hidden>
   <div class="account-toolbar"><p>Ты вошла как <b id="accountIdentity"></b></p><button id="logout" class="account-secondary" type="button">Выйти</button></div>
@@ -1215,17 +1229,14 @@ if(entrySections.has(location.hash)) history.replaceState(history.state,'',locat
 <div id="v-home">
   <section class="field-hero" aria-labelledby="field-title">
     <div class="field-scene">
-      <img class="field-photo" src="img/chari-field-hero.webp" alt="" fetchpriority="high" decoding="async">
-      <video class="field-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-      <button class="field-video-toggle" type="button" aria-label="Поставить фон на паузу" hidden>Пауза</button>
+      <img class="field-photo" src="/img/chari-cloud-moon-2048.jpg" alt="" fetchpriority="high" decoding="async">
       <div class="field-inner">
         <div class="field-card">
-          <p class="field-kicker">Выпуск №1 уже доступен</p>
+          <p class="field-kicker">Выпуск №1 · тестовый режим</p>
           <h1 id="field-title"><span>Письмо</span><span>в твой ящик</span></h1>
-          <p class="field-copy">Раз в месяц отправляем по Беларуси конверт<br> с&nbsp;письмом, открытками и стикерами</p>
-          <a class="field-cta" href="#apply" data-field-subscribe>Оформить подписку</a>
+          <p class="field-copy">Раз в месяц отправляем по Беларуси конверт<br class="field-copy-break"> с&nbsp;письмом, открытками и стикерами</p>
+          <a class="field-cta" href="#apply" data-field-subscribe>Тестовая оплата</a>
         </div>
-        <svg class="field-word" viewBox="205 238 432 122" fill="currentColor" aria-hidden="true" focusable="false"><use href="#word" x="205" y="238" width="432" height="122"/></svg>
       </div>
     </div>
   </section>
@@ -1241,7 +1252,7 @@ if(entrySections.has(location.hash)) history.replaceState(history.state,'',locat
     </svg>
     <div class="catalog-heading"><div class="wrap catalog-intro">
       <div class="catalog-intro-copy">
-        <p class="catalog-eyebrow"><span aria-hidden="true">✦</span> Каталог</p>
+        <p class="catalog-eyebrow">Каталог</p>
         <h2 id="catalogTitle">Из мастерской Чари</h2>
       </div>
       <a class="catalog-cta" href="#catalog-products">В каталог</a>
@@ -1257,7 +1268,7 @@ if(entrySections.has(location.hash)) history.replaceState(history.state,'',locat
       <div class="issue-feature-intro" id="subscription">
         <span class="issue-feature-label">Выпуск №1 · Диджитал детокс</span>
         <h2 id="subscriptionTitle">В этом месяце</h2>
-        <a class="issue-subscribe" href="#apply" data-issue-subscribe>Оформить подписку</a>
+        <a class="issue-subscribe" href="#apply" data-issue-subscribe>Попробовать тестовую оплату</a>
       </div>
       <ul class="issue-spread" aria-label="Что в конверте первого выпуска">
         <li class="issue-piece issue-stickers"><figure><a href="img/issue-detox-stickers.webp" target="_blank" rel="noopener" aria-label="Лист стикеров: рассмотреть в новой вкладке"><img src="img/issue-detox-stickers.webp" alt="Лист стикеров с персонажами чари" width="515" height="729" loading="lazy" decoding="async"></a><figcaption>Лист стикеров</figcaption></figure></li>
@@ -1275,7 +1286,7 @@ if(entrySections.has(location.hash)) history.replaceState(history.state,'',locat
         <div class="faq-intro">
           <span class="faq-label"><span aria-hidden="true">✦</span> справочник чари</span>
           <h2 id="faq-title">Частые <span>вопросы</span></h2>
-          <p>Про конверт, заявку и доставку.</p>
+          <p>Про конверт, тестовую оплату и доставку.</p>
           <p class="faq-note">Если хочешь спросить лично, мы <a href="https://www.instagram.com/chari.mail_club/" target="_blank" rel="noopener">в Instagram ↗</a>.</p>
         </div>
         <div class="faq-items">
@@ -1285,11 +1296,11 @@ if(entrySections.has(location.hash)) history.replaceState(history.state,'',locat
           </details>
           <details class="faq-item" name="chari-faq">
             <summary><span>Сколько стоит подписка?</span><span class="faq-arrow" aria-hidden="true"><svg aria-hidden="true" ><use href="#chari-icon-chevron"/></svg></span></summary>
-            <p>25 BYN в месяц за конверт. Подавать заявку можно без оплаты. Стоимость доставки уточним перед запуском.</p>
+            <p>25 BYN за ежемесячный конверт. Сейчас можно только попробовать тестовую оплату, без списания.</p>
           </details>
           <details class="faq-item" name="chari-faq">
-            <summary><span>Как оставить заявку?</span><span class="faq-arrow" aria-hidden="true"><svg aria-hidden="true" ><use href="#chari-icon-chevron"/></svg></span></summary>
-            <p>Оставь email или Telegram, чтобы мы могли написать, когда откроется запись. Заявка бесплатная и ни к чему не обязывает.</p>
+            <summary><span>Как работает тестовая оплата?</span><span class="faq-arrow" aria-hidden="true"><svg aria-hidden="true" ><use href="#chari-icon-chevron"/></svg></span></summary>
+            <p>Добавь выпуск в корзину и выбери, какой результат хочешь проверить. Реальных списаний и заказов в тестовом режиме нет.</p>
           </details>
           <details class="faq-item" name="chari-faq">
             <summary><span>Куда вы доставляете?</span><span class="faq-arrow" aria-hidden="true"><svg aria-hidden="true" ><use href="#chari-icon-chevron"/></svg></span></summary>
@@ -1308,10 +1319,10 @@ if(entrySections.has(location.hash)) history.replaceState(history.state,'',locat
     <div class="f2stk" aria-hidden="true"><img class="fsk fsk0" src="img/scrap-flower.webp" alt="" draggable="false" style="left:4%;top:10%;--r:-10deg"><img class="fsk fsk1" src="img/chill/s15.webp" alt="" draggable="false" style="left:16%;top:70%;--r:8deg"><img class="fsk fsk2" src="img/chill/s07.webp" alt="" draggable="false" style="left:30%;top:2%;--r:-6deg"><img class="fsk fsk3" src="img/chill/s12.webp" alt="" draggable="false" style="left:2%;top:48%;--r:12deg"><img class="fsk fsk4" src="img/chill/s09.webp" alt="" draggable="false" style="left:82%;top:6%;--r:10deg"><img class="fsk fsk5" src="img/chill/s18.webp" alt="" draggable="false" style="left:86%;top:40%;--r:-12deg"><img class="fsk fsk6" src="img/chill/s16.webp" alt="" draggable="false" style="left:76%;top:70%;--r:6deg"><img class="fsk fsk7" src="img/chill/s08.webp" alt="" draggable="false" style="left:93%;top:76%;--r:-8deg"><img class="fsk fsk8" src="img/chill/s11.webp" alt="" draggable="false" style="left:60%;top:84%;--r:-4deg"><img class="fsk fsk9" src="img/chill/s05.webp" alt="" draggable="false" style="left:28%;top:82%;--r:9deg"><img class="fsk fsk10" src="img/chill/s13.webp" alt="" draggable="false" style="left:76%;top:16%;--r:14deg"><img class="fsk fsk11" src="img/chill/s03.webp" alt="" draggable="false" style="left:58%;top:4%;--r:-10deg"><img class="fsk fsk-extra" src="img/scrap-butterfly.webp" alt="" draggable="false"></div>
     <div class="f2card">
       <img class="f2load" src="img/chill/s17.webp" alt="" aria-hidden="true">
-      <h2>Займи место<br>в первом выпуске</h2>
-      <p class="f2-lead">Конверт со стикерами и маленькими ритуалами раз в месяц. Напишем, когда откроется запись.</p>
-      <a class="field-cta f2btn" href="#apply">Оставить заявку</a>
-      <p class="f2-payment">Без оплаты сейчас</p>
+      <h2>Первый выпуск<br>Чари</h2>
+      <p class="f2-lead">Конверт со стикерами и маленькими ритуалами раз в месяц.</p>
+      <a class="field-cta f2btn" href="#apply" data-issue-subscribe>Попробовать тестовую оплату</a>
+      <p class="f2-payment">Тестовый режим. Деньги не списываются</p>
 
     </div>
   </section>
@@ -1319,72 +1330,32 @@ if(entrySections.has(location.hash)) history.replaceState(history.state,'',locat
 
 <div id="v-apply" hidden>
   <div class="bg-stone">
-  <div class="wrap apx" id="applyMain">
-    <div class="apx-hd">
-      <h1>Заявка на первый выпуск</h1>
-      <p class="muted">Оставь почту или Telegram, и мы напишем, когда откроем запись.</p>
+    <div class="wrap apx" id="applyMain">
+      <div class="apx-hd">
+        <h1>Тестовая оплата</h1>
+        <p>Деньги не спишутся, заказ не будет создан. Данные карты и контакты не нужны.</p>
+      </div>
+      <section class="apx-form payment-demo" aria-labelledby="payment-title">
+        <h2 id="payment-title">Проверить оплату</h2>
+        <fieldset>
+          <legend>Выбери результат теста</legend>
+          <label><input type="radio" name="testPayment" value="success" checked> Успешная оплата</label>
+          <label><input type="radio" name="testPayment" value="declined"> Отказ в оплате</label>
+        </fieldset>
+        <button class="apx-send" type="button" id="testPay" disabled>Имитировать оплату</button>
+        <p id="testPayResult" class="test-pay-result" role="status" aria-live="polite"></p>
+        <a href="#catalog">Вернуться в каталог</a>
+      </section>
+      <aside class="apx-cart" aria-label="Корзина">
+        <div class="apx-ch"><h3>Корзина</h3><span id="cartCnt"></span></div>
+        <div class="cl" id="cartList"></div>
+      </aside>
     </div>
-    <form class="apx-form" id="form" novalidate>
-      <div class="hp" aria-hidden="true"><label>Сайт<input id="website" tabindex="-1" autocomplete="off"></label></div>
-      <div class="apx-step">
-        <div class="apx-lbl"><span class="apx-n">1</span><label for="tg">Email или Telegram</label></div>
-        <div class="apx-tg"><input id="tg" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="anya@mail.ru или @anya_chari" maxlength="80" aria-describedby="e-tg h-tg"></div>
-        <span class="err" id="e-tg"></span>
-        <p class="hint" id="h-tg">Напишем на почту или в Telegram — куда удобнее.</p>
-      </div>
-      <div class="apx-step country-field"><label for="country">Страна</label><input id="country" value="Беларусь" maxlength="60" autocomplete="country-name"><p class="hint" id="locationHint">Доставка на старте — по Беларуси. Страну и город можно исправить.</p></div>
-      <div class="apx-step">
-        <div class="apx-lbl"><span class="apx-n">2</span><span id="cityL">Город</span><span class="apx-sub">пока только Беларусь</span></div>
-        <div class="dd" id="dd">
-          <button type="button" class="dd-btn" id="ddBtn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="cityL ddVal"><span id="ddVal">Минск</span><svg aria-hidden="true" ><use href="#chari-icon-chevron"/></svg></button>
-          <ul class="dd-list" id="ddList" role="listbox" aria-labelledby="cityL" tabindex="-1" hidden></ul>
-        </div>
-        <input type="hidden" id="city" value="Минск">
-        <div id="cityOtherBox" class="apx-other" hidden><input id="cityOther" placeholder="Например, Новополоцк" maxlength="40" aria-label="Твой город"><span class="err" id="e-cityOther"></span></div>
-      </div>
-      <fieldset class="apx-step">
-        <legend class="apx-lbl"><span class="apx-n">3</span>Доставка</legend>
-        <div class="seg" role="radiogroup">
-          <label><input type="radio" name="ship" value="Европочта" checked><span><b>Европочта</b><small>в пункт выдачи</small></span></label>
-          <label><input type="radio" name="ship" value="Белпочта"><span><b>Белпочта</b><small>в отделение</small></span></label>
-          <label><input type="radio" name="ship" value="Пока не знаю"><span><b>Решу позже</b><small>уточним в чате</small></span></label>
-        </div>
-      </fieldset>
-      <label class="check small"><input type="checkbox" id="gift"><span>Это подарок</span></label>
-      <div class="apx-end">
-        <label class="check small"><input type="checkbox" id="consent"><span>Согласен на обработку моих данных, чтобы со мной связались по заявке. <span class="err" id="e-consent"></span></span></label>
-        <button class="apx-send" type="submit" id="sendBtn">Оставить заявку бесплатно</button>
-        <p class="hint" style="text-align:center;margin-top:10px" id="sendNote"></p>
-      </div>
-    </form>
-    <aside class="apx-cart" aria-label="Корзина">
-      <div class="apx-ch"><h3>Корзина</h3><span id="cartCnt"></span></div>
-      <div class="cl" id="cartList"></div>
-    </aside>
-  </div>
-  <div class="wrap dn" id="applyDone" hidden>
-    <div class="dn-card">
-      <img class="dn-st" src="img/stamp-cloud.webp" alt="" width="132" height="132">
-      <span class="dn-no">Заявка №<span id="doneNo"></span></span>
-      <h1>Ты в очереди!</h1>
-      <p class="dn-lead">Напишем <span id="doneHow"></span>, когда откроем запись.</p>
-      <p class="hint" id="previewNote" hidden>Это превью сайта: заявка никуда не отправилась. На настоящем сайте она придёт в Telegram и в админку.</p>
-      <div class="dn-bot" id="doneBot" hidden>
-        
-        <div class="dn-tx"><b>Подтверждение в Telegram</b><span>Открой бота чари и нажми «Start» — он пришлёт детали заявки.</span></div>
-        <a class="dn-btn" id="doneBotA" href="#" target="_blank" rel="noopener">Открыть бота</a>
-      </div>
-      <div class="dn-more">
-        <p>А пока в Instagram показываем, как собираем первый выпуск.</p>
-        <div class="dn-links"><a class="dn-ig" href="https://www.instagram.com/chari.mail_club/" target="_blank" rel="noopener">@chari.mail_club</a><a class="dn-home" href="#home"><svg aria-hidden="true" width="21" height="21"><use href="#chari-icon-back"/></svg>На главную</a></div>
-      </div>
-    </div>
-  </div>
   </div>
 </div>
 </main>
 
-<div class="mbar" id="mbar"><p id="mbarT"></p><a class="btn btn-pink btn-sm" href="#apply">Заявка</a></div>
+
 
 <footer>
   <div class="wrap"><svg class="fword" viewBox="205 238 432 122" fill="currentColor" aria-hidden="true"><use href="#word" x="205" y="238" width="432" height="122"/></svg></div>
@@ -1478,7 +1449,7 @@ function openItem(id){
   const on=cart.includes(x.id);
   const favorite=favorites.has(x.id);
   const details=x.kind==='стикер'?['Виниловый стикер']:x.id==='k5'?['Формат A5','Плотная бумага']:x.id==='k7'?['Трекер на 21 день']:x.id==='k6'?['Судоку 9 × 9']:x.id==='k4'?['Один лист стикеров']:[];
-  details.push('Можно заказать без подписки','Предзаказ без оплаты сейчас');
+  details.push('Можно заказать без подписки','Сейчас доступна только тестовая оплата');
   $('#layer').innerHTML=`<div class="modal product-dialog" role="dialog" aria-modal="true" aria-labelledby="productTitle" aria-describedby="${x.d?'productDescription':'productFacts'}" style="${productTone(x.id)}">
     <div class="mbg" data-close aria-hidden="true"></div><div class="mcard product-panel">
     <button class="mx product-close" data-close type="button" aria-label="Закрыть"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M6 6L18 18M18 6L6 18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></button>
@@ -1504,9 +1475,9 @@ document.addEventListener('click',e=>{ const o=e.target.closest('[data-open]'); 
 function renderCart(){
   const items=cart.map(id=>ALL.find(p=>p.id===id)), sum=items.reduce((t,x)=>t+x.p,0);
   $('#cartN').textContent=items.length||''; $('#cartCnt').textContent=items.length?items.length+' '+(items.length%10===1&&items.length%100!==11?'товар':[2,3,4].includes(items.length%10)&&![12,13,14].includes(items.length%100)?'товара':'товаров'):'';
-  $('#cartList').innerHTML=items.length?items.map(x=>`<div class="row"><img ${x.club?'class="cv"':''} src="${IMG(x.img)}" alt=""><div><b>${x.n}</b><small>${x.club?'≈':''}${x.p} BYN${x.per?' / '+x.per:''}</small></div><button type="button" class="x" data-add="${x.id}" aria-label="Убрать ${x.n}">Убрать</button></div>`).join('')+`<div class="total"><span>Итого</span><span>≈${sum} BYN</span></div><p class="hint">Оплата после запуска — сейчас только бронь.</p>`
-    :`<p class="muted" style="font-size:20px;line-height:1.5">Пока пусто — заявку можно оставить и так. Или загляни в <a href="#catalog" style="font-weight:600">каталог</a>.</p>`;
-  $('#mbarT').innerHTML=items.length?`В корзине ${items.length} <span>≈${sum} BYN · оплата после запуска</span>`:`Выпуск №01 скоро <span>займи место в очереди</span>`;
+  $('#testPay').disabled=!items.length; $('#testPayResult').textContent='';
+  $('#cartList').innerHTML=items.length?items.map(x=>`<div class="row"><img ${x.club?'class="cv"':''} src="${IMG(x.img)}" alt=""><div><b>${x.n}</b><small>${x.club?'':''}${x.p} BYN${x.per?' / '+x.per:''}</small></div><button type="button" class="x" data-add="${x.id}" aria-label="Убрать ${x.n}">Убрать</button></div>`).join('')+`<div class="total"><span>Без доставки</span><span>${sum} BYN</span></div><p class="hint">Тестовая сумма, списания не будет.</p>`
+    :`<p class="muted" style="font-size:20px;line-height:1.5">Корзина пуста. Загляни в <a href="#catalog" style="font-weight:600">каталог</a>.</p>`;
 }
 function upd(){ store.set('chari-cart2',cart); render(); renderCart(); }
 
@@ -1520,67 +1491,16 @@ $('#menuBtn').addEventListener('click',()=>{ lastFocus=document.activeElement;
   <div class="bottom"><a class="btn btn-ghost btn-block" href="https://www.instagram.com/chari.mail_club/" target="_blank" rel="noopener">@chari.mail_club</a></div></div>`;
   document.body.classList.add('lock'); $('#layer .iconbtn').focus(); });
 
-const city=$('#city');
-const CITIES=['Минск','Брест','Витебск','Гомель','Гродно','Могилёв','Другой город'];
-const ddBtn=$('#ddBtn'), ddList=$('#ddList'); let ddAct=0;
-ddList.innerHTML=CITIES.map((c,i)=>`<li role="option" id="dd${i}" class="${c==='Другой город'?'sep':''}" aria-selected="${i===0}">${c}</li>`).join('');
-const ddItems=[...ddList.children];
-function ddHi(i){ ddAct=(i+ddItems.length)%ddItems.length; ddItems.forEach((li,k)=>li.classList.toggle('act',k===ddAct)); ddList.setAttribute('aria-activedescendant','dd'+ddAct); ddItems[ddAct].scrollIntoView({block:'nearest'}); }
-function ddOpen(){ ddList.hidden=false; ddBtn.setAttribute('aria-expanded','true'); ddHi(CITIES.indexOf(city.value)); ddList.focus(); }
-function ddClose(f){ ddList.hidden=true; ddBtn.setAttribute('aria-expanded','false'); if(f) ddBtn.focus(); }
-function ddPick(i){ const v=CITIES[i]; city.value=v; $('#ddVal').textContent=v; ddItems.forEach((li,k)=>li.setAttribute('aria-selected',k===i)); ddClose(true);
-  const o=v==='Другой город'; $('#cityOtherBox').hidden=!o; if(o) setTimeout(()=>$('#cityOther').focus(),0); else setErr('cityOther',''); }
-ddBtn.addEventListener('click',()=>ddList.hidden?ddOpen():ddClose());
-ddBtn.addEventListener('keydown',e=>{ if(['ArrowDown','ArrowUp'].includes(e.key)){ e.preventDefault(); ddOpen(); } });
-ddList.addEventListener('keydown',e=>{
-  if(e.key==='ArrowDown'){e.preventDefault();ddHi(ddAct+1);} else if(e.key==='ArrowUp'){e.preventDefault();ddHi(ddAct-1);}
-  else if(e.key==='Home'){e.preventDefault();ddHi(0);} else if(e.key==='End'){e.preventDefault();ddHi(-1);}
-  else if(e.key==='Enter'||e.key===' '){e.preventDefault();ddPick(ddAct);} else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();ddClose(true);} else if(e.key==='Tab'){ddClose();}
-  else if(e.key.length===1){ const k=ddItems.findIndex(li=>li.textContent.toLowerCase().startsWith(e.key.toLowerCase())); if(k>=0) ddHi(k); } });
-ddList.addEventListener('mousemove',e=>{ const li=e.target.closest('li'); if(li) ddHi(ddItems.indexOf(li)); });
-ddList.addEventListener('click',e=>{ const li=e.target.closest('li'); if(li) ddPick(ddItems.indexOf(li)); });
-document.addEventListener('pointerdown',e=>{ if(!ddList.hidden&&!e.target.closest('#dd')) ddClose(); });
-function setErr(id,m){ const el=$('#'+id); if(el) el.setAttribute('aria-invalid',!!m); $('#e-'+id).textContent=m||''; return !m; }
-const tgNorm=v=>v.trim().replace(/^(https?:\/\/)?(www\.)?(t\.me|telegram\.me)\//i,'').replace(/^@/,'');
-const isMail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
-function validate(){
-  let ok=true; const v=$('#tg').value.trim(), tg=tgNorm(v);
-  ok=setErr('tg',!v?'Оставь почту или ник в Telegram':isMail(v)?'':v.includes('@')&&!v.startsWith('@')?'Проверь почту: например anya@mail.ru':!/^[A-Za-z0-9_]{4,32}$/.test(tg)?'Ник в Telegram латиницей, без пробелов: например @anya_chari':'')&&ok;
-  if(city.value==='Другой город') ok=setErr('cityOther',$('#cityOther').value.trim().length<2?'Напиши свой город':'')&&ok;
-  const c=$('#consent').checked; $('#e-consent').textContent=c?'':'Нужно согласие, чтобы мы могли написать'; ok=c&&ok;
-  return ok;
-}
-['tg','cityOther'].forEach(id=>$('#'+id).addEventListener('input',()=>{ if($('#'+id).getAttribute('aria-invalid')==='true') validate(); }));
-$('#consent').addEventListener('change',()=>{ if($('#e-consent').textContent) validate(); if($('#consent').checked) $('#sendNote').textContent=''; });
 function src(){ try{ let s=sessionStorage.getItem('chari-src'); if(!s){ const u=new URLSearchParams(location.search).get('utm_source'); const r=document.referrer&&!document.referrer.includes(location.host)?new URL(document.referrer).hostname.replace(/^www\./,''):''; s=u||r||'прямой заход'; sessionStorage.setItem('chari-src',s);} return s; }catch(e){ return 'неизвестно'; } }
 src();
-$('#form').addEventListener('submit',async e=>{
-  e.preventDefault();
-  if(!validate()){ const el=$('#form [aria-invalid="true"]')||$('#consent'); const f=$('#form [aria-invalid="true"]');
-    $('#sendNote').innerHTML='<b class="apx-warn">'+(f&&f.id==='tg'?'Впиши почту или Telegram — и отправим':f?'Напиши свой город — и отправим':'Отметь галочку согласия выше — и отправим')+'</b>';
-    if(!f){ const c=$('#consent').closest('.check'); c.classList.remove('apx-shake'); void c.offsetWidth; c.classList.add('apx-shake'); }
-    el.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(()=>el.focus({preventScroll:true}),300); return; }
-  $('#sendNote').textContent='';
-  const cv=$('#tg').value.trim(), mail=isMail(cv)?cv.toLowerCase():'', tg=mail?'':'@'+tgNorm(cv);
-  const hasSt=cart.some(id=>id!==CLUB.id), want=[];
-  if(cart.includes(CLUB.id)||!hasSt) want.push('club'); if(hasSt) want.push('stickers');
-  const data={telegram:tg,email:mail,city:city.value==='Другой город'?$('#cityOther').value.trim():city.value,delivery:$('input[name=ship]:checked').value,country:$('#country').value.trim(),want,
-    comment:$('#gift').checked?'Это подарок':'',
-    items:cart.map(id=>{const p=ALL.find(x=>x.id===id);return {id,n:p.n,p:p.p}}),source:src(),website:$('#website').value};
-  const b=$('#sendBtn'); b.disabled=true; b.textContent='Отправляем…'; $('#sendNote').textContent='';
-  let no=null, bot='', start='';
-  if(LIVE){
-    try{ const r=await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}); const j=await r.json().catch(()=>({}));
-      if(!r.ok) throw new Error(j.error||'Не получилось отправить'); no=j.no; bot=/^[A-Za-z0-9_]{5,64}$/.test(j.bot||'')?j.bot:''; start=/^[A-Za-z0-9_-]{6,64}$/.test(j.start||'')?j.start:'';
-    }catch(err){ b.disabled=false; b.textContent='Оставить заявку бесплатно'; $('#sendNote').textContent=(err.message||'Ошибка сети')+'. Попробуй ещё раз или напиши нам в Instagram.'; return; }
-  } else no='превью';
-  $('#doneNo').textContent=no||'—'; $('#previewNote').hidden=LIVE;
-  $('#doneBot').hidden=!(bot&&start); if(bot&&start) $('#doneBotA').href=`https://t.me/${bot}?start=${start}`;
-  $('#doneHow').textContent=mail?`на почту ${mail}`:`в Telegram ${data.telegram}`;
-  cart=[]; upd(); $('#form').reset(); ddPick(0); $('#cityOtherBox').hidden=true;
-  b.disabled=false; b.textContent='Оставить заявку бесплатно';
-  $('.toast')?.remove(); $('#applyMain').hidden=true; $('#applyDone').hidden=false; scrollTo(0,0);
+$('#testPay').addEventListener('click',()=>{
+  if (!cart.length) return;
+  const ok=$('input[name="testPayment"]:checked')?.value==='success';
+  $('#testPayResult').textContent=ok
+    ? 'Тест пройден. Денег не списали, заказ не создан.'
+    : 'В тесте оплата отклонена. Можно выбрать другой результат и повторить.';
 });
+$$('input[name="testPayment"]').forEach(el=>el.addEventListener('change',()=>{$('#testPayResult').textContent=''}));
 
 document.addEventListener('click',e=>{
   const t=e.target, a=t.closest('[data-add]');
@@ -1610,7 +1530,7 @@ function updateHeader(v=route.cur){
   header.classList.toggle('over-ticker',!solid&&b.top<cutoff&&b.bottom>0);
 }
 addEventListener('resize',()=>updateHeader(),{passive:true});
-addEventListener('scroll',()=>{ updateHeader(); $('#mbar').classList.toggle('on',route.cur==='home'&&(scrollY>420||cart.length>0)); },{passive:true});
+addEventListener('scroll',()=>updateHeader(),{passive:true});
 
 const VIEWS=['home','apply','account'];
 let sectionScrollFrame=0;
@@ -1639,10 +1559,8 @@ function route(){
   const v=h==='account'?'account':h==='apply'?'apply':'home';
   route.cur=v; VIEWS.forEach(n=>$('#v-'+n).hidden=n!==v);
   updateHeader(v);
-  document.body.classList.toggle('has-mbar',v==='home');
   document.body.classList.toggle('chat-active',h==='faq');
-  $('#mbar').classList.toggle('on',v==='home'&&(scrollY>420||cart.length>0));
-  if(v==='apply'){ $('#applyMain').hidden=false; $('#applyDone').hidden=true; }
+  if(v==='apply') $('#testPayResult').textContent='';
   closeLayer(); $('.toast')?.remove();
   if(h==='site-content') requestAnimationFrame(()=>$('#site-content').focus());
   else if(anchor) scrollToSection(el);

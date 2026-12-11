@@ -668,3 +668,158 @@ body,button,input,select,textarea{font-family:var(--f)}
  font-size:14px!important;display:grid;place-items:center;
  line-height:1;width:auto;height:18px;min-width:18px;padding:0 3px 1px;
 }
+
+/* Painted sky: keep the cloud bank behind the copy, with clear contrast for the header. */
+.field-hero{background:#8cacc2}
+.field-photo{object-position:56% 44%}
+.field-scene::after{background:linear-gradient(180deg,#2425369c 0%,#24253638 75px,transparent 174px)}
+@media(max-width:767px) and (orientation:portrait){
+ .field-photo{object-position:34% 41%}
+}
+
+.field-inner{
+ display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;
+ padding-bottom:var(--home-gutter-left);
+}
+ top:calc(var(--field-nav) + env(safe-area-inset-top,0px) + 8px);
+ right:var(--home-gutter-right);bottom:auto;left:auto;
+}
+
+/* CHARI hero: the approved straight-cut stamp and ink-blue ticket. */
+.field-hero .field-card{
+ --stamp-hole:10.5px;
+ --stamp-pad-x:clamp(48px,6.1vw,84px);
+ --stamp-pad-y:clamp(38px,5.9vw,84px);
+ --field-title-size:clamp(58px,min(11.16vw,16.9svh),175px);
+ --field-stack-gap:clamp(22px,3.55svh,34px);
+ align-self:flex-start;
+ width:min(100%,calc(var(--field-title-size) * 4.93 + 2 * var(--stamp-pad-x)));
+ max-width:100%;
+ padding:var(--stamp-pad-y) var(--stamp-pad-x);
+}
+.field-hero .field-card::before{clip-path:var(--stamp-outline,inset(0))}
+.field-hero .field-card h1{
+ font-size:var(--field-title-size);line-height:.91;margin-block:var(--field-stack-gap);
+ -webkit-text-stroke:.9px currentColor;
+}
+.field-hero .field-card h1 span{display:block;white-space:nowrap}
+.field-hero .field-card h1 span+span::before{content:none}
+.field-hero .field-card :is(.field-kicker,.field-copy,.field-cta){font-size:22px!important}
+.field-hero .field-card .field-copy{line-height:1.28}
+.field-hero .field-card .field-cta{
+ position:relative;isolation:isolate;box-sizing:border-box;justify-content:center;text-align:center;
+ margin-top:var(--field-stack-gap);padding:17px 37px;min-height:66px;max-width:100%;
+ background:none;color:#fff;border:0;border-radius:0;box-shadow:none;line-height:1.2;
+}
+.field-hero .field-card .field-cta::before{
+ content:"";position:absolute;inset:0;z-index:-1;background:#414a64;
+ mask-image:radial-gradient(circle 9.5px at 0 50%,transparent 96%,#000 100%),radial-gradient(circle 9.5px at 100% 50%,transparent 96%,#000 100%);
+ mask-composite:intersect;
+}
+.field-hero .field-card .field-cta:active::before{background:#283149}
+@media(hover:hover){.field-hero .field-card .field-cta:hover::before{background:#333d56}}
+.field-hero .field-card .field-cta:focus-visible{outline:2px solid #414a64;outline-offset:4px}
+@media(max-width:980px){
+ .field-hero .field-card{--stamp-hole:8px;--stamp-pad-x:clamp(28px,6vw,58px);--stamp-pad-y:clamp(28px,5.5vw,56px);--field-title-size:clamp(52px,10.6vw,102px)}
+}
+@media(max-width:650px){
+ .field-hero .field-card{--stamp-hole:7px;--stamp-pad-x:clamp(24px,6.15vw,36px);--stamp-pad-y:clamp(27px,6.55vw,38px);--field-title-size:clamp(35px,13.2vw,72px);--field-stack-gap:clamp(20px,4.5vw,25px);width:min(100%,calc(var(--field-title-size)*4.93 + 2 * var(--stamp-pad-x)))}
+ .field-hero .field-card .field-cta{padding-inline:clamp(12px,4.5vw,28px)}
+}
+@media(max-width:430px) and (max-height:675px){
+ .field-hero .field-card{--stamp-pad-y:24px;--field-stack-gap:16px}
+}
+@media(max-width:980px) and (max-height:430px) and (orientation:landscape){
+ .field-hero .field-card{--stamp-pad-x:24px;--stamp-pad-y:22px;--field-stack-gap:12px;--field-title-size:clamp(35px,8.5vw,68px)}
+}
+@media(max-width:650px){
+ .field-hero .field-card{width:100%;max-width:500px}
+}
+@media(max-width:350px){
+ .field-hero .field-card{--stamp-pad-x:21px}
+ .field-hero .field-card .field-cta{padding-inline:13px}
+}
+
+/* Keep the ticker in the first screen; tighten the card rather than clipping its copy. */
+#v-home{
+ --field-band:calc(clamp(34px,4.6svh,48px) + 6px);
+ --field-band-safe:calc(var(--field-band) + env(safe-area-inset-bottom,0px));
+}
+#v-home > .field-hero .field-inner{
+ min-height:calc(100vh - var(--field-band-safe));
+ min-height:calc(100svh - var(--field-band-safe));
+ padding-top:calc(var(--field-nav) + env(safe-area-inset-top,0px) + clamp(9px,1.8svh,22px));
+ padding-bottom:var(--home-gutter-left);
+}
+#v-home > .band{
+ height:var(--field-band-safe);min-height:var(--field-band-safe);
+ border:0;
+ padding-bottom:env(safe-area-inset-bottom,0px);
+}
+#v-home > .band #band b{font-size:clamp(20px,3.05svh,32px);position:relative;inset-block-start:2px}
+#v-home .field-hero .field-card{
+ --stamp-pad-x:clamp(37px,5vw,68px);
+ --stamp-pad-y:clamp(26px,5.25svh,62px);
+ --field-title-size:clamp(46px,min(10vw,14.7svh),159px);
+ --field-stack-gap:clamp(15px,3.25svh,29px);
+}
+#v-home .field-hero .field-card .field-cta{min-height:58px;padding-block:13px}
+@media (max-width:980px){
+ #v-home .field-hero .field-card{
+  --stamp-pad-x:clamp(23px,5.6vw,48px);
+  --field-title-size:clamp(42px,min(10.3vw,12.7svh),95px);
+ }
+}
+@media (max-width:650px){
+ #v-home .field-hero .field-card{
+  --stamp-pad-x:clamp(19px,5.8vw,33px);
+  --stamp-pad-y:clamp(20px,3.6svh,33px);
+  --field-title-size:clamp(35px,min(12.5vw,7.8svh),68px);
+  --field-stack-gap:clamp(14px,2.6svh,23px);
+ }
+}
+@media (max-height:675px){
+ #v-home .field-hero .field-card :is(.field-kicker,.field-copy,.field-cta){font-size:20px!important}
+ #v-home .field-hero .field-card .field-copy{line-height:1.2}
+ #v-home .field-hero .field-card .field-cta{min-height:52px;padding-block:11px}
+}
+@media (max-width:350px){
+ #v-home .field-hero .field-card .field-cta{padding-inline:14px}
+}
+@media (orientation:landscape) and (max-height:500px){
+ #v-home .field-hero .field-card{
+  --stamp-pad-x:clamp(16px,3.8vw,42px);--stamp-pad-y:clamp(14px,4svh,21px);
+  --field-title-size:clamp(29px,min(6vw,12svh),54px);
+  width:min(100%,760px);max-width:100%;
+  display:grid;grid-template-columns:1fr minmax(0, .87fr);
+  column-gap:clamp(15px,3vw,42px);row-gap:10px;align-items:center;
+ }
+ #v-home .field-hero .field-card .field-kicker{grid-column:1/-1}
+ #v-home .field-hero .field-card h1{grid-area:2/1/4/2;margin:0}
+ #v-home .field-hero .field-card .field-copy{grid-area:2/2;margin:0}
+ #v-home .field-hero .field-card .field-cta{grid-area:3/2;margin:0;justify-self:start;padding-inline:14px}
+ #v-home .field-hero .field-copy-break{display:none}
+}
+@media (orientation:landscape) and (max-height:350px){
+ #v-home .field-hero .field-card{
+  grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);
+  column-gap:16px;row-gap:7px;--stamp-pad-y:13px;
+  --field-title-size:clamp(28px,6.6vw,36px);
+ }
+ #v-home .field-hero .field-card .field-kicker{grid-area:1/1}
+ #v-home .field-hero .field-card h1{grid-area:2/1/4/2}
+ #v-home .field-hero .field-card .field-copy{grid-area:1/2/3/3}
+ #v-home .field-hero .field-card .field-cta{grid-area:3/2;min-height:46px;padding-block:9px}
+}
+
+/* The public demo never asks for a real card or contact information. */
+.payment-demo{align-self:start;padding:clamp(20px,3vw,34px);background:#fffaf0;color:#35293b}
+.payment-demo h2{margin:0 0 16px}
+.payment-demo fieldset{margin:0 0 20px;padding:12px 0;border:0}
+.payment-demo legend{font-weight:bold}
+.payment-demo label{display:flex;align-items:center;gap:12px;min-height:44px}
+.payment-demo input[type=radio]{width:20px;height:20px;accent-color:#414a64}
+.payment-demo #testPay{width:100%;min-height:48px;background:#414a64;color:white}
+.payment-demo #testPay:disabled{opacity:.55;cursor:not-allowed}
+.payment-demo .test-pay-result:not(:empty){padding:12px 0}
+.payment-demo a{display:inline-block;margin-top:12px;color:inherit}
