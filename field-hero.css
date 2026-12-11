@@ -681,9 +681,6 @@ body,button,input,select,textarea{font-family:var(--f)}
  display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;
  padding-bottom:var(--home-gutter-left);
 }
- top:calc(var(--field-nav) + env(safe-area-inset-top,0px) + 8px);
- right:var(--home-gutter-right);bottom:auto;left:auto;
-}
 
 /* CHARI hero: the approved straight-cut stamp and ink-blue ticket. */
 .field-hero .field-card{
