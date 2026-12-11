@@ -1,10 +1,11 @@
-<!doctype html><html lang="ru" data-store-page="catalog"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Открытки, стикеры и другие бумажные мелочи CHARI"><meta property="og:title" content="чари — почтовый клуб стикеров"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><title>Каталог CHARI</title>
+<!doctype html><html lang="ru" data-store-page="catalog"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Открытки CHARI"><meta property="og:title" content="чари — почтовый клуб стикеров"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png"><title>Каталог CHARI</title>
 <link rel="preload" as="image" href="/img/chari-field-hero.webp" fetchpriority="high">
 <meta name="claude:viewport-fit-sides" content="cover">
 
 <title>чари — почтовый клуб стикеров</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 
+<script src="/chari-postcards-20261211.js"></script>
 <style>
 /* Стиль набора: винный лист с крестиком и лучами, зелёный конверт, постер с повторяющейся прописью, карточка с красной штриховкой, жирный курсив.
    Цвета — розовый чари и комплементарные к нему: винный, тёмно-зелёный; бренд-аква для прописи, лайм — точечно. */
@@ -1277,7 +1278,7 @@ html:has(.chari-cookie-dialog[open]){overflow:hidden}
       </div>
       <div class="catalog-page-intro">
         <h1 id="catalogPageTitle">Каталог</h1>
-        <p class="catalog-page-desc">Открытки, стикеры и другие бумажные мелочи, которые можно выбрать отдельно</p>
+        <p class="catalog-page-desc">Открытки Чари, которые можно купить отдельно</p>
       </div>
       <a class="catalog-cta" data-ticket="cacao" href="/catalog/">В каталог</a>
     </div></div>
@@ -1503,7 +1504,7 @@ const ST=[
   ['o6','Сонная ёлка','c-blur',7,'открытка','Размытая, тёплая, праздничная.'],
   ['o7','Ёлка от руки','c-treedraw',7,'открытка','Ворчун под нарисованной ёлкой.'],
   ['o8','Пусть всё идёт по плану','c-dog',7,'открытка','Для тех, у кого всё по плану. Почти.'],
-].map(([id,n,img,p,kind,d])=>({id,n,img,p,kind,d}));
+].map(([id,n,img,p,kind,d])=>({id,n,img,p,kind,d})).concat(CHARI_POSTCARDS);
 const BLOBS=["M90.8 44.6 C90.5 54.3 86.7 74.8 78.3 81.1 C69.9 87.4 50.9 82.9 40.4 82.6 C29.8 82.3 19.1 86.5 14.9 79.1 C10.8 71.7 9.4 49.7 15.4 38.2 C21.4 26.7 40.2 12.5 50.9 10.0 C61.7 7.5 73.3 17.5 79.9 23.2 C86.6 29.0 91.1 35.0 90.8 44.6Z", "M91.4 49.0 C90.7 58.2 78.6 76.5 71.7 83.6 C64.8 90.7 57.4 91.9 49.8 91.8 C42.2 91.7 33.5 90.4 26.1 82.9 C18.7 75.5 6.4 56.0 5.2 47.1 C4.0 38.2 12.7 36.2 18.6 29.3 C24.6 22.5 31.3 5.9 40.8 5.8 C50.4 5.7 67.5 21.4 76.0 28.6 C84.4 35.8 92.1 39.9 91.4 49.0Z", "M94.6 54.0 C95.9 64.9 83.8 74.8 75.0 82.1 C66.2 89.3 51.0 99.5 41.8 97.3 C32.7 95.0 24.5 78.4 20.0 68.5 C15.6 58.7 12.0 47.0 15.1 38.1 C18.2 29.1 30.0 18.4 38.7 14.8 C47.4 11.1 58.1 9.8 67.4 16.3 C76.7 22.9 93.3 43.0 94.6 54.0Z", "M93.4 53.2 C92.5 65.6 72.7 75.4 65.5 82.5 C58.2 89.5 57.8 97.5 49.7 95.4 C41.6 93.2 21.6 80.5 16.8 69.6 C11.9 58.6 15.2 39.6 20.6 29.6 C26.0 19.6 40.9 13.2 49.2 9.6 C57.6 6.0 63.3 0.8 70.7 8.1 C78.1 15.3 94.3 40.8 93.4 53.2Z", "M94.2 51.1 C93.9 61.1 84.8 78.6 78.3 86.3 C71.7 94.0 65.2 98.2 55.1 97.2 C45.0 96.2 26.3 89.1 17.7 80.2 C9.1 71.3 3.1 53.1 3.4 44.0 C3.8 35.0 11.4 31.9 19.9 26.0 C28.4 20.1 44.4 8.4 54.5 8.5 C64.6 8.5 73.8 19.3 80.4 26.4 C87.0 33.5 94.6 41.1 94.2 51.1Z", "M91.1 48.1 C89.6 57.0 76.3 73.5 70.3 79.3 C64.2 85.2 61.0 83.4 54.6 83.1 C48.1 82.8 38.9 81.8 31.5 77.5 C24.0 73.1 10.5 67.7 9.9 57.0 C9.3 46.2 21.4 20.4 27.7 12.8 C33.9 5.1 39.0 8.8 47.6 11.0 C56.2 13.2 72.0 19.7 79.2 25.9 C86.5 32.1 92.6 39.2 91.1 48.1Z", "M82.9 58.0 C83.3 70.1 76.0 83.5 66.1 86.9 C56.2 90.4 32.0 86.1 23.5 78.8 C15.1 71.4 12.8 53.7 15.4 42.6 C18.0 31.6 31.3 17.0 39.3 12.3 C47.4 7.6 56.4 6.7 63.6 14.3 C70.9 21.9 82.4 45.9 82.9 58.0Z", "M91.4 49.9 C90.3 59.1 78.5 73.3 72.3 80.5 C66.0 87.8 62.1 93.8 53.9 93.2 C45.7 92.7 30.0 84.2 23.0 77.3 C16.1 70.4 13.4 60.5 12.1 51.8 C10.8 43.1 7.7 32.7 15.4 25.3 C23.1 18.0 47.9 7.6 58.5 7.5 C69.0 7.4 73.2 17.9 78.7 25.0 C84.1 32.0 92.4 40.6 91.4 49.9Z"];
 const BCOL=['#F7DCEA','#EBF3C4','#DCEBF8','#E9DEF6','#DDF3E4','#FBE6D6'];
 const TINT={"c-cat": "#F0E1DB", "c-tree": "#E4ECD6", "c-wizard": "#E9EFD2", "c-sheet": "#EEDDE1", "c-detox": "#F4D7D9", "c-sudoku": "#EDE0DE", "c-21": "#EDDEE5", "c-grumpy": "#F3D9D8", "c-good": "#E6DEF3", "c-mozhno": "#EBE0E0", "c-mush": "#EFE3DC", "c-newyear": "#F4DAD7", "c-blur": "#F4DFD7", "c-treedraw": "#EFDFDC", "c-dog": "#F4D8D7", "set-frame-800": "#EEDDDE"};
@@ -1519,17 +1520,18 @@ function clubBtn(){ const on=cart.includes(CLUB.id); return `<button type="butto
 function plus(x){ const on=cart.includes(x.id); return `<button type="button" class="plus" data-add="${x.id}" aria-pressed="${on}" aria-label="${on?'Убрать из корзины':'В корзину'}: ${x.n}"><svg aria-hidden="true" width="19" height="19"><use href="#chari-icon-bag"/></svg></button>`; }
 function blobSvg(i,col,cls){ return `<svg class="blob ${cls||''}" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${BLOBS[i%BLOBS.length]}" fill="${col}"/></svg>`; }
 const PRODUCT_TONES={"k1":["#b8c5a5","#386340"],"k2":["#d8a9b5","#7f3b53"],"k3":["#aca3c9","#513d72"],"k4":["#e4b7a4","#7b4739"],"k5":["#c9bd84","#5b5328"],"k6":["#acc3d4","#385c79"],"k7":["#b9c68a","#44552a"],"o1":["#afc7d7","#3a5a71"],"o2":["#dfc178","#65461f"],"o3":["#b7c8b3","#3d5f48"],"o4":["#d4bad9","#5c3b6b"],"o5":["#c9c4a0","#525331"],"o6":["#acbecd","#3a5872"],"o7":["#e5afbd","#82394e"],"o8":["#b9c69e","#40572f"]};
-function productTone(id){const [bg,ink]=PRODUCT_TONES[id]||['#d8c8db','#523a58'];return `--item-bg:${bg};--item-ink:${ink}`;}
+function productTone(id){const [bg,ink]=CHARI_POSTCARDS.find(p=>p.id===id)?.tone||PRODUCT_TONES[id]||['#d8c8db','#523a58'];return `--item-bg:${bg};--item-ink:${ink}`;}
 const CATALOG_FEATURED=['o1','k6','o2','o3'];
 const CATALOG_CUTS=['rectangle','scalloped','wave'];
 function catalogTitle(x){
+  if(x.tone)return `Открытка, «${x.n}»`;
   if(x.kind==='открытка')return `Открытка А6, «${x.n}»`;
   if(x.kind==='стикер')return `Стикер, «${x.n}»`;
   return {k4:'Стикерпак №01',k5:'Постер А5, «Диджитал детокс»',k6:'Карточка, «Судоку»',k7:'Карточка-челлендж, «21 день»'}[x.id]||x.n;
 }
 function renderCatalog(){
   const featured=CATALOG_FEATURED.map(id=>ST.find(item=>item.id===id)).filter(Boolean);
-  const items=STORE_PAGE==='catalog'?[...featured,...ST.filter(x=>!CATALOG_FEATURED.includes(x.id))]:featured;
+  const items=STORE_PAGE==='catalog'?CHARI_POSTCARDS:featured;
   $('#sgrid').innerHTML=items.map((x,index)=>`<article class="pi catalog-card" data-cut="${CATALOG_CUTS[index%CATALOG_CUTS.length]}" style="${productTone(x.id)}">
     <button class="catalog-tile" type="button" data-open="${x.id}" aria-haspopup="dialog" aria-labelledby="product-name-${x.id}" aria-describedby="product-price-${x.id}">
       <span class="pim"><img loading="lazy" decoding="async" class="card" src="${IMG(x.img)}" alt=""></span>
