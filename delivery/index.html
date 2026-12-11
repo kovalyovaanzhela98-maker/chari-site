@@ -5,7 +5,7 @@
 <title>чари — почтовый клуб стикеров</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 
-<script src="/chari-postcards-20261211.js"></script>
+<script src="/chari-postcards-20261211.js?v=photo-hover-1"></script>
 <style>
 /* Стиль набора: винный лист с крестиком и лучами, зелёный конверт, постер с повторяющейся прописью, карточка с красной штриховкой, жирный курсив.
    Цвета — розовый чари и комплементарные к нему: винный, тёмно-зелёный; бренд-аква для прописи, лайм — точечно. */
@@ -1079,7 +1079,7 @@ footer{background:var(--blue);color:#fff}
 }
 @media(prefers-reduced-motion:reduce){#sgrid.sgrid .catalog-card .pim:hover img{transition:none;transform:none;object-fit:contain;padding:10%}}
 </style>
-<link rel="stylesheet" href="/field-hero.css?v=chari-layout-20261211">
+<link rel="stylesheet" href="/field-hero.css?v=photo-hover-1">
 <link rel="stylesheet" href="/chari-pages.css">
 <link rel="stylesheet" href="/chari-delivery.css">
 <link rel="stylesheet" href="/chari-cart-account.css?v=chari-layout-20261211">
@@ -1553,7 +1553,7 @@ function renderCatalog(){
   const items=STORE_PAGE==='catalog'?CHARI_POSTCARDS:featured;
   $('#sgrid').innerHTML=items.map(x=>`<article class="pi catalog-card" data-cut="${CATALOG_CUTS[x.id]||'rectangle'}" style="${productTone(x.id)}">
     <button class="catalog-tile" type="button" data-open="${x.id}" aria-haspopup="dialog" aria-labelledby="product-name-${x.id}" aria-describedby="product-price-${x.id}">
-      <span class="pim"><img loading="lazy" decoding="async" class="card" src="${IMG(x.img)}" alt=""></span>
+      <span class="pim${x.hover?' has-hover-photo':''}"><img loading="lazy" decoding="async" class="card" src="${IMG(x.img)}" alt="">${x.hover?`<img loading="lazy" decoding="async" class="card hover-photo" src="${IMG(x.hover)}" alt="" aria-hidden="true">`:''}</span>
       <span class="pinfo"><span class="pn" id="product-name-${x.id}">${catalogTitle(x)}</span><span class="pp" id="product-price-${x.id}">${x.p} BYN</span></span>
     </button></article>`).join('');
 }
