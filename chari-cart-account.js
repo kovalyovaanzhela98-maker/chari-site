@@ -4,6 +4,8 @@
  const form = q('emailForm');
  if (!form) return;
  const email = q('accountEmail'), code = q('ca-code'), submit = q('sendCode');
+ // Use the eight-digit code sent by CHARI's email provider.
+ code.maxLength = 8; code.pattern = '[0-9]{8}'; code.placeholder = '8 цифр';
  const message = q('accountMessage'), resend = q('ca-login-resend'), reset = q('ca-login-reset');
  const intro = q('ca-login-intro'), session = q('ca-account-session'), exit = q('ca-logout');
  const testLink = new URLSearchParams(location.search).get('account-test') === '1';
@@ -65,7 +67,7 @@
    accepted=Boolean(agree?.checked);address=email.value; await send();return;
   }
   if(stage!=='code')return;
-  if(!/^\d{6}$/.test(code.value)){code.setAttribute('aria-invalid','true');tell('Введи шесть цифр из письма');code.focus();return;}
+  if(!/^\d{8}$/.test(code.value)){code.setAttribute('aria-invalid','true');tell('Введи восемь цифр из письма');code.focus();return;}
   setBusy(true);
   try{const user=await call('verify',{email:address,code:code.value});code.value='';showSession(user.email);exit.focus();}
   catch(e){code.setAttribute('aria-invalid','true');tell(e instanceof SyntaxError || e instanceof TypeError?'Нет связи с кабинетом. Попробуй чуть позже':e.message);code.focus();}

@@ -34,7 +34,7 @@ export default async function handler(req,res) {
  if(action==='logout'){res.setHeader('Set-Cookie',cookie('',0));return send(res,200,{ok:true});}
  if((action==='send'||action==='verify')&&!safeEmail(email))return send(res,400,{error:'Проверь адрес почты'});
  if((action==='send'||action==='verify')&&!live&&!allowedPilot(email))return send(res,403,{error:'В тестовом режиме доступна только почта владельца'});
- if(action==='verify'&&(typeof code!=='string'||!/^\d{6}$/.test(code)))return send(res,400,{error:'Введи шесть цифр из письма'});
+ if(action==='verify'&&(typeof code!=='string'||!/^\d{8}$/.test(code)))return send(res,400,{error:'Введи восемь цифр из письма'});
  const upstream=async(path,body,access)=>{
   const headers={apikey:key,'Content-Type':'application/json'};
   if(access)headers.Authorization='Bearer '+access;

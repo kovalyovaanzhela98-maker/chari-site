@@ -1,7 +1,19 @@
-#hdr .favorites-link svg{width:24px;height:24px;overflow:visible}
-#hdr .favorites-link[aria-current="page"]{background:color-mix(in srgb,currentColor 10%,transparent)}
-#hdr .favorites-link use{stroke:currentColor;fill:none;stroke-width:27.33;stroke-linecap:round;stroke-linejoin:round}
-#hdr .favorites-link[aria-current="page"] use{fill:currentColor;stroke-width:27.33}
+/* Equal touch targets; the flower artwork fills more of its viewBox. */
+#hdr .hr a:is([href="#account"],[href="#apply"],[href="#favorites"]){
+ --header-action-size:44px;
+ display:inline-flex;align-items:center;justify-content:center;flex:none;
+ width:var(--header-action-size);min-width:var(--header-action-size);
+ height:44px;min-height:44px;padding:0;align-self:center;gap:0;
+}
+@media(max-width:980px){
+ #hdr .hr a:is([href="#account"],[href="#apply"],[href="#favorites"]){--header-action-size:42px}
+}
+@media(max-width:355px){
+ #hdr .hr a:is([href="#account"],[href="#apply"],[href="#favorites"]){--header-action-size:36px}
+}
+#hdr .hr .favorites-link svg{width:19.5px;height:19.5px;overflow:visible}
+#hdr .favorites-link use{stroke:currentColor;fill:none;stroke-width:33.64;stroke-linecap:round;stroke-linejoin:round}
+#hdr .favorites-link[aria-current="page"] use{fill:currentColor}
 #v-favorites[hidden]{display:none}
 .chari-favorites .apx{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "cart";padding-inline:var(--home-gutter-left) var(--home-gutter-right)}
 .favorites-title-link{white-space:nowrap}
@@ -29,7 +41,7 @@
 }
 @media(max-width:350px){
  #hdr .hr{gap:0}
- #hdr .hr :is(.account-link,.pillbtn.cartbtn,.iconbtn.burger){width:38px;min-width:38px}
+ #hdr .hr .iconbtn.burger{width:38px;min-width:38px}
  .chari-favorites .cl .favorite-row{grid-template-columns:50px minmax(0,1fr) 44px}
 }
 @media(prefers-reduced-motion:reduce){.chari-favorites .favorite-buy{transition:none}}
@@ -40,7 +52,7 @@
 }
 @media(max-width:355px){
  #hdr .hr{gap:0}
- #hdr .hr :is(.account-link,.pillbtn.cartbtn,.iconbtn.burger){width:36px;min-width:36px}
+ #hdr .hr .iconbtn.burger{width:36px;min-width:36px}
 }
 
 #hdr .hr a:is([href="#account"],[href="#apply"],[href="#favorites"])[aria-current="page"]::after{content:none}
