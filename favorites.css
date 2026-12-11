@@ -69,3 +69,6 @@
 #v-account label.ca-email-notice{display:grid;grid-template-columns:20px minmax(0,1fr);align-items:start;gap:10px;font-size:20px;line-height:1.26}
 #v-account label.ca-email-notice input[type=checkbox]{appearance:auto;width:20px;height:20px;min-height:0;margin:3px 0 0;padding:0;accent-color:#414a64}
 #v-account label.ca-email-notice a{text-decoration:underline;text-underline-offset:.14em;color:inherit}
+
+/* Keep the viewport width steady when switching between long and short store views. */
+html[data-store-page]{scrollbar-gutter:stable}
