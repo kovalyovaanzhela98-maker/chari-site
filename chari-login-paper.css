@@ -202,3 +202,30 @@
 #v-account .cab-address-actions{display:grid;grid-template-columns:104px;gap:6px;justify-content:end}
 #v-account .cab-address-actions .cab-ticket{width:100%;min-height:38px;padding:5px 10px;font-size:16px;background-size:51% 100%}
 @media(max-width:530px){#v-account .cab-address-card{grid-template-columns:minmax(0,1fr) auto;gap:8px 10px}}
+
+/* Cabinet controls: match selected menu items, reveal address actions on hover/focus. */
+#v-account .cab-filters{gap:4px 6px}
+#v-account .cab-filters .cab-filter{
+ padding:8px 11px 8px 12px;border:0;border-inline-start:2px solid transparent;text-decoration:none;
+}
+#v-account .cab-filters .cab-filter:hover{background:#ccc3d133;text-decoration:none}
+#v-account .cab-filters .cab-filter[aria-pressed=true]{background:#ccc3d159;border-inline-start-color:var(--cab-ink)}
+#v-account #cab-email-change .cab-form-actions{column-gap:clamp(25px,3vw,42px);row-gap:14px}
+#v-account .cab-address-choice{align-items:start}
+#v-account .cab-address-choice .cab-badge{grid-column:1/-1;margin:0 0 1px}
+#v-account .cab-address-choice input[type=radio]{align-self:start;margin-top:3px}
+@media (hover:hover) and (pointer:fine){
+ #v-account .cab-address-actions{opacity:0;pointer-events:none;transition:opacity .15s ease}
+ #v-account .cab-address-card:is(:hover,:focus-within) .cab-address-actions{opacity:1;pointer-events:auto}
+}
+@media(prefers-reduced-motion:reduce){#v-account .cab-address-actions{transition:none}}
+
+#v-account .cab-exit-dialog{
+ width:min(440px,calc(100% - 32px));max-width:none;box-sizing:border-box;padding:clamp(22px,4vw,36px);
+ border:0;border-radius:0;color:var(--cab-ink);background:#fff7e9;box-shadow:0 12px 40px #442d4b28;
+}
+#v-account .cab-exit-dialog::backdrop{background:#352d3b44;backdrop-filter:blur(4px)}
+#v-account .cab-exit-dialog h2{color:inherit;font:400 clamp(29px,4vw,39px)/1.07 'Santa Catarina',serif;margin:0 0 22px;text-wrap:balance}
+#v-account .cab-exit-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#v-account .cab-exit-actions .cab-ticket{width:100%;text-align:center}
+html[data-store-page]:has(.cab-exit-dialog[open]){overflow:hidden}

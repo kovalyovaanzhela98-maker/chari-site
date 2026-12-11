@@ -73,12 +73,16 @@
   catch(e){code.setAttribute('aria-invalid','true');tell(e instanceof SyntaxError || e instanceof TypeError?'Нет связи с кабинетом. Попробуй чуть позже':e.message);code.focus();}
   finally{setBusy(false);}
  });
- exit.addEventListener('click',async()=>{
+ exit.addEventListener('click',()=>{
+  if(stage==='session'&&!exit.disabled)dashboard.confirmLogout();
+ });
+ async function performLogout(){
+  if(stage!=='session'||exit.disabled)return;
   exit.disabled=true;
   try {const result=await call('logout');address='';showEmail(true);if(result.revoked===false)tell('Ты вышла или вышел в этом браузере. Сервер не подтвердил завершение сеанса');}
   catch{const s=q('ca-session-message');s.textContent='Не удалось выйти. Попробуй ещё раз';s.hidden=false;}
   finally{exit.disabled=false;}
- });
+ }
  function addNotice(){
   if(notice)return;
   notice=document.createElement('label');
@@ -178,7 +182,16 @@
       <div class="cab-form-actions"><button type="submit" class="cab-add" data-ticket="ink">Сохранить</button><button type="button" class="cab-link cab-cancel">Отменить</button></div>
      </form>
     </section>
-   </div>`;
+   </div>
+   <dialog id="cab-exit-dialog" class="cab-exit-dialog" aria-labelledby="cab-exit-title">
+    <form method="dialog">
+     <h2 id="cab-exit-title">Вы уверены, что хотите выйти?</h2>
+     <div class="cab-exit-actions">
+      <button type="submit" class="cab-ticket cab-ticket-muted" value="yes">Да</button>
+      <button type="submit" class="cab-ticket" value="no" autofocus>Нет</button>
+     </div>
+    </form>
+   </dialog>`;
   root.querySelector('[data-cab-email]').append(currentEmail);
   root.querySelector('[data-cab-logout]').append(exit);
   root.querySelector('[data-cab-session-status]').append(status);
@@ -186,6 +199,10 @@
   session.append(root);
   const el=k=>root.querySelector(k), list=el('.cab-address-list'), info=el('.cab-addresses > .cab-message'), reload=el('.cab-reload'),
     add=el('.cab-addresses > .cab-add'), addressForm=el('#cab-address-form'), field=addressForm.elements, orderList=el('.cab-order-list');
+  const exitDialog=el('#cab-exit-dialog'), stay=exitDialog.querySelector('[value=no]');
+  exitDialog.addEventListener('cancel',e=>{e.preventDefault();exitDialog.close('no');});
+  exitDialog.addEventListener('close',()=>{if(exitDialog.returnValue==='yes')void performLogout();});
+
   const emptyOrders={all:'Заказов пока нет',current:'Текущих заказов пока нет',transit:'Заказов в пути пока нет',past:'Прошлых заказов пока нет',cancelled:'Отменённых заказов пока нет'};
   const orderLabels={current:'Собираем',transit:'В пути',past:'Доставлен',cancelled:'Отменён'};
   const dateFormat=new Intl.DateTimeFormat('ru-BY',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Minsk'});
@@ -203,7 +220,6 @@
     }
    }else if(!orders.length){
     orderList.append(node('p','cab-empty-title',emptyOrders[activeFilter]));
-    if(activeFilter==='all')orderList.append(node('p','cab-hint','Здесь будут видны заказы, оформленные на сайте'));
    }else for(const o of orders){
     const row=node('article','cab-order-row'), details=node('div','cab-order-details'), header=node('p','cab-order-heading'), summary=node('div','cab-order-summary');
     header.append(node('strong','',o.title));
@@ -348,7 +364,7 @@
     ctrl.type='radio';ctrl.name='cab-main-address';ctrl.checked=a.id===snapshot.primary_id;
     card.classList.toggle('is-primary',ctrl.checked);
     ctrl.addEventListener('change',()=>{if(ctrl.checked)void save(snapshot.addresses,a.id,'Основной адрес изменён',a.id);});
-    if(ctrl.checked)copy.append(node('span','cab-badge','Основной'));
+    if(ctrl.checked)choice.append(node('span','cab-badge','Основной'));
     copy.append(node('strong','',a.label),node('span','',a.city+', '+a.address),
      node('span','cab-label',a.method==='belpost'?'Белпочта':'Европочта'));
     choice.append(ctrl,copy);card.append(choice);
@@ -438,12 +454,18 @@
    if(url.href!==location.href)history.pushState(null,'',url);
    showTab(true);
   });
-  const syncTab=()=>{if(!session.hidden&&location.hash==='#account')showTab();};
+  const syncTab=()=>{if(!session.hidden&&location.hash==='#account')showTab();else if(exitDialog.open)exitDialog.close('no');};
   window.addEventListener('popstate',syncTab);
   window.addEventListener('hashchange',syncTab);
   return {
    open(){view.classList.add('cab-signed-in');showTab();},
+   confirmLogout(){
+    if(exitDialog.open)return;
+    if(typeof exitDialog.showModal!=='function'){if(window.confirm('Вы уверены, что хотите выйти?'))void performLogout();return;}
+    exitDialog.returnValue='no';exitDialog.showModal();stay.focus();
+   },
    close(){
+    if(exitDialog.open)exitDialog.close('no');
     version++;tab='';ordersOpened=addressesOpened=false;controller?.abort();orderController?.abort();mailChangeController?.abort();mailBusy=false;mailPending=null;mailSubmit.disabled=mailCheck.disabled=mailEdit.disabled=false;mailCheck.hidden=true;showMailForm(false,false);mailMessage();snapshot=null;orderRows=[];activeFilter='all';orderSort=null;dateChosen=false;showDateLabel();setDateOpen(false,false);
     for(const b of root.querySelectorAll('[data-filter]'))b.setAttribute('aria-pressed',String(b.dataset.filter==='all'));
     list.replaceChildren();orderList.replaceChildren();currentEmail.textContent='';reload.hidden=true;
