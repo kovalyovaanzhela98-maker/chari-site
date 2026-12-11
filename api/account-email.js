@@ -28,7 +28,7 @@ export default async function handler(req,res) {
   return send(res,503,{error:'Вход пока не подключён'});
  }
  if(!live && !preview && !privateLive)return send(res,503,{error:'Вход пока не подключён'});
- const {action,email:input,code}=req.body||{};
+ const {action,email:input,code,notice}=req.body||{};
  const email=typeof input==='string'?input.trim().toLowerCase():'';
  const token=String(req.headers.cookie||'').split(';').map(s=>s.trim()).find(s=>s.startsWith(COOKIE+'='))?.slice(COOKIE.length+1);
  if(action==='logout'){res.setHeader('Set-Cookie',cookie('',0));return send(res,200,{ok:true});}
@@ -42,13 +42,15 @@ export default async function handler(req,res) {
  };
  try {
   if(action==='session'){
-   if(!token || !/^[\w.\-]{20,3000}$/.test(token))return send(res,200,{email:null});
+   if(!token || !/^[\w.\-]{20,3000}$/.test(token))return send(res,200,{email:null,publicLogin:live});
    const r=await upstream('user',null,token);
-   if(!r.ok){res.setHeader('Set-Cookie',cookie('',0));return send(res,200,{email:null});}
-   const data=await r.json();return send(res,200,{email:safeEmail(data.email)&&(live||allowedPilot(data.email))?data.email:null});
+   if(!r.ok){res.setHeader('Set-Cookie',cookie('',0));return send(res,200,{email:null,publicLogin:live});}
+   const data=await r.json();return send(res,200,{email:safeEmail(data.email)&&(live||allowedPilot(data.email))?data.email:null,publicLogin:live});
   }
   if(action==='send'){
-   let payload={email,create_user:live}; // The pilot is limited to the already created test account.
+   if(live && notice!=='chari-account-v1')return send(res,400,{error:'Перед запросом кода прочитай условия использования почты'});
+   const payload={email,create_user:live};
+   if(live)payload.data={account_notice:'chari-account-v1'}; // The pilot is limited to the already created test account.
    const r=await upstream('otp',payload);
    if(r.status===429)return send(res,429,{error:'Слишком много запросов. Подожди немного и попробуй снова'});
    if(!r.ok)return send(res,502,{error:'Письмо пока не удалось отправить. Попробуй позже'});

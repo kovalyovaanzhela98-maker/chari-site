@@ -7,6 +7,7 @@
  const message = q('accountMessage'), resend = q('ca-login-resend'), reset = q('ca-login-reset');
  const intro = q('ca-login-intro'), session = q('ca-account-session'), exit = q('ca-logout');
  const testLink = new URLSearchParams(location.search).get('account-test') === '1';
+ let publicLogin=false, accepted=false, notice, agree;
  let address = '', stage = 'email', busy = false, retryAt = 0, timer;
  function tell(value) { message.textContent = value; message.hidden = !value; }
  function setBusy(value) { busy = value; submit.disabled = value; reset.disabled = value; tick(); }
@@ -21,7 +22,7 @@
   q('ca-login-identity').hidden = false; email.disabled = false;
   email.removeAttribute('aria-invalid'); email.value = address;
   q('ca-login-code').hidden = q('ca-code-actions').hidden = true; code.disabled = true; code.value = '';
-  submit.textContent = 'Получить код'; tell('');
+  submit.textContent = 'Получить код'; if(notice)notice.hidden=false; if(agree)agree.checked=false;accepted=false;tell('');
   if (focus) email.focus();
  }
  function showSession(value) {
@@ -40,9 +41,9 @@
  async function send() {
   setBusy(true); tell('');
   try {
-   await call('send', {email:address});
+   await call('send', {email:address, ...(accepted?{notice:'chari-account-v1'}:{})});
    stage = 'code'; retryAt = Date.now()+60000; clearInterval(timer); timer = setInterval(tick, 1000);
-   q('ca-login-identity').hidden = true; email.disabled = true;
+   q('ca-login-identity').hidden = true; email.disabled = true; if(notice)notice.hidden=true;
    q('ca-login-code').hidden = q('ca-code-actions').hidden = false;
    code.disabled = false; code.value = ''; code.removeAttribute('aria-invalid');
    submit.textContent = 'Войти'; tell(`Код отправлен на ${address}. Если письма нет, проверь «Спам»`); code.focus();
@@ -60,7 +61,8 @@
    if(!email.validity.valid || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)){
     email.setAttribute('aria-invalid','true');tell('Проверь адрес почты');email.focus();return;
    }
-   address=email.value; await send();return;
+   if(publicLogin&&!agree?.checked){tell('Подтверди, что согласна или согласен использовать почту для входа');agree?.focus();return;}
+   accepted=Boolean(agree?.checked);address=email.value; await send();return;
   }
   if(stage!=='code')return;
   if(!/^\d{6}$/.test(code.value)){code.setAttribute('aria-invalid','true');tell('Введи шесть цифр из письма');code.focus();return;}
@@ -75,6 +77,17 @@
   catch{const s=q('ca-session-message');s.textContent='Не удалось выйти. Попробуй ещё раз';s.hidden=false;}
   finally{exit.disabled=false;}
  });
+ function addNotice(){
+  if(notice)return;
+  notice=document.createElement('label');
+  notice.className='ca-email-notice';
+  agree=document.createElement('input');agree.type='checkbox';
+  const copy=document.createElement('span'),more=document.createElement('a');
+  more.href='/policy/#account-data';more.target='_blank';more.rel='noopener';
+  more.textContent='Как обрабатываются данные';
+  copy.append('Согласен на использование почты для аккаунта и отправки кода. ',more);
+  notice.append(agree,copy);form.insertBefore(notice,submit);
+ }
  async function loadSession() {
   if(location.hash!=='#account'||stage!=='email'||busy)return;
   const notice=q('ca-opening-note');
@@ -82,9 +95,11 @@
    const u=await call('session');
    if(location.hash!=='#account'||stage!=='email'||busy)return;
    notice.hidden=true;
+   publicLogin=u.publicLogin===true;
+   if(publicLogin)addNotice();
    if(u.email)showSession(u.email);
    else {
-    if(testLink)intro.textContent='Тестовый вход для владельца CHARI. Введи почту, чтобы получить код';
+    if(testLink&&!publicLogin)intro.textContent='Тестовый вход для владельца CHARI. Введи почту, чтобы получить код';
     form.hidden=false;
    }
   }catch{
