@@ -501,7 +501,7 @@ body,button,input,select,textarea{font-family:var(--f)}
 /* Selected layout: rectangle, rounded scallops, then a soft-bottom wave. */
 #catalog #sgrid .catalog-card[data-cut="scalloped"] .catalog-tile{clip-path:url(#catalog-bubbled-edge)}
 #catalog #sgrid .catalog-card[data-cut="scalloped"]:has(.catalog-tile:focus-visible){outline:2px solid #6b403b;outline-offset:2px}
-#catalog #sgrid .catalog-card[data-cut="wave"] .catalog-tile{border-radius:0 0 50px 50px;overflow:hidden}
+#catalog #sgrid .catalog-card[data-cut="wave"] .catalog-tile{border-radius:0 0 24px 24px;overflow:hidden}
 #catalog #sgrid .catalog-card[data-cut="wave"] .pim{clip-path:url(#catalog-top-wave)}
 
 /* Lift the artwork without cropping it or tracking the pointer. */

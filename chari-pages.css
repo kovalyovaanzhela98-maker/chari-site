@@ -13,7 +13,7 @@ html[data-store-page="catalog"] #catalog #sgrid.sgrid .catalog-card .pinfo{min-h
 @media(max-width:720px){
  html[data-store-page="catalog"] #catalog #sgrid.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
  html[data-store-page="catalog"] #catalog #sgrid.sgrid .catalog-card .pinfo{padding-inline:13px;min-height:78px}
- html[data-store-page="catalog"] #catalog #sgrid .catalog-card[data-cut="wave"] .catalog-tile{border-bottom-left-radius:30px;border-bottom-right-radius:30px}
+ html[data-store-page="catalog"] #catalog #sgrid .catalog-card[data-cut="wave"] .catalog-tile{border-bottom-left-radius:12px;border-bottom-right-radius:12px}
 }
 .ship-page{padding:calc(var(--field-nav,72px) + clamp(24px,4vw,54px)) 0 clamp(56px,8vw,113px);color:#32243b;background-color:#f7f0e5;background-image:linear-gradient(#6B403B0a 1px,transparent 1px),linear-gradient(90deg,#6B403B0a 1px,transparent 1px);background-size:38px 38px;font:400 20px/1.35 "TT2020 Style E",monospace}
 .ship-page .ship-wrap{max-width:1600px;margin:0 auto;padding-inline:max(var(--field-inset,22px),env(safe-area-inset-left))}
