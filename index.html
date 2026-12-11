@@ -1103,7 +1103,7 @@ if(entrySections.has(location.hash)) history.replaceState(history.state,'',locat
 @font-face{font-family:ChariCookie;src:url('/fonts/tt2020-style-e.woff2') format('woff2');font-display:swap}
 html:has(.chari-cookie-dialog[open]){overflow:hidden}
 .chari-cookie-dialog{--cookie-gap:max(calc((100vw - 1600px)/2 + var(--field-inset,24px)),var(--field-inset,24px),env(safe-area-inset-right,0px),env(safe-area-inset-bottom,0px));position:fixed;inset:auto var(--cookie-gap) var(--cookie-gap) auto;margin:0;padding:0;border:0;width:min(var(--cookie-width,420px),calc(100% - 2*var(--cookie-gap)));max-width:none;max-height:calc(100% - 2*var(--cookie-gap));overscroll-behavior:contain;background:#fff9ee;color:#35293b;box-shadow:0 6px 24px #33223236;font:24px/1.2 ChariCookie,monospace}
-@media(min-width:1024px){.chari-cookie-dialog{--cookie-width:536px}}
+@media(min-width:1024px){.chari-cookie-dialog{--cookie-width:780px}.chari-cookie-paper p{text-wrap:balance}}
 .chari-cookie-paper:focus{outline:none}
 .chari-cookie-dialog::backdrop{background:#3733454d;backdrop-filter:blur(8px)}
 .chari-cookie-paper{width:100%;padding:24px}
