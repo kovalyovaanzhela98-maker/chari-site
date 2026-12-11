@@ -1081,7 +1081,7 @@ footer{background:var(--blue);color:#fff}
 </style>
 <link rel="stylesheet" href="/field-hero.css?v=postcard-variants-1">
 <link rel="stylesheet" href="/chari-pages.css?v=card-edges-20261211">
-<link rel="stylesheet" href="/chari-cart-account.css?v=chari-layout-20261211">
+<link rel="stylesheet" href="/chari-cart-account.css?v=chari-email-otp-v1">
 <script id="chari-entry-position">
 const STORE_PAGE=document.documentElement.dataset.storePage;
 if ('scrollRestoration' in history) history.scrollRestoration='manual';
@@ -1225,26 +1225,29 @@ html:has(.chari-cookie-dialog[open]){overflow:hidden}
   <div class="ca-login-flower" aria-hidden="true">✿</div>
   <p class="ca-kicker">CHARI MAIL CLUB</p>
   <h1 id="ca-title">Личный кабинет</h1>
-  <p class="ca-login-intro">Здесь будут твои заказы и выпуски.</p>
+  <p class="ca-login-intro" id="ca-login-intro">Войди или зарегистрируйся по почте. Пароль не нужен</p>
   <form id="emailForm" class="ca-login-form" novalidate>
-   <fieldset class="ca-method"><legend class="ca-sr">Способ входа</legend>
-    <label><input type="radio" name="ca-method" value="email" checked><span>Почта</span></label>
-    <label><input type="radio" name="ca-method" value="phone"><span>Телефон</span></label>
-   </fieldset>
    <div id="ca-login-identity">
-    <label for="accountEmail" id="ca-login-label">Электронная почта</label>
-    <input id="accountEmail" type="email" inputmode="email" maxlength="80" placeholder="name@example.com" autocomplete="off" spellcheck="false" aria-describedby="accountMessage ca-demo">
+    <label for="accountEmail">Электронная почта</label>
+    <input id="accountEmail" name="email" type="email" inputmode="email" maxlength="254" placeholder="name@example.com" autocomplete="email" autocapitalize="off" spellcheck="false" aria-describedby="accountMessage" required>
    </div>
    <div id="ca-login-code" hidden>
-    <label for="ca-code">Демо-код</label>
-    <input id="ca-code" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="off" aria-describedby="accountMessage ca-demo" disabled>
+    <label for="ca-code">Код из письма</label>
+    <input id="ca-code" name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="6 цифр" autocomplete="one-time-code" aria-describedby="accountMessage" disabled>
    </div>
    <button type="submit" class="ca-primary" data-ticket="plum" id="sendCode">Получить код</button>
-   <button type="button" class="ca-plain" data-ticket="quiet" id="ca-login-reset" hidden>Изменить способ входа</button>
+   <div class="ca-login-actions" id="ca-code-actions" hidden>
+    <button type="button" class="ca-plain" id="ca-login-reset">Изменить почту</button>
+    <button type="button" class="ca-plain" id="ca-login-resend" disabled>Отправить ещё раз</button>
+   </div>
    <p id="accountMessage" class="ca-login-message" role="status" hidden></p>
   </form>
-  <p id="ca-demo" class="ca-demo">Тестовый вход. Используй вымышленные данные: письма и SMS не отправляются.</p>
-  <a class="ca-plain" data-ticket="quiet" href="#apply">Продолжить без входа</a>
+  <div id="ca-account-session" hidden>
+    <p class="ca-login-intro" id="ca-account-email"></p>
+    <button type="button" class="ca-plain" id="ca-logout">Выйти</button>
+    <p id="ca-session-message" class="ca-login-intro" role="status" hidden></p>
+  </div>
+  <a id="ca-continue" class="ca-plain" href="/catalog/">Продолжить без входа</a>
  </div>
 </section>
 <div id="v-home">
@@ -1756,5 +1759,5 @@ upd(); route();
 </script>
 <script src="/customer.js?v=chari-layout-20261211"></script>
 <script src="/currency-picker.js"></script>
-<script src="/chari-cart-account.js?v=chari-layout-20261211"></script>
+<script src="/chari-cart-account.js?v=chari-email-otp-v1"></script>
 </body></html>

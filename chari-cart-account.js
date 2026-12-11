@@ -1,45 +1,83 @@
 (() => {
  'use strict';
- const form = document.getElementById('emailForm');
- if (!form) return;
  const q = id => document.getElementById(id);
- const choice = [...form.querySelectorAll('input[name="ca-method"]')];
- const identity = q('accountEmail'), code = q('ca-code'), button = q('sendCode');
- const message = q('accountMessage'), reset = q('ca-login-reset');
- let stage = 'identity';
- function tell(text) { message.textContent = text; message.hidden = !text; }
- function mode() { return choice.find(el => el.checked)?.value || 'email'; }
- function showIdentity(focus = false) {
-  stage = 'identity';
-  choice.forEach(el => {el.disabled = false});
-  const phone = mode() === 'phone';
-  identity.disabled = false; identity.value = ''; identity.type = phone ? 'tel' : 'email';
-  identity.inputMode = phone ? 'tel' : 'email'; identity.placeholder = phone ? '+375 (__) ___-__-__' : 'name@example.com';
-  identity.removeAttribute('aria-invalid');
-  q('ca-login-label').textContent = phone ? 'Номер телефона' : 'Электронная почта';
-  q('ca-login-identity').hidden = false; q('ca-login-code').hidden = true; code.disabled = true; code.value = '';
-  button.hidden = false; button.textContent = 'Получить код'; reset.hidden = true; tell('');
-  if (focus) identity.focus();
+ const form = q('emailForm');
+ if (!form) return;
+ const email = q('accountEmail'), code = q('ca-code'), submit = q('sendCode');
+ const message = q('accountMessage'), resend = q('ca-login-resend'), reset = q('ca-login-reset');
+ const intro = q('ca-login-intro'), session = q('ca-account-session'), exit = q('ca-logout');
+ let address = '', stage = 'email', busy = false, retryAt = 0, timer;
+ function tell(value) { message.textContent = value; message.hidden = !value; }
+ function setBusy(value) { busy = value; submit.disabled = value; reset.disabled = value; tick(); }
+ function tick() {
+  const wait = Math.max(0, Math.ceil((retryAt - Date.now()) / 1000));
+  resend.disabled = busy || wait > 0;
+  resend.textContent = wait ? `Повтор через ${wait} с` : 'Отправить ещё раз';
  }
- choice.forEach(el => el.addEventListener('change', () => showIdentity()));
- reset.addEventListener('click', () => showIdentity(true));
- form.addEventListener('submit', event => {
-  event.preventDefault();
-  if (stage === 'identity') {
-   const value = identity.value.trim();
-   const isPhone = mode() === 'phone';
-   const valid = isPhone ? /^\+?[\d\s()-]+$/.test(value) && /^\d{7,15}$/.test(value.replace(/\D/g,'')) : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-   if (!valid) { identity.setAttribute('aria-invalid', 'true'); tell(isPhone ? 'Проверь номер телефона.' : 'Проверь адрес почты.'); identity.focus(); return; }
-   identity.value = ''; identity.disabled = true; q('ca-login-identity').hidden = true;
-   stage = 'code'; choice.forEach(el => {el.disabled = true});
-   q('ca-login-code').hidden = false; code.disabled = false; code.removeAttribute('aria-invalid'); reset.hidden = false;
-   button.textContent = 'Войти'; tell('Для примера введи 000000. Настоящий код не отправлен.'); code.focus();
-  } else if (stage === 'code') {
-   if (code.value.trim() !== '000000') { code.setAttribute('aria-invalid','true'); tell('Для тестового входа используй код 000000.'); code.focus(); return; }
-   code.value = ''; code.disabled = true; q('ca-login-code').hidden = true;
-   stage = 'demo'; button.hidden = true; tell('Демо-вход пройден. Настоящий кабинет пока не подключён.');
-   reset.focus();
+ function showEmail(focus = false) {
+  stage = 'email'; clearInterval(timer); form.hidden = false; session.hidden = true;
+  intro.hidden = false; q('ca-continue').textContent = 'Продолжить без входа';
+  q('ca-login-identity').hidden = false; email.disabled = false;
+  email.removeAttribute('aria-invalid'); email.value = address;
+  q('ca-login-code').hidden = q('ca-code-actions').hidden = true; code.disabled = true; code.value = '';
+  submit.textContent = 'Получить код'; tell('');
+  if (focus) email.focus();
+ }
+ function showSession(value) {
+  stage = 'session'; clearInterval(timer); form.hidden = intro.hidden = true; session.hidden = false;
+  q('ca-account-email').textContent = value; q('ca-session-message').hidden = true;
+  q('ca-continue').textContent = 'Перейти в каталог';
+ }
+ async function call(action, input = {}) {
+  const res = await fetch('/api/account-email', {
+   method: 'POST', credentials: 'same-origin', cache: 'no-store', headers: {'Content-Type': 'application/json'},
+   body: JSON.stringify({action,...input})
+  });
+  const result = await res.json();
+  if (!res.ok) throw new Error(result.error || 'Не получилось, попробуй ещё раз');
+  return result;
+ }
+ async function send() {
+  setBusy(true); tell('');
+  try {
+   await call('send', {email:address});
+   stage = 'code'; retryAt = Date.now()+60000; clearInterval(timer); timer = setInterval(tick, 1000);
+   q('ca-login-identity').hidden = true; email.disabled = true;
+   q('ca-login-code').hidden = q('ca-code-actions').hidden = false;
+   code.disabled = false; code.value = ''; code.removeAttribute('aria-invalid');
+   submit.textContent = 'Войти'; tell(`Код отправлен на ${address}. Если письма нет, проверь «Спам»`); code.focus();
+  } catch(e) {tell(e instanceof SyntaxError || e instanceof TypeError ? 'Нет связи с кабинетом. Попробуй чуть позже' : e.message);}
+  finally {setBusy(false);}
+ }
+ reset.addEventListener('click', () => showEmail(true));
+ resend.addEventListener('click', () => {if (!busy && Date.now() >= retryAt) void send();});
+ email.addEventListener('input', () => email.removeAttribute('aria-invalid'));
+ code.addEventListener('input', () => {code.value=code.value.replace(/\D/g,'');code.removeAttribute('aria-invalid');});
+ form.addEventListener('submit', async event => {
+  event.preventDefault(); if(busy)return;
+  if(stage==='email'){
+   email.value=email.value.trim();
+   if(!email.validity.valid || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)){
+    email.setAttribute('aria-invalid','true');tell('Проверь адрес почты');email.focus();return;
+   }
+   address=email.value; await send();return;
   }
+  if(stage!=='code')return;
+  if(!/^\d{6}$/.test(code.value)){code.setAttribute('aria-invalid','true');tell('Введи шесть цифр из письма');code.focus();return;}
+  setBusy(true);
+  try{const user=await call('verify',{email:address,code:code.value});code.value='';showSession(user.email);exit.focus();}
+  catch(e){code.setAttribute('aria-invalid','true');tell(e instanceof SyntaxError || e instanceof TypeError?'Нет связи с кабинетом. Попробуй чуть позже':e.message);code.focus();}
+  finally{setBusy(false);}
  });
- window.addEventListener('hashchange', () => {if (location.hash !== '#account') showIdentity()});
+ exit.addEventListener('click',async()=>{
+  exit.disabled=true;
+  try {await call('logout');address='';showEmail(true);}
+  catch{const s=q('ca-session-message');s.textContent='Не удалось выйти. Попробуй ещё раз';s.hidden=false;}
+  finally{exit.disabled=false;}
+ });
+ async function loadSession() {
+  if(location.hash!=='#account'||stage!=='email'||busy)return;
+  try{const u=await call('session');if(u.email&&location.hash==='#account'&&stage==='email'&&!busy)showSession(u.email);}catch{}
+ }
+ window.addEventListener('hashchange',loadSession); void loadSession();
 })();

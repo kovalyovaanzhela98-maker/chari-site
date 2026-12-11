@@ -61,3 +61,13 @@
 .ca-cart-page .seg input:focus-visible+span,.ca-cart-page .dd-btn:focus-visible,.ca-cart-page .apx-tg:focus-within{box-shadow:0 0 0 3px #d8c6df;border-color:#6d5775}
 .ca-cart-page .apx-form .hint{color:#6b514d}
 @media(max-width:520px){.ca-cart-page .apx-form .seg{grid-template-columns:1fr}}
+
+/* Cabinet passwordless flow */
+.ca-login-card .ca-login-intro { max-width:32ch; text-wrap:pretty }
+.ca-login-card .ca-login-message { overflow-wrap:anywhere }
+.ca-login-card #ca-code { letter-spacing:.12em }
+.ca-login-actions { display:flex; flex-wrap:wrap; gap:4px 16px; justify-content:space-between }
+.ca-login-card .ca-plain { min-height:44px }
+.ca-login-card .ca-plain:disabled { opacity:.58; cursor:default; text-decoration:none }
+.ca-login-card .ca-primary:disabled { opacity:.7; cursor:wait }
+.ca-login-card #ca-continue { margin-top:17px }
