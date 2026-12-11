@@ -229,3 +229,5 @@
 #v-account .cab-exit-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 #v-account .cab-exit-actions .cab-ticket{width:100%;text-align:center}
 html[data-store-page]:has(.cab-exit-dialog[open]){overflow:hidden}
+
+#v-account #ca-login-code .ca-email-notice{margin-block-start:14px}
