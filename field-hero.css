@@ -876,3 +876,6 @@ footer .fwrap{
 @media (hover:hover) and (pointer:fine){
  #catalog #sgrid.sgrid .catalog-card .catalog-tile:hover .pim.has-hover-photo img:not(.hover-photo){transform:none}
 }
+
+/* Only the product dialog frame has square corners. */
+.product-dialog .product-panel{border-radius:0}
