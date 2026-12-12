@@ -183,7 +183,7 @@
      <p class="cab-message" role="status" hidden></p>
      <button type="button" class="cab-link cab-reload" hidden>Обновить список</button>
      <div class="cab-address-list" role="radiogroup" aria-label="Основной адрес доставки"></div>
-     <button type="button" class="cab-add" data-ticket="ink" aria-expanded="false" aria-controls="cab-address-form">Добавить адрес</button>
+     <button type="button" class="cab-ticket cab-address-add" aria-expanded="false" aria-controls="cab-address-form" hidden>Добавить адрес</button>
      <form id="cab-address-form" class="cab-address-form" hidden>
       <div><label for="cab-label">Как назвать адрес?</label><input id="cab-label" name="label" placeholder="Например, «Мой» или «Подруги»" maxlength="48" autocomplete="off" required></div>
       <div><label for="cab-method">Способ доставки</label><select id="cab-method" name="method"><option value="belpost">Белпочта</option><option value="europost">Европочта</option></select></div>
@@ -210,7 +210,7 @@
   exit.classList.remove('ca-plain');exit.classList.add('cab-ticket');
   session.append(root);
   const el=k=>root.querySelector(k), list=el('.cab-address-list'), info=el('.cab-addresses > .cab-message'), reload=el('.cab-reload'),
-    add=el('.cab-addresses > .cab-add'), addressForm=el('#cab-address-form'), field=addressForm.elements, orderList=el('.cab-order-list');
+    add=el('.cab-address-add'), addressForm=el('#cab-address-form'), field=addressForm.elements, orderList=el('.cab-order-list');
   const exitDialog=el('#cab-exit-dialog'), stay=exitDialog.querySelector('[value=no]');
   exitDialog.addEventListener('cancel',e=>{e.preventDefault();exitDialog.close('no');});
   exitDialog.addEventListener('close',()=>{if(exitDialog.returnValue==='yes')void performLogout();});
@@ -349,12 +349,13 @@
    working=value; list.setAttribute('aria-busy',String(value));
    for(const button of list.querySelectorAll('button,input'))button.disabled=value;
    add.disabled=value||!snapshot||snapshot.addresses.length>=12;
+   add.hidden=value||!snapshot||!addressForm.hidden;
    reload.disabled=value;
    addressForm.querySelector('button[type=submit]').disabled=value;
   }
   function editor(open,current=null,returnFocus=true){
    editing=current?.id||null;
-   addressForm.hidden=!open;add.setAttribute('aria-expanded',String(open));add.hidden=open;
+   addressForm.hidden=!open;add.setAttribute('aria-expanded',String(open));add.hidden=open||working||!snapshot;
    addressForm.reset(); field.label.value=current?.label||'';field.method.value=current?.method||'belpost';
    field.city.value=current?.city||'';field.address.value=current?.address||'';
    field.make_primary.checked=!snapshot?.addresses.length||snapshot.primary_id===current?.id;

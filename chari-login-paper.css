@@ -267,3 +267,10 @@ html[data-store-page]:has(.cab-exit-dialog[open]){overflow:hidden}
 @media(min-width:681px){#v-account .cab-email-row{margin-block-start:-1px}}
 @media(max-width:680px){#v-account .cab-email-row .cab-label{min-height:32px}}
 @media(max-width:440px){#v-account .cab-email-row{grid-template-columns:minmax(0,1fr) minmax(0,auto)}#v-account .cab-email-row .cab-email-edit{max-width:128px;white-space:normal}}
+
+/* Add-address pairs with the exit ticket without competing for attention. */
+#v-account .cab{container-type:inline-size}
+#v-account .cab-address-add{box-sizing:border-box;inline-size:100%;min-block-size:48px;block-size:48px;padding:2px 8px;color:var(--cab-ink);text-align:center;text-wrap:balance;line-height:1.05;background:radial-gradient(circle at 0 50%,transparent 7.5px,#e6dce7 8px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 7.5px,#e6dce7 8px) right/51% 100% no-repeat}
+#v-account .cab-address-add[hidden]{display:none}
+#v-account .cab-sidebar-exit .cab-ticket{box-sizing:border-box;block-size:48px}
+@media(min-width:681px){#v-account .cab-address-add{inline-size:calc(clamp(184px,22cqw,265px) - clamp(14px,2.4vw,34px) - 1px)}}
