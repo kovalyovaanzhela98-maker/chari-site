@@ -8,12 +8,17 @@
   try {
    const saved=JSON.parse(localStorage.getItem('chari-cart2')||'[]');
    if (!Array.isArray(saved)) return [];
-   return [...new Set(saved)].map(key=>ALL.find(item=>item.id===key)).filter(Boolean);
+   const excluded=CHARI_CART_SELECTION.read();
+   return [...new Set(saved)].filter(key=>!excluded.has(key)).map(key=>ALL.find(item=>item.id===key)).filter(Boolean);
   } catch { return []; }
  }
  function total(){return items.reduce((sum,item)=>sum+item.p,0)}
  function sync(){
-  items=cartItems();
+  const next=cartItems();
+  if(items.map(x=>x.id).join()!==next.map(x=>x.id).join()){
+   done=false;finish.hidden=true;result.textContent='';result.removeAttribute('data-result');
+  }
+  items=next;
   id('empty').hidden=!!items.length;
   id('checkout-grid').hidden=!items.length;
   pay.disabled=busy||done||!items.length;
@@ -32,7 +37,7 @@
  }
  form.addEventListener('change',carrier);
  for(const field of [recipient,city,address]) field.addEventListener('input',()=>field.setCustomValidity(''));
- addEventListener('storage',e=>{if(e.key==='chari-cart2'||e.key===null)sync()});
+ addEventListener('storage',e=>{if(e.key==='chari-cart2'||e.key===CHARI_CART_SELECTION.key||e.key===null)sync()});
  addEventListener('pageshow',sync);
  form.addEventListener('submit',async e=>{
   e.preventDefault();
@@ -46,6 +51,7 @@
   result.dataset.result='';
   result.textContent='';
   await new Promise(resolve=>setTimeout(resolve,350));
+  if(submitted.join()!==cartItems().map(x=>x.id).join()){busy=false;sync();return;}
   const ok=Math.random()<.85;
   done=ok;
   result.dataset.result=ok?'success':'declined';

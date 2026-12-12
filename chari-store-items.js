@@ -24,3 +24,31 @@ function catalogTitle(x){
   if(x.kind==='стикер')return `Стикер, «${x.n}»`;
   return {k4:'Стикерпак №01',k5:'Постер А5, «Диджитал детокс»',k6:'Карточка, «Судоку»',k7:'Карточка-челлендж, «21 день»'}[x.id]||x.n;
 }
+
+// Cart choices are separate from membership: unchecked products stay in the cart.
+const CHARI_CART_SELECTION=(()=>{
+ const key='chari-cart-excluded-v1';
+ let memory=new Set();
+ function read(){
+  try{
+   const stored=JSON.parse(localStorage.getItem(key)||'[]');
+   if(Array.isArray(stored)) memory=new Set(stored.filter(id=>typeof id==='string'));
+  }catch{}
+  return new Set(memory);
+ }
+ function save(ids){
+  memory=new Set(ids);
+  try{localStorage.setItem(key,JSON.stringify([...memory]));}catch{}
+ }
+ function retain(cart){
+  const before=read(), kept=new Set([...before].filter(id=>cart.includes(id)));
+  if(before.size!==kept.size)save(kept);
+  return kept;
+ }
+ function set(id,checked){
+  const next=read();
+  if(checked)next.delete(id);else next.add(id);
+  save(next);
+ }
+ return {key,read,retain,set};
+})();

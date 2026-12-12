@@ -183,3 +183,21 @@ body:has(#v-favorites:not([hidden]))>footer{flex:none}
  .ca-cart-page .ca-cart-head{grid-template-columns:minmax(0,1fr)}
  .ca-cart-page .ca-cart-head>a[data-ticket]{grid-column:1;grid-row:auto;justify-self:start;margin-top:3px}
 }
+
+/* Product selection at the top-left, kept out of the card's layout. */
+#cartList .bag-cart-item{position:relative}
+#cartList .bag-check-target{
+ position:absolute;z-index:1;inset-block-start:5px;inset-inline-start:5px;
+ display:grid;place-items:center;inline-size:42px;block-size:42px;cursor:pointer
+}
+#cartList .bag-check-target input{
+ inline-size:21px;block-size:21px;margin:0;
+ accent-color:#414a64;cursor:pointer
+}
+#cartList .bag-check-target input:focus-visible{outline:2px solid #414a64;outline-offset:3px}
+@media(hover:hover) and (pointer:fine){
+ #cartList .bag-check-target{opacity:0;pointer-events:none}
+ #cartList .bag-cart-item:hover .bag-check-target,
+ #cartList .bag-check-target:has(:focus-visible){opacity:1;pointer-events:auto}
+}
+#v-apply #bagCheckoutOpen[data-unavailable]{opacity:.55;cursor:default;filter:none;transform:none}

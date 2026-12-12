@@ -19,7 +19,7 @@
     const original=originals.get(node);if(!original)continue;
     const next=currency==='BYN'?original:original.replace(/(\d+(?:[.,]\d+)?) BYN/g,(_,n)=>{
      let rounded=roundDisplay(Number(n.replace(',','.')));
-     if(el.classList.contains('bag-line-price')){roundedCartTotal+=rounded;cartLines++;}
+     if(el.classList.contains('bag-line-price')&&!el.closest('[data-bag-excluded]')){roundedCartTotal+=rounded;cartLines++;}
      if(el.id==='cartTotal'&&cartLines)rounded=roundedCartTotal;
      return format(rounded)+' '+currency;
     });

@@ -6,7 +6,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 
 <script src="/chari-postcards-20261211.js?v=postcard-variants-1"></script>
-<script src="/chari-store-items.js?v=1"></script>
+<script src="/chari-store-items.js?v=cart-selection-1"></script>
 <style>
 /* Стиль набора: винный лист с крестиком и лучами, зелёный конверт, постер с повторяющейся прописью, карточка с красной штриховкой, жирный курсив.
    Цвета — розовый чари и комплементарные к нему: винный, тёмно-зелёный; бренд-аква для прописи, лайм — точечно. */
@@ -1101,7 +1101,7 @@ const entrySections=new Set(['#catalog','#catalog-products','#stickers','#box','
 if(entrySections.has(location.hash)) history.replaceState(history.state,'',location.pathname+location.search);
 </script>
 <link rel="stylesheet" href="/ticket-buttons.css?v=cart-edge-2">
-<link rel="stylesheet" href="/chari-bag-layout.css?v=favorites-colors-1">
+<link rel="stylesheet" href="/chari-bag-layout.css?v=cart-selection-1">
 <style>
 @font-face{font-family:ChariCookie;src:url('/fonts/tt2020-style-e.woff2') format('woff2');font-display:swap}
 html:has(.chari-cookie-dialog[open]){overflow:hidden}
@@ -1525,7 +1525,7 @@ html:has(.chari-cookie-dialog[open]){overflow:hidden}
     <div class="bag-list" id="cartList" aria-label="Товары в корзине"></div>
     <div class="bag-total" id="cartReview" hidden>
       <div><strong>Итого</strong><strong id="cartTotal"></strong></div>
-      <p>Доставка включена</p>
+      <p id="cartDeliveryNote">Доставка включена</p>
       <a class="ca-primary" data-ticket="ink" id="bagCheckoutOpen" href="/checkout/">Оформить заказ</a>
     </div>
   </div>
@@ -1735,18 +1735,36 @@ const bagTitle=x=>x.club?x.n:catalogTitle(x)+(x.variant?' · '+x.variant:'');
 const bagCloseGlyph=`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
 function renderCart(){
   const items=cart.map(id=>ALL.find(p=>p.id===id)).filter(Boolean);
-  const sum=items.reduce((t,x)=>t+x.p,0);
+  const excluded=CHARI_CART_SELECTION.retain(cart);
   $('#cartN').textContent=items.length||'';
-  $('#cartCnt').textContent=items.length?items.length+' '+(items.length%10===1&&items.length%100!==11?'товар':[2,3,4].includes(items.length%10)&&![12,13,14].includes(items.length%100)?'товара':'товаров'):'';
   $('#cartList').innerHTML=items.map(x=>`<article class="bag-item bag-cart-item">
+    <label class="bag-check-target"><input type="checkbox" data-bag-check="${x.id}" aria-labelledby="cart-name-${x.id}" ${excluded.has(x.id)?'':'checked'}></label>
     <button class="bag-photo-trigger" type="button" data-bag-photo="${x.id}" aria-label="Увеличить фото: ${bagTitle(x)}" aria-haspopup="dialog"><img src="${IMG(x.img)}" alt=""></button>
-    <div class="bag-product-info"><strong>${bagTitle(x)}</strong></div>
+    <div class="bag-product-info"><strong id="cart-name-${x.id}">${bagTitle(x)}</strong></div>
     <button type="button" class="bag-remove" data-bag-remove="${x.id}" aria-label="Убрать из корзины: ${bagTitle(x)}">${bagCloseGlyph}</button>
     <span class="bag-line-price">${bagPrice(x)}</span>
   </article>`).join('') || `<div class="ca-cart-empty"><p>Корзина пока пуста</p><a class="ca-primary" data-ticket="plum" href="/catalog/">В каталог</a><a class="ca-plain" data-ticket="quiet" href="/#box">Посмотреть выпуск ↗</a></div>`;
-  const total=`${sum} BYN${items.length===1&&items[0].club?' / месяц':''}`;
-  $('#cartReview').hidden=!items.length;
-  $('#cartTotal').textContent=total;
+  updateCartSelection();
+}
+function updateCartSelection(){
+  const rows=[...document.querySelectorAll('#cartList [data-bag-check]')];
+  const excluded=CHARI_CART_SELECTION.read();
+  for(const input of rows){
+    input.checked=!excluded.has(input.dataset.bagCheck);
+    input.closest('.bag-cart-item').toggleAttribute('data-bag-excluded',!input.checked);
+  }
+  const picked=rows.filter(input=>input.checked).map(input=>ALL.find(item=>item.id===input.dataset.bagCheck));
+  const sum=picked.reduce((t,x)=>t+x.p,0);
+  const number=rows.length, selected=picked.length;
+  const goods=number%10===1&&number%100!==11?'товар':[2,3,4].includes(number%10)&&![12,13,14].includes(number%100)?'товара':'товаров';
+  $('#cartCnt').textContent=!number?'':selected===number?number+' '+goods:'Выбрано '+selected+' из '+number;
+  $('#cartReview').hidden=!number;
+  const link=$('#bagCheckoutOpen');
+  link.toggleAttribute('data-unavailable',!selected);
+  if(selected){link.href='/checkout/';link.removeAttribute('aria-disabled');link.removeAttribute('tabindex');}
+  else {link.removeAttribute('href');link.setAttribute('aria-disabled','true');link.tabIndex=-1;}
+  $('#cartDeliveryNote').textContent=selected?'Доставка включена':'Выбери товары для оформления';
+  $('#cartTotal').textContent=sum+' BYN'+(selected===1&&picked[0].club?' / месяц':'');
 }
 function showBagPhoto(button,fromHover=false){
   if(bagPhoto.open||route.cur!=='apply'||(fromHover&&Date.now()<bagHoverBlockedUntil))return;
@@ -1756,6 +1774,21 @@ function showBagPhoto(button,fromHover=false){
   bagPhoto.showModal();
 }
 const bagList=$('#cartList');
+bagList.addEventListener('change',e=>{
+  const input=e.target.closest('input[data-bag-check]');
+  if(!input)return;
+  CHARI_CART_SELECTION.set(input.dataset.bagCheck,input.checked);
+  updateCartSelection();
+});
+addEventListener('storage',e=>{
+  if(e.key===CHARI_CART_SELECTION.key)updateCartSelection();
+  if(e.key==='chari-cart2'||e.key===null){
+    const value=store.get('chari-cart2',[]);
+    cart=Array.isArray(value)?value.filter(id=>ALL.some(p=>p.id===id)):[];
+    render();renderCart();renderFavorites();
+  }
+});
+
 const cartReviewBar=$('#cartReview');
 function syncCartReviewHeight(){
   document.documentElement.style.setProperty('--bag-review-height',cartReviewBar.getBoundingClientRect().height+'px');
@@ -1920,7 +1953,7 @@ upd(); route();
 })();
 
 </script>
-<script src="/customer.js?v=round-currency-1"></script>
+<script src="/customer.js?v=cart-selection-1"></script>
 <script src="/currency-picker.js"></script>
 <script src="/transition-flower.js?v=wave-1"></script>
 <script src="/chari-cart-account.js?v=login-no-intro-1"></script>
