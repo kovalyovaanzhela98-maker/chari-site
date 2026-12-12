@@ -457,7 +457,7 @@ body,button,input,select,textarea{font-family:var(--f)}
 #catalog .catalog-intro{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:clamp(18px,4vw,48px)}
 #catalog .catalog-eyebrow{margin:0 0 10px;font:400 20px/1.2 var(--f);color:#674d4d}
 #catalog .catalog-eyebrow span{color:#65613f}
-#catalog .catalog-heading h2{margin:0;color:inherit;font:700 clamp(32px,3.8vw,60px)/1.07 var(--f);letter-spacing:-.025em;text-wrap:balance}
+#catalog .catalog-heading h2{margin:0;color:inherit;font:400 clamp(32px,3.8vw,60px)/1.07 var(--disp);letter-spacing:-.025em;text-wrap:balance}
 #catalog .catalog-cta{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px clamp(24px,4vw,58px);background:#6b403b;color:#fffaf0;border:0;border-radius:0;text-align:center;text-decoration:none;font:700 clamp(20px,1.3vw,20px)/1.2 var(--f);transition:background .18s ease}
 #catalog .catalog-cta:hover{background:#57332f}
 #catalog .catalog-cta:focus-visible{outline:2px solid #6b403b;outline-offset:4px}
