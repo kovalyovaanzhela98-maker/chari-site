@@ -1,0 +1,59 @@
+/* Public text-entry fields. Keep choice controls and validation distinct. */
+:root {
+  --field-edge-soft: #d7d1ca;
+  --field-focus-ring: #776a7b;
+  --field-error-edge: #a45050;
+}
+
+/* Account, address editor, checkout and shared text fields. */
+:is(
+  #v-account .ca-login-form input,
+  #v-account .cab :is(input,textarea),
+  .bag-dialog :is(.country-field > input,.bag-contact-fields input),
+  .fields input,
+  .fld :is(input,textarea),
+  .apx-other input,
+  .account-paper input,
+  .chat-compose input
+):not([type=checkbox],[type=radio],[type=hidden],[type=range],[type=file],[type=button],[type=submit],[type=reset],[type=color],[type=image]) {
+  border-color: var(--field-edge-soft);
+}
+
+:is(
+  #v-account .ca-login-form input,
+  #v-account .cab :is(input,textarea),
+  .bag-dialog :is(.country-field > input,.bag-contact-fields input),
+  .fields input,
+  .fld :is(input,textarea),
+  .apx-other input,
+  .account-paper input,
+  .chat-compose input
+):not([type=checkbox],[type=radio],[type=hidden],[type=range],[type=file],[type=button],[type=submit],[type=reset],[type=color],[type=image]):focus {
+  outline: 2px solid var(--field-focus-ring);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+:is(
+  #v-account .ca-login-form input,
+  #v-account .cab :is(input,textarea),
+  .bag-dialog :is(.country-field > input,.bag-contact-fields input),
+  .fields input,
+  .fld :is(input,textarea),
+  .apx-other input,
+  .account-paper input,
+  .chat-compose input
+):not([type=checkbox],[type=radio])[aria-invalid="true"] {
+  border-color: var(--field-error-edge);
+}
+
+.apx .apx-tg,.bag-dialog .apx-tg{border-color:var(--field-edge-soft)}
+.apx .apx-tg:focus-within,.bag-dialog .apx-tg:focus-within{
+  outline:2px solid var(--field-focus-ring);
+  outline-offset:2px;
+  box-shadow:none;
+}
+
+@media(forced-colors:active){
+  :root{--field-edge-soft:ButtonText;--field-focus-ring:Highlight;--field-error-edge:Mark}
+}
