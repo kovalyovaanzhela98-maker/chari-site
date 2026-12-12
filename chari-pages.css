@@ -51,3 +51,15 @@ html[data-store-page="catalog"] #catalog #sgrid.sgrid .catalog-card .pinfo{min-h
 .ship-cta:hover{background:#51322f}.ship-cta:focus-visible{outline:2px solid #302339;outline-offset:3px}
 @media(max-width:740px){.ship-hero{grid-template-columns:1fr auto;align-items:end;gap:8px}.ship-illustration{width:clamp(63px,20vw,140px);opacity:.87}.ship-steps{grid-template-columns:1fr}}
 @media(max-width:520px){.ship-hero{grid-template-columns:minmax(0,1fr);padding:24px}.ship-title{position:relative;z-index:1}.ship-illustration{position:absolute;right:13px;top:14px;width:56px;opacity:.72}.ship-title .ship-kicker{max-width:calc(100% - 34px)}.ship-methods,.ship-notes,.ship-contact{grid-template-columns:1fr}}
+
+/* Catalogue categories, on the same baseline as the first row of cards. */
+#catalog .catalog-filters{
+ display:flex;flex-wrap:wrap;gap:8px;margin:0 0 clamp(16px,2.1vw,30px)
+}
+#catalog .catalog-filters button{
+ min-height:44px;padding:8px clamp(12px,1.35vw,22px);border:0;border-radius:0;
+ background:#e8dfeb;color:#42334c;font:400 20px/1.2 var(--f);cursor:pointer
+}
+#catalog .catalog-filters button:hover{background:#d9cddd}
+#catalog .catalog-filters button[aria-pressed="true"]{background:#524057;color:#fffaf0}
+#catalog .catalog-filters button:focus-visible{outline:2px solid #524057;outline-offset:3px}

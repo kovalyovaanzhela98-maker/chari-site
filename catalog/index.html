@@ -1080,7 +1080,7 @@ footer{background:var(--blue);color:#fff}
 @media(prefers-reduced-motion:reduce){#sgrid.sgrid .catalog-card .pim:hover img{transition:none;transform:none;object-fit:contain;padding:10%}}
 </style>
 <link rel="stylesheet" href="/field-hero.css?v=product-browse-1">
-<link rel="stylesheet" href="/chari-pages.css?v=catalog-description-1">
+<link rel="stylesheet" href="/chari-pages.css?v=catalog-filters-1">
 <link rel="stylesheet" href="/chari-cart-account.css?v=shared-side-grid-1">
 <link rel="stylesheet" href="/chari-login-paper.css?v=address-top-1">
 <link rel="stylesheet" href="/favorites.css?v=header-action-gap-1">
@@ -1291,6 +1291,13 @@ html:has(.chari-cookie-dialog[open]){overflow:hidden}
       </div>
     </div></div>
     <div class="wrap" id="catalog-products">
+      <div class="catalog-filters" role="group" aria-label="Темы открыток">
+        <button type="button" aria-controls="sgrid" data-catalog-category="all" aria-pressed="true">Все</button>
+        <button type="button" aria-controls="sgrid" data-catalog-category="flowers" aria-pressed="false">Цветы</button>
+        <button type="button" aria-controls="sgrid" data-catalog-category="scenes" aria-pressed="false">Пейзажи и сюжеты</button>
+        <button type="button" aria-controls="sgrid" data-catalog-category="abstract" aria-pressed="false">Абстракция</button>
+        <button type="button" aria-controls="sgrid" data-catalog-category="creative" aria-pressed="false">Be Creative</button>
+      </div>
       <p id="currencyNote" hidden></p>
       <div id="stickers"><div class="sgrid" id="sgrid"></div></div>
     </div>
@@ -1578,9 +1585,26 @@ function catalogTitle(x){
   return {k4:'Стикерпак №01',k5:'Постер А5, «Диджитал детокс»',k6:'Карточка, «Судоку»',k7:'Карточка-челлендж, «21 день»'}[x.id]||x.n;
 }
 const postcardVariants=x=>x.variantGroup?CHARI_POSTCARDS.filter(p=>p.variantGroup===x.variantGroup):[];
+const CATALOG_CATEGORIES={
+  flowers:new Set(['pc-bloom','pc-flower-shadow','pc-color-flower','pc-creative-petals']),
+  scenes:new Set(['pc-carousel','pc-moon-gold','pc-mist-landscape']),
+  abstract:new Set(['pc-shimmer','pc-star-lines','pc-green-abstract']),
+  creative:new Set(['pc-creative-silhouette','pc-creative-petals']),
+};
+let catalogCategory='all';
+const catalogFilters=$('.catalog-filters');
+catalogFilters.addEventListener('click',event=>{
+  const button=event.target.closest('button[data-catalog-category]');
+  if(!button||button.dataset.catalogCategory===catalogCategory)return;
+  catalogCategory=button.dataset.catalogCategory;
+  catalogFilters.querySelectorAll('button').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+  renderCatalog();
+});
 function renderCatalog(){
   const featured=CATALOG_FEATURED.map(id=>ST.find(item=>item.id===id)).filter(Boolean);
-  const items=STORE_PAGE==='catalog'?CHARI_POSTCARDS.filter(p=>!p.variantGroup||p.id===p.variantGroup):featured;
+  const items=STORE_PAGE==='catalog'?CHARI_POSTCARDS.filter(p=>
+    (!p.variantGroup||p.id===p.variantGroup)&&(catalogCategory==='all'||CATALOG_CATEGORIES[catalogCategory]?.has(p.id))
+  ):featured;
   $('#sgrid').innerHTML=items.map((x,index)=>`<article class="pi catalog-card" data-cut="${CATALOG_CUTS[index%CATALOG_CUTS.length]}" style="${productTone(x.id)}">
     <button class="catalog-tile" type="button" data-open="${x.id}" aria-haspopup="dialog" aria-labelledby="product-name-${x.id}" aria-describedby="product-price-${x.id}${x.variantGroup?' product-variants-'+x.id:''}">
       <span class="pim${x.hover?' has-hover-photo':''}"><img loading="lazy" decoding="async" class="card" src="${IMG(x.img)}" alt="">${x.hover?`<img loading="lazy" decoding="async" class="card hover-photo" src="${IMG(x.hover)}" alt="" aria-hidden="true">`:''}</span>
