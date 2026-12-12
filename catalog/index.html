@@ -1099,7 +1099,7 @@ const entrySections=new Set(['#catalog','#catalog-products','#stickers','#box','
 if(entrySections.has(location.hash)) history.replaceState(history.state,'',location.pathname+location.search);
 </script>
 <link rel="stylesheet" href="/ticket-buttons.css?v=cart-edge-2">
-<link rel="stylesheet" href="/chari-bag-layout.css?v=cart-dock-before-footer-1">
+<link rel="stylesheet" href="/chari-bag-layout.css?v=cart-dock-end-1">
 <style>
 @font-face{font-family:ChariCookie;src:url('/fonts/tt2020-style-e.woff2') format('woff2');font-display:swap}
 html:has(.chari-cookie-dialog[open]){overflow:hidden}
@@ -1733,12 +1733,24 @@ addEventListener('storage',e=>{
   }
 });
 
-const cartReviewBar=$('#cartReview');
+const cartReviewBar=$('#cartReview'), cartView=$('#v-apply');
+let cartReviewFrame=0;
 function syncCartReviewHeight(){
-  document.documentElement.style.setProperty('--bag-review-height',cartReviewBar.getBoundingClientRect().height+'px');
+  const rect=cartReviewBar.getBoundingClientRect();
+  document.documentElement.style.setProperty('--bag-review-height',rect.height+'px');
+  if(!rect.height){cartReviewBar.removeAttribute('data-at-footer');return;}
+  const padding=parseFloat(getComputedStyle(cartView).paddingBottom)||0;
+  const naturalBottom=cartView.getBoundingClientRect().bottom-padding;
+  cartReviewBar.toggleAttribute('data-at-footer',rect.bottom>=naturalBottom-1);
 }
-const cartReviewObserver=new ResizeObserver(syncCartReviewHeight);
+function scheduleCartReview(){
+  if(!cartReviewFrame)cartReviewFrame=requestAnimationFrame(()=>{cartReviewFrame=0;syncCartReviewHeight();});
+}
+const cartReviewObserver=new ResizeObserver(scheduleCartReview);
 cartReviewObserver.observe(cartReviewBar,{box:'border-box'});
+cartReviewObserver.observe(cartView,{box:'border-box'});
+addEventListener('scroll',scheduleCartReview,{passive:true});
+addEventListener('resize',scheduleCartReview);
 syncCartReviewHeight();
 bagList.addEventListener('click',e=>{
   const remove=e.target.closest('[data-bag-remove]');

@@ -150,8 +150,8 @@ html:has(.bag-dialog[open]){overflow:hidden}
 }
 html:has(#v-apply:not([hidden]) #cartReview:not([hidden])){scroll-padding-bottom:var(--bag-review-height,0px)}
 body:has(#v-apply:not([hidden])){overflow-x:clip}
-#v-apply:not([hidden]):has(> #cartReview:not([hidden])){display:flex;flex-direction:column;min-block-size:100vh;min-block-size:100dvh}
-#v-apply:has(> #cartReview:not([hidden]))>.ca-cart-page{flex:1 0 auto}
+#v-apply:not([hidden]):has(> #cartReview:not([hidden])){--bag-end-gap:clamp(22px,3.2vw,44px);padding-block-end:var(--bag-end-gap)}
+#v-apply:has(> #cartReview:not([hidden]))>.ca-cart-page{min-block-size:0;padding-block-end:var(--bag-end-gap)}
 #v-apply #cartReview:not([hidden]){
  position:sticky;z-index:55;inset:auto 0 0;box-sizing:border-box;width:100%;max-width:none;margin:0;flex:none;
  display:grid;grid-template-columns:minmax(0,1fr) max-content max-content;
@@ -160,6 +160,7 @@ body:has(#v-apply:not([hidden])){overflow-x:clip}
  padding:12px var(--home-gutter-right,var(--field-inset,22px)) calc(12px + env(safe-area-inset-bottom,0px)) var(--home-gutter-left,var(--field-inset,22px));
  background:#fbf4e7;border-top:1px solid #6b403b38;box-shadow:0 -4px 18px #392d4214
 }
+#v-apply #cartReview[data-at-footer]:not([hidden]){background:transparent;border-top-color:transparent;box-shadow:none}
 #v-apply #cartReview>div{display:contents}
 #v-apply #cartReview>div>strong:first-child{grid-area:total;font-size:24px}
 #v-apply #cartTotal{grid-area:price;justify-self:end;text-align:end;font-size:24px}
