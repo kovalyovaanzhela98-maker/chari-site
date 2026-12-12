@@ -30,7 +30,7 @@
         <fieldset class="section">
           <legend>Контакты</legend>
           <div class="fields">
-            <label class="wide">Электронная почта
+            <label class="wide"><span>Электронная почта&nbsp;<span aria-hidden="true">*</span></span>
               <input id="email" type="email" autocomplete="email" maxlength="254" required>
             </label>
             <label for="phone"><span>Телефон <small class="optional">(необязательно)</small></span>
@@ -48,10 +48,10 @@
         <fieldset class="section">
           <legend>Доставка</legend>
           <div class="fields">
-            <label>Получатель
+            <label><span>Получатель&nbsp;<span aria-hidden="true">*</span></span>
               <input id="recipient" placeholder="Имя и фамилия" autocomplete="section-delivery name" maxlength="120" required>
             </label>
-            <label>Город в Беларуси
+            <label><span>Город в Беларуси&nbsp;<span aria-hidden="true">*</span></span>
               <input id="city" placeholder="Например, Минск" autocomplete="section-delivery address-level2" maxlength="80" required>
             </label>
             <fieldset class="wide carrier">
@@ -61,7 +61,7 @@
                 <label><input type="radio" name="carrier" value="Белпочта"><span>Белпочта</span></label>
               </div>
             </fieldset>
-            <label class="wide">Адрес пункта выдачи или отделения
+            <label class="wide"><span>Адрес пункта выдачи или отделения&nbsp;<span aria-hidden="true">*</span></span>
               <input id="address" placeholder="Улица, дом или номер отделения" autocomplete="section-delivery address-line1" maxlength="180" required>
             </label>
             <label class="gift wide"><input id="gift" type="checkbox"> Это подарок</label>
