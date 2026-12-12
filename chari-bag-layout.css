@@ -134,3 +134,33 @@ html:has(.bag-dialog[open]){overflow:hidden}
 #favoritesList .favorite-row .favorite-remove{margin-block-start:-6px;margin-inline-end:-7px}
 @media(max-width:1023px){#favoritesList.bag-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:679px){#favoritesList.bag-list{grid-template-columns:minmax(0,1fr)}}
+
+/* Keep the live total next to checkout, above the viewport edge. */
+#cartList .bag-cart-item .bag-product-info{align-self:center;padding-block:0}
+@media(min-width:621px){
+ #cartList .bag-cart-item{grid-template-areas:"photo detail cross" "photo detail ." "photo detail price"}
+}
+html:has(#v-apply:not([hidden]) #cartReview:not([hidden])){scroll-padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+body:has(#v-apply:not([hidden]) #cartReview:not([hidden])){padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+#v-apply #cartReview:not([hidden]){
+ position:fixed;z-index:55;inset:auto 0 0;box-sizing:border-box;width:auto;max-width:none;
+ display:grid;grid-template-columns:minmax(0,1fr) max-content max-content;
+ grid-template-areas:"total price checkout" "delivery price checkout";align-items:center;
+ gap:3px clamp(14px,2.4vw,36px);
+ padding:12px var(--home-gutter-right,var(--field-inset,22px)) calc(12px + env(safe-area-inset-bottom,0px)) var(--home-gutter-left,var(--field-inset,22px));
+ background:#fbf4e7;border-top:1px solid #6b403b38;box-shadow:0 -4px 18px #392d4214
+}
+#v-apply #cartReview>div{display:contents}
+#v-apply #cartReview>div>strong:first-child{grid-area:total;font-size:24px}
+#v-apply #cartTotal{grid-area:price;justify-self:end;text-align:end;font-size:24px}
+#v-apply #cartReview>p{grid-area:delivery;margin:0}
+#v-apply #bagCheckoutOpen{grid-area:checkout;margin:0;justify-self:end}
+#v-apply #cartReview[hidden]{display:none}
+@media(max-width:620px){
+ #v-apply #cartReview:not([hidden]){grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"total price" "delivery checkout";gap:5px 10px}
+ #v-apply #cartTotal{font-size:20px;overflow-wrap:anywhere}
+ #v-apply #bagCheckoutOpen{max-width:100%;padding-inline:10px;white-space:normal;line-height:1.15}
+}
+body:has(#v-favorites:not([hidden])){display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+body:has(#v-favorites:not([hidden])) #site-content{flex:1 0 auto}
+body:has(#v-favorites:not([hidden]))>footer{flex:none}

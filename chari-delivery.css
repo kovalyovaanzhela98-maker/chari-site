@@ -72,7 +72,7 @@
 .ds-section{margin-top:clamp(42px,6.1vw,90px);scroll-margin-top:calc(var(--field-nav,72px) + 22px)}.ds-section>h2{max-width:20ch;margin-bottom:clamp(17px,2.4vw,36px)}.ds-order-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,26px)}.ds-note{position:relative;display:grid;align-content:start;isolation:isolate;overflow:hidden;padding:clamp(19px,3.8vw,50px)}.ds-note::after{content:"";position:absolute;inset:0;z-index:-1;background:url('/hero-stamp-paper.webp') center / cover;mix-blend-mode:multiply;opacity:.29;pointer-events:none}.ds-note h3{margin-bottom:7px}.ds-note p:not(.ds-note-tag){max-width:48ch}.ds-note .ds-note-tag{margin-bottom:12px;color:var(--ds-muted);text-transform:uppercase;font-size:20px}.ds-peony{background:#f7ddd5}.ds-lavender{background:#e8dfeb}.ds-note a{justify-self:start;margin-top:18px;text-decoration:underline;text-underline-offset:.18em}
 .ds-route{background:var(--ds-paper);padding:clamp(20px,4vw,54px);outline-offset:3px}.ds-lanes{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ds-lanes>div{background:#efe5ed;padding:clamp(11px,2.4vw,28px)}.ds-lanes>div:nth-child(2){background:#e0e1c4}.ds-lanes h3{margin-bottom:5px}.ds-steps{list-style:none;padding:0;margin:20px 0 0}.ds-steps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(10px,2vw,24px);padding:15px 0;border-top:1px dashed var(--ds-line)}.ds-steps li:last-child{padding-bottom:0}.ds-steps li>span{display:grid;place-items:center;min-width:44px;height:40px;padding-inline:5px;color:#5a405c;background:#f0e7f2}.ds-steps h3{margin-bottom:3px}
 .ds-faq{display:grid;grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr);gap:clamp(15px,4vw,60px)}.ds-faq details{background:var(--ds-paper);margin-bottom:5px}.ds-faq summary{cursor:pointer;min-height:52px;padding:13px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:15px;align-items:center;font-weight:700;list-style:none}.ds-faq summary::-webkit-details-marker{display:none}.ds-faq summary::after{content:'+';color:#6b403b;font-weight:400}.ds-faq details[open] summary::after{content:'−'}.ds-faq details>p{padding:0 18px 15px;margin:0;max-width:66ch}.ds :is(summary,a):focus-visible{outline:2px solid #6b403b;outline-offset:3px}
-.ds-contact{margin-top:clamp(39px,6vw,80px);padding:clamp(20px,4vw,54px);background:#e3d8e6;display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px}.ds-contact h2{margin-bottom:6px}
+.ds-contact{margin-top:clamp(34px,5vw,68px);padding-top:clamp(20px,3vw,34px);border-top:1px solid var(--ds-line);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(13px,2vw,24px)}.ds-contact h2{margin-bottom:6px}
 @media (max-width:850px){.ds-hero{grid-template-columns:1fr 40%}.ds-art{min-height:270px;padding:25px}.ds-faq{grid-template-columns:1fr}}
 @media (max-width:620px){.ds-hero,.ds-order-grid,.ds-contact{grid-template-columns:1fr}.ds-art{min-height:0;aspect-ratio:1.75;padding:18px}.ds-art img{width:min(62%,240px);max-height:100%;object-fit:contain}.ds-intro h1{margin-bottom:10px}.ds-intro .ds-button{margin-top:16px}.ds-lanes{grid-template-columns:1fr}.ds-contact .ds-button{justify-self:start}.ds-note h3{overflow-wrap:normal}}
 
@@ -81,7 +81,11 @@
 .ds .ds-carriers legend{margin:0 0 12px;}
 .ds .ds-lanes{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
 .ds .ds-lanes label{background:#e8dfeb;min-height:54px;padding:12px 8px;display:grid;place-items:center;cursor:pointer;color:#414a64;overflow-wrap:anywhere;text-align:center;border-bottom:2px solid transparent;}
-.ds #ds-euro:checked~.ds-lanes label[for="ds-euro"],.ds #ds-bel:checked~.ds-lanes label[for="ds-bel"]{background:#414a64;color:#fff7e9;border-color:#414a64;}
+.ds .ds-lanes label[for="ds-bel"]{background:#e0e1c4;color:#414322;}
+.ds #ds-euro:checked~.ds-lanes label[for="ds-euro"]{background:#ccc3d1;color:#3e3048;border-color:#74627c;}
+.ds #ds-bel:checked~.ds-lanes label[for="ds-bel"]{background:#c1bc77;color:#333419;border-color:#686439;}
+.ds .ds-route-open .ds-steps li>span{background:#ccc3d1;color:#3e3048;}
+.ds .ds-route-open:has(#ds-bel:checked) .ds-steps li>span{background:#c1bc77;color:#333419;}
 .ds #ds-euro:focus-visible~.ds-lanes label[for="ds-euro"],.ds #ds-bel:focus-visible~.ds-lanes label[for="ds-bel"]{outline:2px solid #414a64;outline-offset:3px;}
 .ds .ds-carrier-info{display:none;background:#e8dfeb;padding:clamp(16px,2.4vw,27px);margin-top:10px;}
 .ds .ds-bel-info{background:#e0e1c4;}
@@ -100,17 +104,10 @@
 .ds details[open] .ds-faq-arrow svg{transform:none;}
 @media(max-width:390px){.ds .ds-faq-home{padding:15px}.ds .ds-faq-home summary,.ds .ds-faq-home details>p{padding-inline:10px}}
 
-/* Low-contrast side light on a matte CHARI lavender surface. */
+/* Original botanical artwork supplied for the envelope backdrop. */
 .ds .ds-art{
  isolation:isolate;padding:clamp(20px,3.8vw,60px);overflow:hidden;
- background:
-  radial-gradient(ellipse at 2% 0%,#f2ebf5 0%,transparent 71%),
-  linear-gradient(155deg,#e1d8e6 0%,#ded4e3 54%,#ccc3d1 100%);
-}
-.ds .ds-art::before{
- content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
- background:url("/img/chari-delivery-paper-grain.svg") repeat center / 230px 230px;
- opacity:.13;mix-blend-mode:soft-light;
+ background:#858c5a url('/img/chari-delivery-botanical.webp') center / cover no-repeat;
 }
 .ds .ds-art img{
  display:block;width:min(100%,560px);height:auto;max-height:none;object-fit:contain;transform:none;filter:none;
@@ -123,5 +120,5 @@
  .ds .ds-art img{width:min(100%,360px)}
 }
 
-.ds .ds-intro h1{font:var(--store-page-title);color:#302339;letter-spacing:-.01em;margin-bottom:var(--store-title-gap)}
+.ds .ds-intro h1{font:var(--store-page-title);color:#302339;letter-spacing:-.01em;margin-block:0 var(--store-title-gap)}
 .ds .ds-intro>p:not(.ds-eyebrow){font:var(--store-page-desc)}

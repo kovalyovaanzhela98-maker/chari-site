@@ -1079,9 +1079,9 @@ footer{background:var(--blue);color:#fff}
 }
 @media(prefers-reduced-motion:reduce){#sgrid.sgrid .catalog-card .pim:hover img{transition:none;transform:none;object-fit:contain;padding:10%}}
 </style>
-<link rel="stylesheet" href="/field-hero.css?v=workshop-heading-1">
-<link rel="stylesheet" href="/chari-pages.css?v=catalog-type-scale-1">
-<link rel="stylesheet" href="/chari-delivery.css?v=catalog-type-scale-1">
+<link rel="stylesheet" href="/field-hero.css?v=store-polish-1">
+<link rel="stylesheet" href="/chari-pages.css?v=store-polish-1">
+<link rel="stylesheet" href="/chari-delivery.css?v=store-polish-1">
 <link rel="stylesheet" href="/chari-cart-account.css?v=shared-side-grid-1">
 <link rel="stylesheet" href="/chari-login-paper.css?v=catalog-type-scale-1">
 <link rel="stylesheet" href="/favorites.css?v=chari-release-email">
@@ -1092,7 +1092,7 @@ const entrySections=new Set(['#catalog','#catalog-products','#stickers','#box','
 if(entrySections.has(location.hash)) history.replaceState(history.state,'',location.pathname+location.search);
 </script>
 <link rel="stylesheet" href="/ticket-buttons.css?v=chari-layout-20261211">
-<link rel="stylesheet" href="/chari-bag-layout.css?v=cart-rows-1">
+<link rel="stylesheet" href="/chari-bag-layout.css?v=store-polish-1">
 <style>
 @font-face{font-family:ChariCookie;src:url('/fonts/tt2020-style-e.woff2') format('woff2');font-display:swap}
 html:has(.chari-cookie-dialog[open]){overflow:hidden}
@@ -1284,7 +1284,7 @@ html:has(.chari-cookie-dialog[open]){overflow:hidden}
     <div class="catalog-heading"><div class="wrap catalog-intro">
       <div class="catalog-intro-copy">
         <p class="catalog-eyebrow"><span aria-hidden="true">✦</span> Каталог</p>
-        <h2 id="catalogTitle">Из мастерской Чари</h2>
+        <h2 id="catalogTitle">Из мастерской <span>Чари</span></h2>
       </div>
       <div class="catalog-page-intro">
         <p class="catalog-eyebrow"><span aria-hidden="true">✦</span> CHARI MAIL CLUB</p>
@@ -1368,10 +1368,8 @@ html:has(.chari-cookie-dialog[open]){overflow:hidden}
  <div class="ds-wrap">
   <div class="ds-hero">
    <div class="ds-intro">
-    <p class="ds-eyebrow">Почта CHARI / По Беларуси</p>
     <h1 id="ds-title">Доставка</h1>
-    <p>Письма клуба и открытки из каталога отправляем по Беларуси. Здесь можно узнать, как получить посылку.</p>
-    <a class="ds-button" data-ticket="ink" href="#ds-methods">Способы доставки</a>
+    <p>По Беларуси отправляем письма клуба и открытки из каталога. Здесь можно узнать, как получить посылку.</p>
    </div>
    <div class="ds-art"><img src="/img/chari-delivery-envelope-v2.webp" width="1440" height="1146" alt="Фирменные крафтовые конверты CHARI" fetchpriority="high" decoding="async"></div>
   </div>
@@ -1379,8 +1377,8 @@ html:has(.chari-cookie-dialog[open]){overflow:hidden}
 
    <h2 id="ds-orders-title">Конверт или заказ из каталога</h2>
    <div class="ds-order-grid">
-    <article class="ds-note ds-peony"><p class="ds-note-tag">Почтовый клуб</p><h3>Ежемесячный конверт</h3><p>Письмо, открытки и стикеры в одном конверте. Стоимость выпуска: 25 BYN.</p><a href="/#box">Что в конверте →</a></article>
-    <article class="ds-note ds-lavender"><p class="ds-note-tag">Каталог</p><h3>Разовая покупка</h3><p>Открытки можно заказать отдельно, без подписки. При оформлении укажи город и удобный способ получения.</p><a href="/catalog/">В каталог →</a></article>
+    <article class="ds-note ds-peony"><h3>Ежемесячный конверт</h3><p>Письмо, открытки и стикеры в одном конверте. Стоимость выпуска: 25 BYN.</p><a href="/#box">Что в конверте →</a></article>
+    <article class="ds-note ds-lavender"><h3>Разовая покупка</h3><p>Открытки можно заказать отдельно, без подписки. При оформлении укажи город и удобный способ получения.</p><a href="/catalog/">В каталог →</a></article>
    </div>
   </section>
   <section class="ds-section ds-route ds-route-open" id="ds-methods" tabindex="-1" aria-labelledby="ds-methods-title">
