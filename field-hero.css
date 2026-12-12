@@ -69,7 +69,7 @@
 #hdr .pillbtn.cartbtn .n:not(:empty){top:2px;right:2px;background:#F7DDD5;color:#56343c}
 .field-inner{min-height:max(var(--field-min),calc(100vh - var(--field-nav) - var(--field-band) - env(safe-area-inset-top,0px)));min-height:max(var(--field-min),calc(100svh - var(--field-nav) - var(--field-band) - env(safe-area-inset-top,0px)))}
 .field-card{background:none;border:0;box-shadow:none;isolation:isolate;filter:drop-shadow(2px 3px 1px #2531213d)}
-.field-card::before{content:"";position:absolute;inset:0;background:#f8efdc url('hero-stamp-paper.webp') center / cover no-repeat;z-index:-1}
+.field-card::before{content:"";position:absolute;inset:0;background:#f8efdc url('hero-stamp-fibre.webp') center / cover no-repeat;z-index:-1}
 .field-cta{background:#565333}
 .field-cta:hover{background:#454327}
 .field-stickers{position:absolute;inset:0;z-index:1;pointer-events:none}
