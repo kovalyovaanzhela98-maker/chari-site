@@ -1298,7 +1298,6 @@ html:has(.chari-cookie-dialog[open]){overflow:hidden}
       </div>
       <div class="catalog-page-intro">
         <h1 id="catalogPageTitle">Мастерская Чари</h1>
-        <p class="catalog-page-desc">Открытки Чари, которые можно купить отдельно</p>
       </div>
     </div></div>
     <div class="wrap" id="catalog-products">
@@ -1524,9 +1523,6 @@ const catalogFilters=$('.catalog-filters');
 if(STORE_PAGE==='catalog'){
   const tabs=[['all','Все'],...shownTypes];
   catalogFilters.innerHTML=tabs.map(([key,label])=>`<button type="button" aria-controls="sgrid" data-catalog-category="${key}" aria-pressed="${key===catalogCategory}">${label}</button>`).join('');
-  if(shownTypes.some(([key])=>key!=='postcards')){
-    $('.catalog-page-desc').textContent='Бумажные вещи из мастерской Чари';
-  }
 }
 catalogFilters.addEventListener('click',event=>{
   const button=event.target.closest('button[data-catalog-category]');
