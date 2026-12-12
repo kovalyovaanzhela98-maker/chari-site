@@ -300,3 +300,12 @@ html[data-store-page]:has(.cab-exit-dialog[open]){overflow:hidden}
 #v-account .cab-city-options li{min-height:44px;display:flex;align-items:center;padding:8px 11px;color:var(--cab-ink);cursor:pointer}
 #v-account .cab-city-options li+li{border-top:1px solid var(--cab-rule)}
 #v-account .cab-city-options li:hover,#v-account .cab-city-options li[aria-selected="true"]{background:#ccc3d14a}
+
+/* On a full-height cabinet, extend the sidebar border and its bottom CTA together. */
+@media(min-width:681px){
+ #v-account.cab-signed-in{align-items:stretch}
+ #v-account.cab-signed-in>.ca-login-card,
+ #v-account.cab-signed-in #ca-account-session:not([hidden]){display:flex;flex-direction:column}
+ #v-account.cab-signed-in #ca-account-session,
+ #v-account.cab-signed-in .cab{flex:1 0 auto}
+}
