@@ -44,7 +44,6 @@
  const summary=list.closest('.summary');
  function updateItemsEdge(){
   const extra=list.scrollHeight-list.clientHeight;
-  summary.toggleAttribute('data-items-overflow',extra>1);
   summary.toggleAttribute('data-items-more',extra-list.scrollTop>1);
  }
  function measureItems(){alignItemsScrollbar();updateItemsEdge();}
