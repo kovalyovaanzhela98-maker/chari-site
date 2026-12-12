@@ -282,5 +282,5 @@ html[data-store-page]:has(.cab-exit-dialog[open]){overflow:hidden}
 
 /* Match the title's upper and lower gaps in the public login form. */
 #v-account:not(.cab-signed-in) .ca-login-card:has(> #ca-login-intro[hidden] + #ca-opening-note[hidden] + .ca-login-form:not([hidden])) > h1{
- margin-block-end:var(--login-title-space)
+ margin-block-end:calc(var(--login-title-space) / 1.5)
 }
