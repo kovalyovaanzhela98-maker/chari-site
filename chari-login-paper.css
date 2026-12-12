@@ -204,7 +204,7 @@
 #v-account .cab-filters{gap:8px}
 #v-account .cab-filters .cab-filter{
  min-block-size:var(--cab-strip-height);padding:8px clamp(12px,1.35vw,22px);border:0;border-radius:0;
- background:#e8dfeb;color:#42334c;font:400 20px/1.2 var(--f);text-decoration:none
+ background:#e8dfeb85;color:#42334c;font:400 20px/1.2 var(--f);text-decoration:none
 }
 #v-account .cab-filters .cab-filter:hover{background:#d9cddd}
 #v-account .cab-filters .cab-filter[aria-pressed=true]{background:#524057;color:#fffaf0}
