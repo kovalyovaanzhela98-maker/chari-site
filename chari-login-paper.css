@@ -149,7 +149,8 @@
 #v-account .cab #ca-account-email{font-size:inherit}
 #v-account .cab-email-edit{margin-inline-start:auto;white-space:nowrap}
 #v-account .cab-email-check{margin-top:5px}
-#v-account .cab-order-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 18px;margin-bottom:12px;padding:4px clamp(8px,1.3vw,16px);background:#ccc3d159}
+#v-account .cab{--cab-strip-height:52px;--cab-strip-inline:clamp(8px,1.3vw,16px);--cab-strip-block:4px;--cab-strip-tab-inset:11px}
+#v-account .cab-order-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 18px;min-block-size:var(--cab-strip-height);margin-bottom:12px;padding:var(--cab-strip-block) var(--cab-strip-inline);background:#ccc3d159}
 #v-account .cab-filters{border:0;padding:0;gap:1px 17px}
 #v-account .cab-filter{border:0;padding:4px 0;color:var(--cab-dim)}
 #v-account .cab-filter[aria-pressed=true]{color:var(--cab-ink);font-weight:700}
@@ -203,7 +204,7 @@
 /* Cabinet controls: match selected menu items, reveal address actions on hover/focus. */
 #v-account .cab-filters{gap:4px 6px}
 #v-account .cab-filters .cab-filter{
- padding:8px 11px;border:0;background:transparent;text-decoration:none;
+ padding:8px var(--cab-strip-tab-inset);border:0;background:transparent;text-decoration:none;
 }
 #v-account .cab-filters .cab-filter:hover{color:var(--cab-ink)}
 #v-account .cab-filters .cab-filter[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
@@ -263,7 +264,7 @@ html[data-store-page]:has(.cab-exit-dialog[open]){overflow:hidden}
  gap:4px clamp(12px,2.1vw,28px);min-height:50px;
  padding:0;border-bottom:1px solid transparent
 }
-#v-account .cab-email-row [data-cab-email]{justify-self:start;min-width:0;max-width:100%;padding:9px clamp(8px,1.3vw,16px);background:#ccc3d133}
+#v-account .cab-email-row [data-cab-email]{display:flex;align-items:center;justify-self:start;box-sizing:border-box;min-width:0;max-width:100%;min-block-size:var(--cab-strip-height);padding:var(--cab-strip-block) calc(var(--cab-strip-inline) + var(--cab-strip-tab-inset));background:#ccc3d133}
 #v-account .cab-email-row #ca-account-email{margin-block-start:0}
 #v-account .cab-email-row .cab-email-edit{margin-inline-start:0;justify-self:end;text-align:end}
 @media(max-width:440px){#v-account .cab-email-row{grid-template-columns:minmax(0,1fr) minmax(0,auto)}#v-account .cab-email-row .cab-email-edit{max-width:128px;white-space:normal}}
