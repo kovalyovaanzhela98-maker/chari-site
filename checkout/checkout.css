@@ -1,6 +1,6 @@
 @font-face{font-family:Santa Catarina;src:url('/fonts/santa-catarina.woff2') format('woff2');font-display:swap}
 @font-face{font-family:TT2020 Style E;src:url('/fonts/tt2020-style-e.woff2') format('woff2');font-display:swap}
-:root{color-scheme:light;--paper:#fbf4e7;--ink:#392d42;--accent:#414a64;--muted:#66596a;--line:#87758a;--font:'TT2020 Style E',monospace;--gutter:clamp(20px,4.2vw,64px);--mast-height:72px;--mast-offset:calc(var(--mast-height) + env(safe-area-inset-top,0px))}
+:root{color-scheme:light;--paper:var(--chari-utility-surface,#f6f6f7);--ink:#392d42;--accent:#414a64;--muted:#66596a;--line:#87758a;--font:'TT2020 Style E',monospace;--gutter:clamp(20px,4.2vw,64px);--mast-height:72px;--mast-offset:calc(var(--mast-height) + env(safe-area-inset-top,0px))}
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font:20px/1.26 var(--font);overflow-wrap:anywhere}
