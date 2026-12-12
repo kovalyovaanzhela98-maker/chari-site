@@ -1097,7 +1097,7 @@ const FIRST_STORE_ENTRY=(()=>{
  }catch{return !fromStore;}
 })();
 if ('scrollRestoration' in history) history.scrollRestoration='manual';
-const entrySections=new Set(['#catalog','#catalog-products','#stickers','#box','#subscription','#faq','#join']);
+const entrySections=new Set(['#catalog','#catalog-products','#stickers','#subscription','#faq','#join']);
 if(entrySections.has(location.hash)) history.replaceState(history.state,'',location.pathname+location.search);
 </script>
 <link rel="stylesheet" href="/ticket-buttons.css?v=cart-edge-2">
@@ -1946,7 +1946,10 @@ upd(); route();
    const wait=new MutationObserver(()=>{if(!loader.isConnected){wait.disconnect();show();}});
    wait.observe(loader.parentNode,{childList:true});
  }else show();
- note.addEventListener('close',()=>store.set(key,true));
+ note.addEventListener('close',()=>{
+   store.set(key,true);
+   if(location.hash==='#box')requestAnimationFrame(route);
+ });
  okay.addEventListener('click',()=>note.close());
 })();
 
