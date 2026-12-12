@@ -53,7 +53,7 @@ input::placeholder{color:var(--muted);opacity:1}
 @media(min-width:751px){
  .summary{position:sticky;inset-block-start:20px;max-block-size:calc(100vh - 40px);max-block-size:calc(100dvh - 40px);display:flex;flex-direction:column;overflow:auto}
  .summary > :not(.items){flex:none}
- .summary .items{min-block-size:min(64px,18dvh);overflow-y:auto}
+ .summary .items{min-block-size:min(60px,16dvh);max-block-size:clamp(112px,32dvh,268px);overflow-y:auto;scrollbar-gutter:stable}
 }
-@media(max-width:750px){.checkout-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:750px){.checkout-grid{grid-template-columns:minmax(0,1fr)}.summary .items{max-block-size:clamp(128px,38dvh,240px);overflow-y:auto;scrollbar-gutter:stable}}
 @media(max-width:460px){.fields{gap:10px}.fields>label:not(.gift){grid-column:1/-1}.carrier-list label{font-size:18px}}
