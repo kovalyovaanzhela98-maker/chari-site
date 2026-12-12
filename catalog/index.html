@@ -1600,12 +1600,11 @@ function catalogType(product){
 // New products with listed:true enter the public catalogue; old archive items stay out.
 const catalogStock=ST.filter(p=>(p.listed===true||CHARI_POSTCARDS.includes(p))&&(!p.variantGroup||p.id===p.variantGroup));
 const shownTypes=CATALOG_TYPES.filter(([key])=>catalogStock.some(p=>catalogType(p)===key));
-let catalogCategory=shownTypes.length===1?shownTypes[0][0]:'all';
+let catalogCategory='all';
 const catalogFilters=$('.catalog-filters');
 if(STORE_PAGE==='catalog'){
-  const tabs=shownTypes.length>1?[['all','Все'],...shownTypes]:shownTypes;
+  const tabs=[['all','Все'],...shownTypes];
   catalogFilters.innerHTML=tabs.map(([key,label])=>`<button type="button" aria-controls="sgrid" data-catalog-category="${key}" aria-pressed="${key===catalogCategory}">${label}</button>`).join('');
-  if(!tabs.length) catalogFilters.style.display='none';
   if(shownTypes.some(([key])=>key!=='postcards')){
     $('.catalog-page-desc').textContent='Бумажные вещи из мастерской Чари';
   }
