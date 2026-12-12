@@ -246,8 +246,16 @@ html[data-store-page]:has(.cab-exit-dialog[open]){overflow:hidden}
 #v-account.cab-signed-in .ca-login-card h1{font:var(--store-page-title);color:#302339;margin-bottom:var(--store-intro-space)}
 
 /* Center empty results below the order filters without moving loaded rows. */
-#v-account .cab-order-list:has(.cab-orders-empty){
- min-height:clamp(190px,33svh,320px);place-items:center;padding:12px 0;text-align:center
+#v-account .cab-order-list:has(.cab-orders-empty),
+#v-account .cab .cab-address-loading{
+ box-sizing:border-box;min-height:clamp(190px,33svh,320px);display:grid;place-items:center;padding:12px 0;text-align:center
+}
+#v-account .cab .cab-address-loading{
+ margin-top:var(--cab-order-tools-offset,64px);font:inherit;color:var(--cab-dim)
+}
+#v-account .cab-content{position:relative}
+#v-account .cab-measuring-order-tools{
+ position:absolute;inset:0 0 auto;visibility:hidden;pointer-events:none
 }
 
 /* Saved addresses start at the top edge of the cabinet content. */

@@ -226,7 +226,7 @@
    const orders=orderRows.filter(o=>activeFilter==='all'||o.status===activeFilter||(activeFilter==='current'&&o.status==='transit')).sort((a,b)=>direction*(a.timestamp-b.timestamp));
    orderList.replaceChildren();
    if(orderState!=='ready'){
-    orderList.append(node('p','cab-empty-title',orderState==='loading'?'Загружаем заказы…':'Не удалось загрузить заказы'));
+    orderList.append(node('p',orderState==='loading'?'cab-empty-title cab-orders-empty':'cab-empty-title',orderState==='loading'?'Загружаем заказы…':'Не удалось загрузить заказы'));
     if(orderState==='error'){
      const retry=node('button','cab-link','Повторить');retry.type='button';retry.addEventListener('click',loadOrders);orderList.append(retry);
     }
@@ -344,7 +344,25 @@
    if(mailField.value.toLowerCase()===currentEmail.textContent.toLowerCase()){mailMessage('Это уже твоя почта');return;}
    void changeEmail('start',mailField.value);
   });
-  function tellAddress(text=''){info.textContent=text;info.hidden=!text;}
+  const orderView=orderList.closest('.cab-orders'), orderTools=orderView.querySelector('.cab-order-controls');
+  const cabinetContent=root.querySelector('.cab-content');
+  function alignAddressLoading(){
+   if(!info.classList.contains('cab-address-loading')||info.parentElement.hidden)return;
+   const wasHidden=orderView.hidden;
+   if(wasHidden){orderView.classList.add('cab-measuring-order-tools');orderView.hidden=false;}
+   const tools=orderTools.getBoundingClientRect(), panel=orderView.getBoundingClientRect();
+   const offset=tools.bottom-panel.top+parseFloat(getComputedStyle(orderTools).marginBottom);
+   if(wasHidden){orderView.hidden=true;orderView.classList.remove('cab-measuring-order-tools');}
+   info.style.setProperty('--cab-order-tools-offset',offset+'px');
+  }
+  const cabinetSize=new ResizeObserver(alignAddressLoading);
+  cabinetSize.observe(cabinetContent);
+  document.fonts?.ready.then(alignAddressLoading);
+  function tellAddress(text='',loading=false){
+   info.textContent=text;info.hidden=!text;
+   info.classList.toggle('cab-address-loading',loading);
+   if(loading)alignAddressLoading();
+  }
   function setWorking(value){
    working=value; list.setAttribute('aria-busy',String(value));
    for(const button of list.querySelectorAll('button,input'))button.disabled=value;
@@ -403,7 +421,7 @@
   }
   async function refresh(){
    if(working)return;
-   const start=version; setWorking(true); reload.hidden=true; tellAddress('Загружаем адреса…');
+   const start=version; setWorking(true); reload.hidden=true; tellAddress('Загружаем адреса…',true);
    try{const value=await transmit({action:'list'});if(version!==start)return;snapshot=value;tellAddress();renderAddresses();}
    catch(e){if(version!==start)return;tellAddress(e.status?e.message:'Не удалось загрузить адреса');reload.hidden=false;}
    finally{if(version===start)setWorking(false);}
