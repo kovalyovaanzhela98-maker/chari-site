@@ -75,7 +75,6 @@
    gift.checked&&!number&&!telegram.value.trim()?'Для подарка укажи телефон или Telegram':'';
   phone.setCustomValidity(message);
   id('gift-contact-note').hidden=!gift.checked;
-  for(const copy of form.querySelectorAll('[data-gift-optional]'))copy.hidden=gift.checked;
  }
  function initGiftHelp(){
   const help=id('gift-help'), button=id('gift-help-button'), tip=id('gift-tip');

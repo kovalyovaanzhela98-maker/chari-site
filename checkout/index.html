@@ -7,10 +7,10 @@
   <title>Оформление заказа · Чари</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/chari-page-surfaces.css?v=soft-sheets-1">
-  <link rel="stylesheet" href="/checkout/checkout.css?v=borderless-carriers-1">
+  <link rel="stylesheet" href="/checkout/checkout.css?v=quiet-placeholders-1">
   <script defer src="/chari-postcards-20261211.js?v=postcard-variants-1"></script>
   <script defer src="/chari-store-items.js?v=cart-selection-1"></script>
-  <script defer src="/checkout/checkout.js?v=summary-shadow-only-1"></script>
+  <script defer src="/checkout/checkout.js?v=quiet-placeholders-1"></script>
 
 <link rel="stylesheet" href="/chari-scroll-motion.css">
 <script defer src="/chari-scroll-motion.js"></script>
@@ -33,14 +33,14 @@
             <label class="wide"><span>Электронная почта&nbsp;<span aria-hidden="true">*</span></span>
               <input id="email" type="email" autocomplete="email" maxlength="254" required>
             </label>
-            <label for="phone"><span>Телефон <small class="optional" data-gift-optional>(необязательно)</small></span>
+            <label for="phone"><span>Телефон</span>
               <span class="phone-field">
                 <span class="phone-prefix" aria-hidden="true">+375</span>
                 <input id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" pattern="[0-9]{9}" title="Девять цифр после +375" aria-describedby="phone-format gift-contact-note">
                 <span id="phone-format" hidden>Код страны уже указан: +375. Введи оставшиеся девять цифр.</span>
               </span>
             </label>
-            <label><span>Telegram <small class="optional" data-gift-optional>(необязательно)</small></span>
+            <label><span>Telegram</span>
               <input id="telegram" type="text" placeholder="@имя" maxlength="40" aria-describedby="gift-contact-note">
             </label>
             <p class="gift-contact-note wide" id="gift-contact-note" hidden>Для подарка нужен телефон или Telegram. Можно указать оба.</p>
