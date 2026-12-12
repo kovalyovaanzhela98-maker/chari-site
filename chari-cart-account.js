@@ -303,7 +303,7 @@
    const start=version;
    mailChangeController=new AbortController();
    mailBusy=true;mailSubmit.disabled=mailCheck.disabled=mailEdit.disabled=true;
-   if(action==='start')mailMessage('Отправляем письма…');
+   if(action==='start')mailMessage('Отправляем письмо…');
    if(action==='status'&&mailPending)mailMessage('Проверяем подтверждение…');
    try{
     const response=await fetch('/api/account-email-change',{method:'POST',credentials:'same-origin',cache:'no-store',signal:mailChangeController.signal,
@@ -317,7 +317,7 @@
     if(result.email){currentEmail.textContent=result.email;address=result.email;}
     if(action==='start')showMailForm(false,false);
     mailPending=result.pendingEmail||null;mailCheck.hidden=!mailPending;
-    if(mailPending)mailMessage('Подтверди смену по ссылкам на старой и новой почте. Затем нажми «Проверить подтверждение».');
+    if(mailPending)mailMessage('Перейди по ссылке в письме на новом адресе. Затем нажми «Проверить подтверждение».');
     else if(updated)mailMessage('Почта обновлена');
     else if(action==='status')mailMessage();
    }catch(e){if(start===version&&e.name!=='AbortError'&&(action==='start'||mailPending))mailMessage(e instanceof TypeError||e instanceof SyntaxError?'Не удалось связаться с кабинетом. Попробуй ещё раз':e.message);}

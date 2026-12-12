@@ -150,7 +150,9 @@
 #v-account .cab-sidebar-exit{margin-top:auto;border:0;padding:0}
 #v-account .cab-profile-status{min-width:0}
 #v-account .cab-email-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;padding:0 0 19px}
-#v-account .cab-email-row:has(.cab-email-edit[aria-expanded="true"]){border-bottom:1px solid var(--cab-rule)}
+#v-account .cab-email-row:has(.cab-email-edit[aria-expanded="true"]),
+#v-account .cab-profile:has(.cab-email-check:not([hidden])) .cab-email-row{border-bottom:1px solid var(--cab-rule)}
+#v-account .cab-profile:has(.cab-email-check:not([hidden])) .cab-email-message{margin-top:26px}
 #v-account .cab-email-row>div{min-width:0}
 #v-account .cab #ca-account-email{font-size:inherit}
 #v-account .cab-email-edit{margin-inline-start:auto;white-space:nowrap}
