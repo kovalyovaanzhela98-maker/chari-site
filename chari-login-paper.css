@@ -249,3 +249,7 @@ html[data-store-page]:has(.cab-exit-dialog[open]){overflow:hidden}
 #v-account .cab-order-list:has(.cab-orders-empty){
  min-height:clamp(190px,33svh,320px);place-items:center;padding:12px 0;text-align:center
 }
+
+/* Saved addresses start at the top edge of the cabinet content. */
+#v-account .cab-address-list:has(>.cab-address-card){margin-block-start:0}
+#v-account .cab-address-list>.cab-address-card:first-child{padding-block-start:0;align-items:start}
