@@ -1082,7 +1082,7 @@ footer{background:var(--blue);color:#fff}
 <link rel="stylesheet" href="/field-hero.css?v=product-browse-1">
 <link rel="stylesheet" href="/chari-pages.css?v=catalog-filters-1">
 <link rel="stylesheet" href="/chari-cart-account.css?v=shared-side-grid-1">
-<link rel="stylesheet" href="/chari-login-paper.css?v=login-title-gap-1">
+<link rel="stylesheet" href="/chari-login-paper.css?v=locality-1">
 <link rel="stylesheet" href="/favorites.css?v=scroll-motion-1">
 <script id="chari-entry-position">
 const STORE_PAGE=document.documentElement.dataset.storePage;
@@ -1099,7 +1099,7 @@ const entrySections=new Set(['#catalog','#catalog-products','#stickers','#box','
 if(entrySections.has(location.hash)) history.replaceState(history.state,'',location.pathname+location.search);
 </script>
 <link rel="stylesheet" href="/ticket-buttons.css?v=cart-edge-2">
-<link rel="stylesheet" href="/chari-bag-layout.css?v=cart-selection-2">
+<link rel="stylesheet" href="/chari-bag-layout.css?v=cart-selection-3">
 <style>
 @font-face{font-family:ChariCookie;src:url('/fonts/tt2020-style-e.woff2') format('woff2');font-display:swap}
 html:has(.chari-cookie-dialog[open]){overflow:hidden}
@@ -1450,12 +1450,6 @@ html:has(.chari-cookie-dialog[open]){overflow:hidden}
       <a class="ca-primary" data-ticket="ink" id="bagCheckoutOpen" href="/checkout/">Оформить заказ</a>
     </div>
   </div>
-  <dialog class="bag-dialog bag-lightbox" id="bagPhoto" aria-label="Фото товара">
-    <div class="bag-lightbox-paper">
-      <button class="bag-close" type="button" data-bag-close aria-label="Закрыть фото"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-      <img alt="">
-    </div>
-  </dialog>
   </div>
 </div>
 </main>
@@ -1678,8 +1672,6 @@ $('#layer').addEventListener('click',e=>{
   if(button&&button.getAttribute('aria-pressed')!=='true')openItem(button.dataset.variant,{switching:true});
 });
 document.addEventListener('click',e=>{ const o=e.target.closest('[data-open]'); if(o){ openItem(o.dataset.open); } });
-const bagPhoto=$('#bagPhoto'),bagPhotoImg=bagPhoto.querySelector('img');
-let bagPricePreviewTarget;
 const bagPrice=x=>`${x.p} BYN${x.club?' / месяц':''}`;
 const bagTitle=x=>x.club?x.n:catalogTitle(x)+(x.variant?' · '+x.variant:'');
 const bagCloseGlyph=`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
@@ -1689,7 +1681,7 @@ function renderCart(){
   $('#cartN').textContent=items.length||'';
   $('#cartList').innerHTML=items.map(x=>`<article class="bag-item bag-cart-item">
     <label class="bag-check-target"><input type="checkbox" data-bag-check="${x.id}" aria-labelledby="cart-name-${x.id}" ${excluded.has(x.id)?'':'checked'}></label>
-    <button class="bag-photo-trigger" type="button" data-bag-photo="${x.id}" aria-label="Увеличить фото: ${bagTitle(x)}" aria-haspopup="dialog"><img src="${IMG(x.img)}" alt=""></button>
+    <div class="bag-photo-trigger"><img src="${IMG(x.img)}" alt=""></div>
     <div class="bag-product-info"><strong id="cart-name-${x.id}">${bagTitle(x)}</strong></div>
     <button type="button" class="bag-remove" data-bag-remove="${x.id}" aria-label="Убрать из корзины: ${bagTitle(x)}">${bagCloseGlyph}</button>
     <span class="bag-line-price">${bagPrice(x)}</span>
@@ -1717,13 +1709,6 @@ function updateCartSelection(){
   else {link.removeAttribute('href');link.setAttribute('aria-disabled','true');link.tabIndex=-1;}
   $('#cartDeliveryNote').textContent=selected?'Доставка включена':'Выбери товары для оформления';
   $('#cartTotal').textContent=sum+' BYN'+(selected===1&&picked[0].club?' / месяц':'');
-}
-function showBagPhoto(button){
-  if(bagPhoto.open||route.cur!=='apply')return;
-  const x=ALL.find(p=>p.id===button.dataset.bagPhoto);if(!x)return;
-  bagPricePreviewTarget=button;
-  bagPhotoImg.src=IMG(x.img);bagPhotoImg.alt=bagTitle(x);
-  bagPhoto.showModal();
 }
 $('#bagSelection').addEventListener('click',e=>{
   const button=e.target.closest('button[data-bag-choice]');
@@ -1755,15 +1740,17 @@ const cartReviewObserver=new ResizeObserver(syncCartReviewHeight);
 cartReviewObserver.observe(cartReviewBar,{box:'border-box'});
 syncCartReviewHeight();
 bagList.addEventListener('click',e=>{
-  const photo=e.target.closest('[data-bag-photo]'),remove=e.target.closest('[data-bag-remove]');
-  if(photo){showBagPhoto(photo);return}
-  if(!remove)return;
+  const remove=e.target.closest('[data-bag-remove]');
+  if(!remove){
+    if(!e.target.closest('.bag-check-target')){
+      e.target.closest('.bag-cart-item')?.querySelector('[data-bag-check]')?.click();
+    }
+    return;
+  }
   const index=[...bagList.querySelectorAll('[data-bag-remove]')].indexOf(remove);
   cart=cart.filter(id=>id!==remove.dataset.bagRemove);upd();
   (bagList.querySelectorAll('[data-bag-remove]')[index]||bagList.querySelector('[data-bag-remove]')||bagList.querySelector('a'))?.focus({preventScroll:true});
 });
-bagPhoto.addEventListener('click',e=>{if(e.target===bagPhoto||e.target.closest('[data-bag-close]'))bagPhoto.close();});
-bagPhoto.addEventListener('close',()=>{if(route.cur==='apply'&&bagPricePreviewTarget?.isConnected)bagPricePreviewTarget.focus({preventScroll:true});});
 const LIVE=location.protocol==='https:'&&location.hostname==='chari.by';
 function src(){ try{ let s=sessionStorage.getItem('chari-src'); if(!s){ const u=new URLSearchParams(location.search).get('utm_source'); const r=document.referrer&&!document.referrer.includes(location.host)?new URL(document.referrer).hostname.replace(/^www\./,''):''; s=u||r||'прямой заход'; sessionStorage.setItem('chari-src',s);} return s; }catch(e){ return 'неизвестно'; } }
 function upd(){ store.set('chari-cart2',cart); render(); renderCart(); renderFavorites(); }
@@ -1848,7 +1835,6 @@ function route(){
   const el=!VIEWS.includes(h)&&document.getElementById(h);
   const anchor=STORE_PAGE==='home'&&el&&$('#v-home')?.contains(el)?h:null;
   const v=h==='favorites'?'favorites':h==='account'?'account':h==='apply'?'apply':STORE_PAGE==='delivery'?'delivery':'home';
-  if(v!=='apply'){if(bagPhoto.open)bagPhoto.close();}
   route.cur=v; VIEWS.forEach(n=>$('#v-'+n).hidden=n!==v);
   updateHeader(v);
   for(const a of $$('#hdr .hr a[href="#apply"],#hdr .hr a[href="#account"],#hdr .hr a[href="#favorites"]')){
@@ -1904,5 +1890,6 @@ upd(); route();
 <script src="/customer.js?v=cart-selection-1"></script>
 <script src="/currency-picker.js"></script>
 <script src="/transition-flower.js?v=wave-1"></script>
-<script src="/chari-cart-account.js?v=login-no-intro-1"></script>
+<script src="/chari-city-picker.js?v=1"></script>
+<script src="/chari-cart-account.js?v=locality-1"></script>
 </body></html>

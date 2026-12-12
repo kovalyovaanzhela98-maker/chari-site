@@ -192,7 +192,7 @@
      <form id="cab-address-form" class="cab-address-form" hidden>
       <div><label for="cab-label">Как назвать адрес?</label><input id="cab-label" name="label" placeholder="Например, «Мой» или «Подруги»" maxlength="48" autocomplete="off" required></div>
       <div><label for="cab-method">Способ доставки</label><select id="cab-method" name="method"><option value="belpost">Белпочта</option><option value="europost">Европочта</option></select></div>
-      <div><label for="cab-city">Город или населённый пункт</label><input id="cab-city" name="city" maxlength="100" autocomplete="address-level2" required></div>
+      <div class="cab-city-picker"><label for="cab-city">Город или населённый пункт</label><input id="cab-city" name="city" maxlength="100" autocomplete="off" inputmode="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="cab-city-options" pattern="[^0-9]+" required><ul id="cab-city-options" class="cab-city-options" role="listbox" aria-label="Населённые пункты Беларуси" hidden></ul></div>
       <div><label for="cab-detail">Адрес и индекс</label><input id="cab-detail" name="address" maxlength="220" autocomplete="street-address" required></div>
       <label class="cab-check"><input name="make_primary" type="checkbox"> Сделать основным</label>
       <p class="cab-hint">Адрес сохранится в аккаунте. <a href="/policy/#account-data" target="_blank" rel="noopener">Подробнее о данных</a></p>
@@ -216,6 +216,7 @@
   session.append(root);
   const el=k=>root.querySelector(k), list=el('.cab-address-list'), info=el('.cab-addresses > .cab-message'), reload=el('.cab-reload'),
     add=el('.cab-address-add'), addressForm=el('#cab-address-form'), field=addressForm.elements, orderList=el('.cab-order-list');
+  const closeCityPicker=window.CHARI_CITY_PICKER?.(field.city,el('#cab-city-options'));
   const exitDialog=el('#cab-exit-dialog'), stay=exitDialog.querySelector('[value=no]');
   exitDialog.addEventListener('cancel',e=>{e.preventDefault();exitDialog.close('no');});
   exitDialog.addEventListener('close',()=>{if(exitDialog.returnValue==='yes')void performLogout();});
@@ -377,6 +378,7 @@
    addressForm.querySelector('button[type=submit]').disabled=value;
   }
   function editor(open,current=null,returnFocus=true){
+   closeCityPicker?.();
    editing=current?.id||null;
    addressForm.hidden=!open;add.setAttribute('aria-expanded',String(open));add.hidden=open||working||!snapshot;
    addressForm.reset(); field.label.value=current?.label||'';field.method.value=current?.method||'belpost';

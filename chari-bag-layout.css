@@ -207,3 +207,6 @@ body:has(#v-favorites:not([hidden]))>footer{flex:none}
 #v-apply .bag-selection-actions button[aria-disabled="true"]{opacity:.55;cursor:default}
 #v-apply .bag-selection-actions button:focus-visible{outline:2px solid #524057;outline-offset:3px}
 #v-apply #bagCheckoutOpen[data-unavailable]{opacity:.55;cursor:default;filter:none;transform:none}
+
+/* The whole cart tile toggles its existing checkbox. */
+#cartList .bag-cart-item,#cartList .bag-photo-trigger{cursor:pointer}

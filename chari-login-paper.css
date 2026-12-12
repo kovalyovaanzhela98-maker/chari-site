@@ -284,3 +284,16 @@ html[data-store-page]:has(.cab-exit-dialog[open]){overflow:hidden}
 #v-account:not(.cab-signed-in) .ca-login-card:has(> #ca-login-intro[hidden] + #ca-opening-note[hidden] + .ca-login-form:not([hidden])) > h1{
  margin-block-end:calc(var(--login-title-space) / 1.5)
 }
+
+/* CHARI address suggestions, matching the currency and date dropdowns. */
+#v-account .cab-city-picker{position:relative}
+#v-account .cab-city-options{
+ position:absolute;z-index:6;inset:calc(100% + 6px) 0 auto;list-style:none;margin:0;padding:5px;
+ max-height:min(290px,42vh);overflow-y:auto;scrollbar-gutter:stable;
+ border:1px solid #fffaf063;border-radius:10px;background:#fff8eced;
+ backdrop-filter:blur(16px) saturate(122%);box-shadow:0 6px 21px #29213228
+}
+#v-account .cab-city-options[hidden]{display:none}
+#v-account .cab-city-options li{min-height:44px;display:flex;align-items:center;padding:8px 11px;color:var(--cab-ink);cursor:pointer}
+#v-account .cab-city-options li+li{border-top:1px solid var(--cab-rule)}
+#v-account .cab-city-options li:hover,#v-account .cab-city-options li[aria-selected="true"]{background:#ccc3d14a}
