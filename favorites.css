@@ -125,3 +125,13 @@ html[data-store-page="home"]:has(> body > #scrapLoader > canvas){
 #sgrid .catalog-save svg{width:36px;height:36px}
 #layer .product-dialog .product-favorite svg{width:45px;height:45px}
 #favoritesList .favorite-remove svg{width:34.5px;height:34.5px}
+
+/* A feathered highlight on the photo keeps the outline legible. */
+#sgrid .catalog-save{top:15px;right:15px}
+#sgrid .catalog-save svg{stroke-width:10}
+#layer .product-dialog .product-favorite .favorite-shape{stroke-width:.875px}
+#catalog #sgrid.sgrid .catalog-card .pim::after{
+ content:"";position:absolute;inset:0;display:block;width:auto;height:auto;
+ z-index:3;pointer-events:none;border-radius:inherit;
+ background:radial-gradient(ellipse 52px 50px at right 37px top 37px,#fff8f1d9 0%,#fff8f18c 43%,#fff8f100 100%);
+}
