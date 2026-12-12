@@ -178,7 +178,7 @@
         <span>Сортировка по дате</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
        </button>
        <div id="cab-date-options" class="cab-date-options" aria-label="Порядок сортировки" role="group" hidden>
-        <button type="button" data-sort="all" hidden>Все</button><button type="button" data-sort="desc">Сначала новые</button><button type="button" data-sort="asc">Сначала старые</button>
+        <button type="button" data-sort="all" hidden>Без сортировки</button><button type="button" data-sort="desc">Сначала новые</button><button type="button" data-sort="asc">Сначала старые</button>
        </div>
       </div>
      </div>
@@ -262,9 +262,9 @@
    }else if(focus)orderDateTrigger.focus();
   }
   function showDateLabel(){
-   const label=orderSort?dateOptions.find(o=>o.dataset.sort===orderSort).textContent:'Сортировка по дате';
+   const label=dateChosen?dateOptions.find(o=>o.dataset.sort===(orderSort||'all')).textContent:'Сортировка по дате';
    orderDateTrigger.querySelector('span').textContent=label;
-   orderDateTrigger.setAttribute('aria-label',orderSort?'Сортировка по дате: '+label:label);
+   orderDateTrigger.setAttribute('aria-label',dateChosen?'Сортировка по дате: '+label:label);
    for(const o of dateOptions)o.setAttribute('aria-pressed',String(o.dataset.sort===(orderSort||'all')&&dateChosen));
   }
   orderDateTrigger.addEventListener('click',()=>setDateOpen(dateMenu.hidden,false));
