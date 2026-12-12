@@ -115,4 +115,4 @@ html[data-store-page="home"]:has(> body > #scrapLoader > canvas){
 
 #sgrid .catalog-save{top:15px;right:15px}
 #sgrid .catalog-save svg{stroke-width:10}
-#layer .product-dialog .product-favorite .favorite-shape{stroke-width:.875px}
+#layer .product-dialog .product-favorite[aria-pressed=false] .favorite-shape{stroke-width:2px;stroke-opacity:.55}
