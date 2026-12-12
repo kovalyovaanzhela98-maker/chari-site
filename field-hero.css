@@ -891,3 +891,7 @@ footer .fwrap{
  .product-dialog .product-favorite:hover{transform:translateY(-2px)}
  .product-dialog .product-favorite:active{transform:translateY(1px)}
 }
+
+/* Storefront header stays clear over each entry surface. */
+#hdr.over-light:not(.scrolled),html:is([data-store-page="catalog"],[data-store-page="delivery"]) #hdr:not(.scrolled){color:#35293b}
+#hdr:not(.scrolled):is(.over-light,.over-ticker) :is(.account-link,.favorites-link,.pillbtn.cartbtn,.currency-control,.burger):focus-within{outline-color:#35293b}

@@ -1,3 +1,11 @@
+/* Catalogue is the reference scale for storefront page intros. */
+:root{
+ --store-intro-space:clamp(28px,4.2vw,62px);
+ --store-page-top:calc(var(--field-nav,72px) + 10px + var(--store-intro-space));
+ --store-page-title:400 clamp(54px,7vw,112px)/.91 "Santa Catarina",serif;
+ --store-page-desc:400 20px/1.35 "TT2020 Style E",monospace;
+ --store-title-gap:17px;
+}
 /* Separate storefront pages, sharing the homepage's grid, fonts and navigation. */
 html[data-store-page="catalog"] #v-home > :not(#catalog){display:none!important}
 #hdr nav.main a[aria-current="page"],.sheet nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:.35em;text-decoration-thickness:1px}
@@ -5,8 +13,8 @@ html[data-store-page="catalog"] #catalog{padding-top:calc(var(--field-nav,72px) 
 #catalog .catalog-page-intro{display:none}
 html[data-store-page="catalog"] #catalog .catalog-intro-copy,html[data-store-page="catalog"] #catalog .catalog-cta{display:none}
 html[data-store-page="catalog"] #catalog .catalog-page-intro{display:block}
-html[data-store-page="catalog"] #catalog .catalog-heading h1,.ship-page h1{font:400 clamp(54px,7vw,112px)/.91 "Santa Catarina",serif;color:#302339;margin:0 0 17px}
-#catalog .catalog-page-intro .catalog-page-desc{font:400 20px/1.35 "TT2020 Style E",monospace;color:#473343;max-width:37ch;margin:0}
+html[data-store-page="catalog"] #catalog .catalog-heading h1,.ship-page h1{font:var(--store-page-title);color:#302339;margin:0 0 var(--store-title-gap)}
+#catalog .catalog-page-intro .catalog-page-desc{font:var(--store-page-desc);color:#473343;max-width:37ch;margin:0}
 html[data-store-page="catalog"] #catalog #sgrid.sgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2.1vw,30px);overflow:visible;overscroll-behavior:auto;scroll-snap-type:none}
 html[data-store-page="catalog"] #catalog #sgrid.sgrid .catalog-card .pn{overflow-wrap:anywhere}
 html[data-store-page="catalog"] #catalog #sgrid.sgrid .catalog-card .pinfo{min-height:84px}

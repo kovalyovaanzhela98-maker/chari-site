@@ -232,3 +232,7 @@
 html[data-store-page]:has(.cab-exit-dialog[open]){overflow:hidden}
 
 #v-account #ca-login-code .ca-email-notice{margin-block-start:14px}
+
+/* The signed-in page follows the catalogue; the centered sign-in card remains unchanged. */
+#v-account.cab-signed-in{padding-top:var(--store-page-top)}
+#v-account.cab-signed-in .ca-login-card h1{font:var(--store-page-title);color:#302339;margin-bottom:var(--store-intro-space)}

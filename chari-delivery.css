@@ -122,3 +122,6 @@
  .ds .ds-art{aspect-ratio:auto;min-height:0;padding:16px clamp(18px,7vw,35px)}
  .ds .ds-art img{width:min(100%,360px)}
 }
+
+.ds .ds-intro h1{font:var(--store-page-title);color:#302339;letter-spacing:-.01em;margin-bottom:var(--store-title-gap)}
+.ds .ds-intro>p:not(.ds-eyebrow){font:var(--store-page-desc)}

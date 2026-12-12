@@ -1079,10 +1079,10 @@ footer{background:var(--blue);color:#fff}
 }
 @media(prefers-reduced-motion:reduce){#sgrid.sgrid .catalog-card .pim:hover img{transition:none;transform:none;object-fit:contain;padding:10%}}
 </style>
-<link rel="stylesheet" href="/field-hero.css?v=postcard-variants-1">
-<link rel="stylesheet" href="/chari-pages.css?v=card-edges-20261211">
+<link rel="stylesheet" href="/field-hero.css?v=header-surfaces-1">
+<link rel="stylesheet" href="/chari-pages.css?v=catalog-type-scale-1">
 <link rel="stylesheet" href="/chari-cart-account.css?v=shared-side-grid-1">
-<link rel="stylesheet" href="/chari-login-paper.css?v=orders-toolbar-1">
+<link rel="stylesheet" href="/chari-login-paper.css?v=catalog-type-scale-1">
 <link rel="stylesheet" href="/favorites.css?v=chari-release-email">
 <script id="chari-entry-position">
 const STORE_PAGE=document.documentElement.dataset.storePage;
@@ -1091,7 +1091,7 @@ const entrySections=new Set(['#catalog','#catalog-products','#stickers','#box','
 if(entrySections.has(location.hash)) history.replaceState(history.state,'',location.pathname+location.search);
 </script>
 <link rel="stylesheet" href="/ticket-buttons.css?v=chari-layout-20261211">
-<link rel="stylesheet" href="/chari-bag-layout.css?v=1">
+<link rel="stylesheet" href="/chari-bag-layout.css?v=cart-rows-1">
 <style>
 @font-face{font-family:ChariCookie;src:url('/fonts/tt2020-style-e.woff2') format('woff2');font-display:swap}
 html:has(.chari-cookie-dialog[open]){overflow:hidden}
@@ -1812,13 +1812,22 @@ document.addEventListener('keydown',e=>{
   else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}
 });
 function updateHeader(v=route.cur){
-  const header=$('#hdr'), band=$('#v-home > .band'), b=band.getBoundingClientRect(), cutoff=header.getBoundingClientRect().bottom;
-  const solid=STORE_PAGE!=='home'||v!=='home'||$('#catalog').getBoundingClientRect().top<=1;
+  const header=$('#hdr'),darkHero=STORE_PAGE==='home'&&v==='home';
+  const position=header.getBoundingClientRect();
+  const next=darkHero?$('#catalog'):v==='delivery'?$('#v-delivery .ds-section'):
+   v==='home'&&STORE_PAGE==='catalog'?$('#catalog-products'):
+   v==='apply'?$('#cartList .bag-cart-item'):v==='favorites'?$('#favoritesList .favorite-row'):
+   v==='account'?$('#v-account.cab-signed-in .cab'):null;
+  const solid=!!next&&scrollY>0&&next.getBoundingClientRect().top<=(darkHero?1:position.bottom);
+  const band=darkHero?$('#v-home > .band').getBoundingClientRect():null;
   header.classList.toggle('scrolled',solid);
-  header.classList.toggle('over-ticker',!solid&&b.top<cutoff&&b.bottom>0);
+  header.classList.toggle('over-ticker',!solid&&!!band&&band.top<position.bottom&&band.bottom>position.top);
+  header.classList.toggle('over-light',!darkHero);
 }
 addEventListener('resize',()=>updateHeader(),{passive:true});
-addEventListener('scroll',updateHeader,{passive:true});
+addEventListener('scroll',()=>updateHeader(),{passive:true});
+addEventListener('load',()=>updateHeader(),{once:true});
+document.fonts?.ready.then(()=>updateHeader());
 
 const VIEWS=['home','apply','account','delivery','favorites'];
 const navCurrent=key=>key===STORE_PAGE?'aria-current="page"':'';
@@ -1864,6 +1873,7 @@ function route(){
   if(h==='site-content') requestAnimationFrame(()=>$('#site-content').focus());
   else if(anchor) scrollToSection(el);
   else scrollTo(0,0);
+ requestAnimationFrame(()=>updateHeader());
 }
 addEventListener('hashchange',route);
 document.addEventListener('click',event=>{

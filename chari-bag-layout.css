@@ -87,3 +87,50 @@ html:has(.bag-dialog[open]){overflow:hidden}
 @media(max-width:870px){.bag-list{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:730px){.bag-checkout-grid{grid-template-columns:minmax(0,1fr)}.bag-order-summary{grid-row:1}}
 @media(max-width:520px){.ca-cart-page .ca-cart-head a{grid-column:1;grid-row:auto;justify-self:start;margin-top:3px}.bag-item{gap:6px 9px}.bag-dialog-paper>.bag-close{inset:4px 4px auto auto}.bag-summary-total,.bag-total>div{font-size:22px}}
+
+/* Cart items stack as individual tiles. Favorites keep their own layout. */
+#cartList.bag-list{grid-template-columns:minmax(0,1fr);gap:clamp(10px,1vw,14px)}
+#cartList .bag-cart-item{
+ --bag-row-tone:#ede4ee;
+ grid-template-columns:clamp(66px,8vw,104px) minmax(0,1fr) auto;
+ grid-template-rows:auto minmax(8px,1fr) auto;
+ gap:3px clamp(10px,1.8vw,27px);
+ min-height:clamp(112px,11vw,145px);
+ padding:clamp(11px,1.4vw,20px) clamp(12px,1.7vw,25px);
+ background:var(--bag-row-tone);
+ border:0;
+}
+#cartList .bag-cart-item:nth-child(even){--bag-row-tone:#f0e5dc}
+#cartList .bag-cart-item .bag-photo-trigger{aspect-ratio:auto;align-self:stretch}
+#cartList .bag-cart-item img{height:clamp(72px,8vw,106px)}
+#cartList .bag-product-info{padding-block:5px}
+#cartList .bag-remove{margin-block-start:-6px;margin-inline-end:-7px}
+#cartList .bag-line-price{padding-block-end:3px}
+@media(max-width:520px){
+ #cartList .bag-cart-item{grid-template-areas:"photo detail cross" "photo detail ." "photo price price";padding:10px 12px}
+ #cartList .bag-remove{margin-block-start:-5px;margin-inline-end:-7px}
+ #cartList .bag-product-info{padding-block:2px}
+}
+
+/* Same outer grid and headline scale as the catalogue. */
+.ca-cart-page{padding-top:var(--store-page-top)}
+.ca-cart-page .apx{row-gap:var(--store-intro-space)}
+.ca-cart-page .ca-cart-head{padding-bottom:0;border-bottom:0;row-gap:var(--store-title-gap)}
+.ca-cart-page .ca-cart-head h1{font:var(--store-page-title);color:#302339;letter-spacing:-.01em}
+.ca-cart-page .ca-cart-head p:not(.ca-kicker){font:var(--store-page-desc);color:#473343}
+
+/* Favorited items keep roomy cards; three fit across the desktop catalogue grid. */
+#favoritesList.bag-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.1vw,30px)}
+#favoritesList .favorite-row{
+ grid-template-columns:clamp(67px,7vw,120px) minmax(0,1fr) 40px;
+ min-height:clamp(145px,14vw,205px);gap:6px clamp(9px,1vw,16px);
+ padding:clamp(12px,1.55vw,24px);background:#eee5ee;border:0;
+}
+#favoritesList .favorite-row:nth-child(3n+2){background:#f0e5dc}
+#favoritesList .favorite-row:nth-child(3n+3){background:#e8e9dc}
+#favoritesList .favorite-row .favorite-details{padding-block-start:5px}
+#favoritesList .favorite-row .favorite-media{align-self:stretch;aspect-ratio:auto}
+#favoritesList .favorite-row img{max-height:140px}
+#favoritesList .favorite-row .favorite-remove{margin-block-start:-6px;margin-inline-end:-7px}
+@media(max-width:1023px){#favoritesList.bag-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:679px){#favoritesList.bag-list{grid-template-columns:minmax(0,1fr)}}
