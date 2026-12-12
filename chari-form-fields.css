@@ -4,19 +4,19 @@
  --field-focus-fill:#dcd8e4;
  --field-error-fill:#f4dfdf;
 }
-:is(body,#v-account,#v-apply,#site-content,#order) :is(input:not([type=checkbox],[type=radio],[type=hidden],[type=range],[type=file],[type=button],[type=submit],[type=reset],[type=color],[type=image]),textarea) {
+:is(body,#v-account,#v-apply,#site-content,#order) :is(input:not([type=checkbox],[type=radio],[type=hidden],[type=range],[type=file],[type=button],[type=submit],[type=reset],[type=color],[type=image]),textarea):not([hidden]) {
  border:0;background-color:var(--field-fill);box-shadow:none;
 }
-:is(body,#v-account,#v-apply,#site-content,#order) :is(input:not([type=checkbox],[type=radio],[type=hidden],[type=range],[type=file],[type=button],[type=submit],[type=reset],[type=color],[type=image]),textarea):focus {
+:is(body,#v-account,#v-apply,#site-content,#order) :is(input:not([type=checkbox],[type=radio],[type=hidden],[type=range],[type=file],[type=button],[type=submit],[type=reset],[type=color],[type=image]),textarea):not([hidden]):focus {
  outline:0;border:0;background-color:var(--field-focus-fill);box-shadow:none;
 }
-:is(body,#v-account,#v-apply,#site-content,#order) :is(input:not([type=checkbox],[type=radio]),textarea)[aria-invalid="true"] {
+:is(body,#v-account,#v-apply,#site-content,#order) :is(input:not([type=checkbox],[type=radio]),textarea):not([hidden])[aria-invalid="true"] {
  border:0;background-color:var(--field-error-fill);
 }
 :is(#v-apply,body) .apx-tg{border:0;background-color:var(--field-fill)}
 :is(#v-apply,body) .apx-tg:focus-within{border:0;outline:0;box-shadow:none;background-color:var(--field-focus-fill)}
-:is(#v-apply,body) .apx-tg>input:is(input,:focus){background:transparent}
+:is(#v-apply,body) .apx-tg>input:not([hidden]):is(input,:focus){background:transparent}
 @media(forced-colors:active){
- :is(body,#v-account,#v-apply,#site-content,#order) :is(input:not([type=checkbox],[type=radio],[type=hidden],[type=range],[type=file],[type=button],[type=submit],[type=reset],[type=color],[type=image]),textarea){border:1px solid FieldText}
- :is(body,#v-account,#v-apply,#site-content,#order) :is(input:not([type=checkbox],[type=radio],[type=hidden],[type=range],[type=file],[type=button],[type=submit],[type=reset],[type=color],[type=image]),textarea):focus{outline:2px solid Highlight;outline-offset:2px}
+ :is(body,#v-account,#v-apply,#site-content,#order) :is(input:not([type=checkbox],[type=radio],[type=hidden],[type=range],[type=file],[type=button],[type=submit],[type=reset],[type=color],[type=image]),textarea):not([hidden]){border:1px solid FieldText}
+ :is(body,#v-account,#v-apply,#site-content,#order) :is(input:not([type=checkbox],[type=radio],[type=hidden],[type=range],[type=file],[type=button],[type=submit],[type=reset],[type=color],[type=image]),textarea):not([hidden]):focus{outline:2px solid Highlight;outline-offset:2px}
 }
