@@ -931,3 +931,12 @@ footer .fwrap{
  #catalog .catalog-intro:has(.catalog-cta){align-items:center}
  #catalog .catalog-intro>.catalog-cta{position:relative;inset-block-start:clamp(-11px,-.69vw,-4px)}
 }
+
+/* Winter hero crop: leave the snow bank open behind the stamp. */
+.field-hero{background:#dce1f4}
+.field-photo{object-position:70% 91%}
+.field-scene::after{background:linear-gradient(180deg,#2c365c9c 0%,#2c365c25 87px,transparent 174px)}
+@media(max-width:767px) and (orientation:portrait){
+ .field-photo{height:46.5%;object-position:88% 100%;mask-image:linear-gradient(#000 96%,transparent)}
+ .field-scene{background:#efedf5}
+}
