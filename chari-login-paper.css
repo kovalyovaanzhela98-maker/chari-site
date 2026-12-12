@@ -19,11 +19,6 @@
 #v-account .ca-login-card::after{
  inset:0;border:1px solid #6b403b26;border-radius:0;
 }
-#v-account .ca-login-mark{
- display:grid;place-items:center;width:53px;height:53px;margin:0 auto 13px;
- color:#6b403b;background:#f7ddd5;transform:rotate(-8deg);
-}
-#v-account .ca-login-mark svg{width:37px;height:37px;}
 #v-account .ca-login-card h1{
  font-size:clamp(35px,4.2vw,57px);font-weight:500;line-height:1.04;color:var(--login-ink);
 }
@@ -59,8 +54,6 @@
 #v-account .ca-login-back:hover{text-decoration-thickness:2px;}
 @media (max-width:520px){
  #v-account.ca-account{padding-top:calc(var(--field-nav,64px) + 23px);padding-bottom:32px}
- #v-account .ca-login-mark{width:46px;height:46px;margin-bottom:12px}
- #v-account .ca-login-mark svg{width:32px;height:32px}
  #v-account .ca-login-intro{margin:12px auto 16px}
  #v-account .ca-login-card h1{font-size:clamp(32px,9vw,44px)}
 }
@@ -77,7 +70,7 @@
 }
 #v-account.cab-signed-in::before{opacity:.12}
 #v-account.cab-signed-in .ca-login-card{width:min(100%,calc(1600px - var(--home-gutter-left) - var(--home-gutter-right)));background:none;box-shadow:none;padding:0;text-align:left}
-#v-account.cab-signed-in .ca-login-card::after,#v-account.cab-signed-in .ca-login-mark{display:none}
+#v-account.cab-signed-in .ca-login-card::after{display:none}
 #v-account.cab-signed-in .ca-login-card h1{font-size:clamp(39px,6.1vw,76px);margin:0 0 clamp(21px,4vw,47px);text-wrap:initial}
 #v-account .cab{
  --cab-ink:#414a64;--cab-dim:#584b60;--cab-rule:#6b57714d;display:grid;grid-template-columns:clamp(184px,22%,265px) minmax(0,1fr);
@@ -282,3 +275,6 @@ html[data-store-page]:has(.cab-exit-dialog[open]){overflow:hidden}
 #v-account .cab-address-add[hidden]{display:none}
 #v-account .cab-sidebar-exit .cab-ticket{box-sizing:border-box;block-size:48px}
 @media(min-width:681px){#v-account .cab-address-add{inline-size:calc(clamp(184px,22cqw,265px) - clamp(14px,2.4vw,34px) - 1px)}}
+
+/* Compact consent; the separately nested remember-login checkbox keeps its normal type. */
+#v-account #emailForm > .ca-email-notice > span{font-size:16px;line-height:1.35}
