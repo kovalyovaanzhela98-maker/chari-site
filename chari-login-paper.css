@@ -81,7 +81,7 @@
 #v-account .cab-side{border-inline-end:1px solid var(--cab-rule);padding:3px clamp(14px,2.4vw,34px) 0 0;min-width:0}
 #v-account .cab-menu{display:grid;gap:4px}
 #v-account .cab-nav{
- display:flex;align-items:center;padding:9px 10px 9px 26px;border:0;
+ display:flex;align-items:center;padding:9px 18px;border:0;
  min-height:46px;color:var(--cab-ink);text-decoration:none
 }
 #v-account .cab-nav:hover{background:#ccc3d133}
@@ -128,7 +128,7 @@
  #v-account .cab{grid-template-columns:minmax(0,1fr);gap:16px;min-height:0}
  #v-account .cab-side{border-inline-end:0;border-bottom:1px solid var(--cab-rule);padding:0 0 8px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
  #v-account .cab-menu{display:flex;flex-wrap:wrap;gap:4px 8px}
- #v-account .cab-nav{padding:8px 7px 8px 14px;min-height:44px}
+ #v-account .cab-nav{padding:8px 11px;min-height:44px}
  #v-account .cab-sidebar-exit{border:0;margin:0;padding:0}
  #v-account .cab-profile-status{flex-basis:100%}
 }
