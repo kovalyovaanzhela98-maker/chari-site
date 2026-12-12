@@ -115,12 +115,13 @@ html:has(.bag-dialog[open]){overflow:hidden}
 /* Same outer grid and headline scale as the catalogue. */
 .ca-cart-page{padding-top:var(--store-page-top)}
 .ca-cart-page .apx{row-gap:var(--store-intro-space)}
+#v-apply #applyMain{row-gap:calc(var(--store-intro-space)/2)}
 .ca-cart-page .ca-cart-head{padding-bottom:0;border-bottom:0;row-gap:var(--store-title-gap)}
 .ca-cart-page .ca-cart-head h1{font:var(--store-page-title);color:#302339;letter-spacing:-.01em}
 .ca-cart-page .ca-cart-head p:not(.ca-kicker){font:var(--store-page-desc);color:#473343}
 
 /* Favorited items keep roomy cards; three fit across the desktop catalogue grid. */
-#favoritesList.bag-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.1vw,30px)}
+#favoritesList.bag-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.05vw,15px)}
 #favoritesList .favorite-row{
  grid-template-columns:clamp(67px,7vw,120px) minmax(0,1fr) 40px;
  min-height:clamp(145px,14vw,205px);gap:6px clamp(9px,1vw,16px);
@@ -129,8 +130,8 @@ html:has(.bag-dialog[open]){overflow:hidden}
 #favoritesList .favorite-row:nth-child(3n+2){background:#f0e5dc}
 #favoritesList .favorite-row:nth-child(3n+3){background:#e8e9dc}
 #favoritesList .favorite-row .favorite-details{padding-block-start:5px}
-#favoritesList .favorite-row .favorite-media{align-self:stretch;aspect-ratio:auto}
-#favoritesList .favorite-row img{max-height:140px}
+#favoritesList .favorite-row .favorite-media{align-self:start;place-items:start center;aspect-ratio:auto;margin-block-start:5px}
+#favoritesList .favorite-row img{height:auto;max-height:140px;object-position:center top}
 #favoritesList .favorite-row .favorite-remove{margin-block-start:-6px;margin-inline-end:-7px}
 @media(max-width:1023px){#favoritesList.bag-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:679px){#favoritesList.bag-list{grid-template-columns:minmax(0,1fr)}}
@@ -140,10 +141,10 @@ html:has(.bag-dialog[open]){overflow:hidden}
 @media(min-width:621px){
  #cartList .bag-cart-item{grid-template-areas:"photo detail cross" "photo detail ." "photo detail price"}
 }
-html:has(#v-apply:not([hidden]) #cartReview:not([hidden])){scroll-padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
-body:has(#v-apply:not([hidden]) #cartReview:not([hidden])){padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+html:has(#v-apply:not([hidden]) #cartReview:not([hidden])){scroll-padding-bottom:var(--bag-review-height,0px)}
+body:has(#v-apply:not([hidden]) #cartReview:not([hidden])){padding-bottom:var(--bag-review-height,0px)}
 #v-apply #cartReview:not([hidden]){
- position:fixed;z-index:55;inset:auto 0 0;box-sizing:border-box;width:auto;max-width:none;
+ position:fixed;z-index:55;inset:auto 0 0;box-sizing:border-box;width:100%;max-width:none;margin:0;justify-self:stretch;
  display:grid;grid-template-columns:minmax(0,1fr) max-content max-content;
  grid-template-areas:"total price checkout" "delivery price checkout";align-items:center;
  gap:3px clamp(14px,2.4vw,36px);

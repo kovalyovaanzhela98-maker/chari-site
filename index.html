@@ -1092,7 +1092,7 @@ const entrySections=new Set(['#catalog','#catalog-products','#stickers','#box','
 if(entrySections.has(location.hash)) history.replaceState(history.state,'',location.pathname+location.search);
 </script>
 <link rel="stylesheet" href="/ticket-buttons.css?v=chari-layout-20261211">
-<link rel="stylesheet" href="/chari-bag-layout.css?v=store-polish-1">
+<link rel="stylesheet" href="/chari-bag-layout.css?v=cart-edge-1">
 <style>
 @font-face{font-family:ChariCookie;src:url('/fonts/tt2020-style-e.woff2') format('woff2');font-display:swap}
 html:has(.chari-cookie-dialog[open]){overflow:hidden}
@@ -1806,6 +1806,13 @@ function showBagPhoto(button,fromHover=false){
   bagPhoto.showModal();
 }
 const bagList=$('#cartList');
+const cartReviewBar=$('#cartReview');
+function syncCartReviewHeight(){
+  document.documentElement.style.setProperty('--bag-review-height',cartReviewBar.getBoundingClientRect().height+'px');
+}
+const cartReviewObserver=new ResizeObserver(syncCartReviewHeight);
+cartReviewObserver.observe(cartReviewBar,{box:'border-box'});
+syncCartReviewHeight();
 bagList.addEventListener('pointerover',e=>{
   const button=e.target.closest('[data-bag-photo]');
   if(e.pointerType!=='mouse'||!button||button.contains(e.relatedTarget))return;
