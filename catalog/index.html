@@ -1670,7 +1670,7 @@ $('#layer').addEventListener('click',e=>{
 });
 document.addEventListener('click',e=>{ const o=e.target.closest('[data-open]'); if(o){ openItem(o.dataset.open); } });
 const bagPhoto=$('#bagPhoto'),bagPhotoImg=bagPhoto.querySelector('img');
-let bagHoverTimer,bagHoverBlockedUntil=0,bagPricePreviewTarget;
+let bagPricePreviewTarget;
 const bagPrice=x=>`${x.p} BYN${x.club?' / месяц':''}`;
 const bagTitle=x=>x.club?x.n:catalogTitle(x)+(x.variant?' · '+x.variant:'');
 const bagCloseGlyph=`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
@@ -1707,8 +1707,8 @@ function updateCartSelection(){
   $('#cartDeliveryNote').textContent=selected?'Доставка включена':'Выбери товары для оформления';
   $('#cartTotal').textContent=sum+' BYN'+(selected===1&&picked[0].club?' / месяц':'');
 }
-function showBagPhoto(button,fromHover=false){
-  if(bagPhoto.open||route.cur!=='apply'||(fromHover&&Date.now()<bagHoverBlockedUntil))return;
+function showBagPhoto(button){
+  if(bagPhoto.open||route.cur!=='apply')return;
   const x=ALL.find(p=>p.id===button.dataset.bagPhoto);if(!x)return;
   bagPricePreviewTarget=button;
   bagPhotoImg.src=IMG(x.img);bagPhotoImg.alt=bagTitle(x);
@@ -1737,25 +1737,16 @@ function syncCartReviewHeight(){
 const cartReviewObserver=new ResizeObserver(syncCartReviewHeight);
 cartReviewObserver.observe(cartReviewBar,{box:'border-box'});
 syncCartReviewHeight();
-bagList.addEventListener('pointerover',e=>{
-  const button=e.target.closest('[data-bag-photo]');
-  if(e.pointerType!=='mouse'||!button||button.contains(e.relatedTarget))return;
-  clearTimeout(bagHoverTimer);
-  bagHoverTimer=setTimeout(()=>{if(button.matches(':hover')&&button.isConnected)showBagPhoto(button,true)},300);
-});
-bagList.addEventListener('pointerout',e=>{
-  if(e.target.closest('[data-bag-photo]')&&!e.target.closest('[data-bag-photo]').contains(e.relatedTarget))clearTimeout(bagHoverTimer);
-});
 bagList.addEventListener('click',e=>{
   const photo=e.target.closest('[data-bag-photo]'),remove=e.target.closest('[data-bag-remove]');
-  if(photo){clearTimeout(bagHoverTimer);showBagPhoto(photo);return}
+  if(photo){showBagPhoto(photo);return}
   if(!remove)return;
   const index=[...bagList.querySelectorAll('[data-bag-remove]')].indexOf(remove);
   cart=cart.filter(id=>id!==remove.dataset.bagRemove);upd();
   (bagList.querySelectorAll('[data-bag-remove]')[index]||bagList.querySelector('[data-bag-remove]')||bagList.querySelector('a'))?.focus({preventScroll:true});
 });
 bagPhoto.addEventListener('click',e=>{if(e.target===bagPhoto||e.target.closest('[data-bag-close]'))bagPhoto.close();});
-bagPhoto.addEventListener('close',()=>{bagHoverBlockedUntil=Date.now()+520;if(route.cur==='apply'&&bagPricePreviewTarget?.isConnected)bagPricePreviewTarget.focus({preventScroll:true});});
+bagPhoto.addEventListener('close',()=>{if(route.cur==='apply'&&bagPricePreviewTarget?.isConnected)bagPricePreviewTarget.focus({preventScroll:true});});
 const LIVE=location.protocol==='https:'&&location.hostname==='chari.by';
 function src(){ try{ let s=sessionStorage.getItem('chari-src'); if(!s){ const u=new URLSearchParams(location.search).get('utm_source'); const r=document.referrer&&!document.referrer.includes(location.host)?new URL(document.referrer).hostname.replace(/^www\./,''):''; s=u||r||'прямой заход'; sessionStorage.setItem('chari-src',s);} return s; }catch(e){ return 'неизвестно'; } }
 function upd(){ store.set('chari-cart2',cart); render(); renderCart(); renderFavorites(); }
@@ -1840,7 +1831,7 @@ function route(){
   const el=!VIEWS.includes(h)&&document.getElementById(h);
   const anchor=STORE_PAGE==='home'&&el&&$('#v-home')?.contains(el)?h:null;
   const v=h==='favorites'?'favorites':h==='account'?'account':h==='apply'?'apply':STORE_PAGE==='delivery'?'delivery':'home';
-  if(v!=='apply'){clearTimeout(bagHoverTimer);if(bagPhoto.open)bagPhoto.close();}
+  if(v!=='apply'){if(bagPhoto.open)bagPhoto.close();}
   route.cur=v; VIEWS.forEach(n=>$('#v-'+n).hidden=n!==v);
   updateHeader(v);
   for(const a of $$('#hdr .hr a[href="#apply"],#hdr .hr a[href="#account"],#hdr .hr a[href="#favorites"]')){
