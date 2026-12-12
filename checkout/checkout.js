@@ -33,9 +33,6 @@
   alignItemsScrollbar();
   updateItemsEdge();
  }
- function carrier(){
-  id('carrier').textContent=form.querySelector('input[name=carrier]:checked')?.value||'Доставка';
- }
  const phone = id('phone'), telegram = id('telegram'), gift = id('gift'), list = id('items');
  function alignItemsScrollbar(){
   list.style.setProperty('--items-gutter',Math.max(0,list.offsetWidth-list.clientWidth)+'px');
@@ -103,7 +100,6 @@
  addEventListener('pageshow',validateGiftContact);
  validateGiftContact();
  initGiftHelp();
- form.addEventListener('change',carrier);
  for(const field of [recipient,city,address]) field.addEventListener('input',()=>field.setCustomValidity(''));
  addEventListener('storage',e=>{if(e.key==='chari-cart2'||e.key===CHARI_CART_SELECTION.key||e.key===null)sync()});
  addEventListener('pageshow',sync);
@@ -123,5 +119,5 @@
   finish.hidden=false;
   sync();
  });
- sync();carrier();
+ sync();
 })();
