@@ -23,7 +23,6 @@
   id('checkout-grid').hidden=!items.length;
   pay.disabled=done||!items.length;
   pay.textContent=done?'Данные проверены':'Проверить данные';
-  id('subscription-note').hidden=!items.some(x=>x.club);
   id('total').textContent=`${total()} BYN`;
   list.replaceChildren(...items.map(item=>{
    const row = document.createElement('li'), img = document.createElement('img'), label = document.createElement('span'), price = document.createElement('strong');

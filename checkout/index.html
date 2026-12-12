@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="/checkout/checkout.css?v=summary-item-divider-1">
   <script defer src="/chari-postcards-20261211.js?v=postcard-variants-1"></script>
   <script defer src="/chari-store-items.js?v=cart-selection-1"></script>
-  <script defer src="/checkout/checkout.js?v=quiet-placeholders-1"></script>
+  <script defer src="/checkout/checkout.js?v=delivery-total-note-1"></script>
 
 <link rel="stylesheet" href="/chari-scroll-motion.css">
 <script defer src="/chari-scroll-motion.js"></script>
@@ -78,9 +78,9 @@
       <aside class="summary" aria-labelledby="summary-heading">
         <h2 id="summary-heading">В заказе</h2>
         <ul class="items" id="items"></ul>
-        <p class="shipping"><span id="carrier">Европочта</span><span>Доставка включена</span></p>
+        <p class="shipping"><span id="carrier">Европочта</span></p>
         <p class="total"><strong>Итого</strong><strong id="total"></strong></p>
-        <p class="sub-note" id="subscription-note" hidden>В сумму входит подписка: 25 BYN в месяц</p>
+        <p class="sub-note">Доставка включена</p>
         <button form="order" type="submit" disabled id="pay">Проверить данные</button>
         <p class="result" id="result" role="status" aria-atomic="true"></p>
         <a class="go-back" href="/#apply" id="finish" hidden>Вернуться в корзину</a>
