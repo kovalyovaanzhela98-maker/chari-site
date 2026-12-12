@@ -20,7 +20,7 @@
  }
  function showEmail(focus = false) {
   dashboard.close(); stage = 'email'; clearInterval(timer); form.hidden = false; session.hidden = true;
-  intro.hidden = false;
+  intro.hidden = !(testLink && !publicLogin);
   q('ca-login-identity').hidden = false; email.disabled = false;
   email.removeAttribute('aria-invalid'); email.value = address;
   q('ca-login-code').hidden = q('ca-code-actions').hidden = true; code.disabled = true; code.value = '';
@@ -118,7 +118,7 @@
    if(u.email)showSession(u.email);
    else {
     if(testLink&&!publicLogin)intro.textContent='Тестовый вход для владельца CHARI. Введи почту, чтобы получить код';
-    intro.hidden=false;
+    intro.hidden=!(testLink&&!publicLogin);
     form.hidden=false;
    }
   }catch{
