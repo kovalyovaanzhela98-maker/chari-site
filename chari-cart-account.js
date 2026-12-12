@@ -108,6 +108,7 @@
   sessionChecking=true;
   view.setAttribute('data-account-pending','');
   view.setAttribute('aria-busy','true');
+  const stopWait=window.chariPageWait?.begin(()=>location.hash==='#account'&&sessionChecking);
   try {
    const u=await call('session');
    if(location.hash!=='#account'||stage!=='email'||busy)return;
@@ -129,6 +130,7 @@
    sessionChecking=false;
    view.removeAttribute('data-account-pending');
    view.removeAttribute('aria-busy');
+   stopWait?.();
   }
  }
  function buildDashboard(){
