@@ -93,22 +93,30 @@ html[data-store-page="home"]:has(> body > #scrapLoader > canvas){
  touch-action:none;
 }
 
-/* Product cards share the same saved state as the drawer and favorites page. */
+/* Favorite controls keep a large hit area, but only the flower changes. */
 #sgrid .catalog-card{position:relative}
 #sgrid .catalog-save{
  position:absolute;z-index:4;right:9px;top:9px;width:44px;height:44px;
  display:grid;place-items:center;padding:0;border:0;border-radius:0;
- background:#fff8f1de;color:#434e68;cursor:pointer;
- transition:background .18s ease,color .18s ease,transform .15s ease;
+ color:#434e68;cursor:pointer
 }
-#sgrid .catalog-save svg{width:24px;height:24px;fill:currentColor;opacity:.65;pointer-events:none}
-#sgrid .catalog-save[aria-pressed=true]{background:#e5e3ee}
-#sgrid .catalog-save[aria-pressed=true] svg{opacity:1}
+#sgrid .catalog-save svg{width:24px;height:24px;pointer-events:none;overflow:visible}
 #sgrid .catalog-save:focus-visible{outline:2px solid #434e68;outline-offset:2px}
-@media (hover:hover) and (pointer:fine){
- #sgrid .catalog-save:hover{background:#e5e3ee;transform:translateY(-2px)}
- #sgrid .catalog-save:hover svg{opacity:1}
- #sgrid .catalog-save[aria-pressed=true]:hover{background:#434e68;color:#fff8f1}
+:is(#sgrid .catalog-save,.product-dialog .product-favorite,#favoritesList .favorite-remove){
+ background:transparent!important;box-shadow:none!important;border:0!important;transform:none!important
 }
-#sgrid .catalog-save:active{transform:translateY(1px)}
-@media(prefers-reduced-motion:reduce){#sgrid .catalog-save{transition:none}}
+:is(#sgrid .catalog-save svg,.product-dialog .product-favorite .favorite-shape){
+ fill:none;fill-opacity:0;stroke:currentColor;stroke-width:20;stroke-linecap:round;stroke-linejoin:round
+}
+#layer .product-dialog .product-favorite .favorite-shape{stroke-width:1.75px}
+:is(#sgrid .catalog-save[aria-pressed=true] svg,#layer .product-dialog .product-favorite[aria-pressed=true] .favorite-shape,#favoritesList .favorite-remove svg){
+ fill:currentColor;fill-opacity:1;stroke:none
+}
+@media (hover:hover) and (pointer:fine){
+ :is(#sgrid .catalog-save[aria-pressed=false]:hover svg,#layer .product-dialog .product-favorite[aria-pressed=false]:hover .favorite-shape){
+  fill:currentColor;fill-opacity:.5;stroke:none
+ }
+ :is(#sgrid .catalog-save[aria-pressed=true]:hover svg,#layer .product-dialog .product-favorite[aria-pressed=true]:hover .favorite-shape,#favoritesList .favorite-remove:hover svg){
+  fill:currentColor;fill-opacity:.8;stroke:none
+ }
+}
