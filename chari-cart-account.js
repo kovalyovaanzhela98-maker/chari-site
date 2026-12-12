@@ -144,7 +144,7 @@
   root.innerHTML=`
    <aside class="cab-side">
     <nav class="cab-menu" aria-label="Разделы личного кабинета">
-     <a class="cab-nav" data-cab-tab="profile" href="#account">Аккаунт</a>
+     <a class="cab-nav" data-cab-tab="profile" href="#account">Электронная почта</a>
      <a class="cab-nav" data-cab-tab="orders" href="?cabinet=orders#account">Заказы</a>
      <a class="cab-nav" data-cab-tab="addresses" href="?cabinet=addresses#account">Адреса доставки</a>
     </nav>
@@ -152,7 +152,7 @@
     <div class="cab-profile-status" data-cab-session-status></div>
    </aside>
    <div class="cab-content">
-    <section class="cab-profile" data-cab-view="profile" aria-label="Данные аккаунта" tabindex="-1">
+    <section class="cab-profile" data-cab-view="profile" aria-label="Электронная почта" tabindex="-1">
      <div class="cab-email-row">
       <div data-cab-email></div>
       <button type="button" class="cab-link cab-email-edit" aria-expanded="false" aria-controls="cab-email-change">Изменить почту</button>

@@ -72,7 +72,6 @@
 #v-account.cab-signed-in::before{opacity:.12}
 #v-account.cab-signed-in .ca-login-card{width:min(100%,calc(1600px - var(--home-gutter-left) - var(--home-gutter-right)));background:none;box-shadow:none;padding:0;text-align:left}
 #v-account.cab-signed-in .ca-login-card::after{display:none}
-#v-account.cab-signed-in .ca-login-card h1{font-size:clamp(39px,6.1vw,76px);margin:0 0 clamp(21px,4vw,47px);text-wrap:initial}
 #v-account .cab{
  --cab-ink:#414a64;--cab-dim:#584b60;--cab-rule:#6b57714d;display:grid;grid-template-columns:clamp(184px,22%,265px) minmax(0,1fr);
  gap:clamp(14px,2.65vw,40px);align-items:stretch;min-height:min(480px,65svh);font:400 20px/1.26 var(--f);text-align:left;color:#352d3b
@@ -236,7 +235,7 @@ html[data-store-page]:has(.cab-exit-dialog[open]){overflow:hidden}
 
 /* The signed-in page follows the catalogue; the centered sign-in card remains unchanged. */
 #v-account.cab-signed-in{padding-top:var(--store-page-top)}
-#v-account.cab-signed-in .ca-login-card h1{font:var(--store-page-title);color:#302339;margin-bottom:var(--store-intro-space)}
+#v-account.cab-signed-in .ca-login-card h1{position:absolute;inline-size:1px;block-size:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* Center empty results below the order filters without moving loaded rows. */
 #v-account .cab-order-list:has(.cab-orders-empty),
