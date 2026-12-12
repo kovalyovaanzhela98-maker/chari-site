@@ -277,7 +277,12 @@ body,button,input,select,textarea{font-family:var(--f)}
 }
 
 /* CHARI's supplied icon set and slightly roomier stamp layout. */
-#hdr.scrolled{background:#CCC3D1;color:#35293b}
+/* Keep the original snowbank texture on the header only after scrolling. */
+#hdr.scrolled{background:transparent;color:#35293b;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#hdr.scrolled::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.8;
+ background:#fbfafc url('/img/chari-header-snow.webp') center bottom/cover no-repeat
+}
 #hdr.over-ticker:not(.scrolled){color:#35293b}
 #hdr .currency-control .currency-chevron{transform:translateY(-50%) rotate(180deg)}
 :root{--field-title-size:clamp(54px,6.2vw,97px)}.field-card{width:min(100%,max(465px,calc(var(--field-title-size)*4.7 + 84px)));padding:clamp(24px,2.85vw,42px)}
