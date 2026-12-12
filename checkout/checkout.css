@@ -79,7 +79,7 @@ input::placeholder{color:var(--muted);opacity:1}
 .fields .gift-row{display:flex;align-items:center;gap:3px;position:relative}
 .gift-help{display:flex}
 .gift-help-button{inline-size:42px;block-size:40px;padding:0;display:grid;place-items:center;border:0;background:none;color:#625b63;cursor:pointer}
-.gift-help-button span{inline-size:22px;block-size:22px;display:grid;place-items:center;border:1px solid #827a83;border-radius:50%;font:600 16px/1 var(--font);padding-block-start:2px}
+.gift-help-button svg{display:block;inline-size:26px;block-size:26px;pointer-events:none}
 .gift-tip{position:absolute;inset:100% auto auto 0;z-index:3;inline-size:min(100%,390px);padding:16px 15px 13px;background:#fffaf0;border:1px solid #d6cec5;box-shadow:0 5px 16px #392d4220;color:#392d42;font:400 18px/1.35 var(--font)}
 .gift-tip::before{content:'';position:absolute;inset-block-start:-6px;inset-inline-start:var(--gift-pin,145px);inline-size:10px;block-size:10px;transform:rotate(45deg);background:#fffaf0;border-inline-start:1px solid #d6cec5;border-block-start:1px solid #d6cec5}
 .gift-contact-note{font-size:16px;color:var(--muted)}
