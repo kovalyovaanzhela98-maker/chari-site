@@ -1,0 +1,27 @@
+/* Keep the viewport width stable. Scrolling stays native; only the thumb changes. */
+html { scrollbar-gutter: stable; }
+
+@media (forced-colors: none) {
+  :where(html, *) {
+    --chari-scroll-thumb: transparent;
+    scrollbar-color: var(--chari-scroll-thumb) transparent;
+  }
+
+  .chari-is-scrolling {
+    --chari-scroll-thumb: #686174;
+  }
+
+  @supports not (scrollbar-color: auto) {
+    ::-webkit-scrollbar,
+    ::-webkit-scrollbar-track,
+    ::-webkit-scrollbar-corner {
+      background-color: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background-color: var(--chari-scroll-thumb, transparent);
+      border: 3px solid transparent;
+      background-clip: padding-box;
+      border-radius: 12px;
+    }
+  }
+}
