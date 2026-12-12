@@ -25,24 +25,39 @@
   pay.textContent=done?'Готово':busy?'Обрабатываем…':`Оплатить ${total()} BYN`;
   id('subscription-note').hidden=!items.some(x=>x.club);
   id('total').textContent=`${total()} BYN`;
-  id('items').replaceChildren(...items.map(item=>{
+  list.replaceChildren(...items.map(item=>{
    const row = document.createElement('li'), img = document.createElement('img'), label = document.createElement('span'), price = document.createElement('strong');
    img.src=`/img/${item.img}.webp`; img.alt=''; img.width=48; img.height=50; img.loading='lazy';
    label.textContent=item.club?item.n:catalogTitle(item)+(item.variant?' · '+item.variant:'');
    price.textContent=`${item.p} BYN`; row.append(img,label,price); return row;
   }));
+  alignItemsScrollbar();
  }
  function carrier(){
   id('carrier').textContent=form.querySelector('input[name=carrier]:checked')?.value||'Доставка';
  }
- const phone = id('phone');
+ const phone = id('phone'), list = id('items');
+ function alignItemsScrollbar(){
+  list.style.setProperty('--items-gutter',Math.max(0,list.offsetWidth-list.clientWidth)+'px');
+ }
+ if(typeof ResizeObserver==='function')new ResizeObserver(alignItemsScrollbar).observe(list,{box:'border-box'});
+ else addEventListener('resize',alignItemsScrollbar);
+ phone.addEventListener('beforeinput',e=>{
+  if(e.inputType==='insertText'&&e.data&&/[^0-9]/.test(e.data))e.preventDefault();
+ });
  function nationalPhone(value){
   const digits=value.replace(/[^0-9]/g,'');
   return digits.length===12&&digits.startsWith('375')?digits.slice(3):digits;
  }
  phone.addEventListener('input',()=>{
   const number=nationalPhone(phone.value);
-  if(number!==phone.value)phone.value=number;
+  if(number!==phone.value){
+   const before=phone.value.slice(0,phone.selectionStart??phone.value.length).replace(/[^0-9]/g,'').length;
+   const removedPrefix=phone.value.replace(/[^0-9]/g,'').length-number.length;
+   phone.value=number;
+   const cursor=Math.max(0,before-removedPrefix);
+   phone.setSelectionRange(cursor,cursor);
+  }
   phone.setCustomValidity(number&&!/^[0-9]{9}$/.test(number)?'Введи девять цифр после +375':'');
  });
  form.addEventListener('change',carrier);

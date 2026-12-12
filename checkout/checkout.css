@@ -32,8 +32,16 @@ input::placeholder{color:var(--muted);opacity:1}
 .carrier-list label:has(:checked){background:#e8dfeb;border-color:#706177}
 :where(.carrier-list,.gift) input{width:17px;height:17px;margin:0;accent-color:var(--accent);flex:none}
 .fields .gift{display:flex;align-items:center;min-height:35px;gap:8px;cursor:pointer}
-.summary{background:#e8dfeb;padding:clamp(15px,2.2vw,27px);min-width:0}
-.items{list-style:none;padding:0;margin:0;overflow-y:auto;scrollbar-gutter:stable;padding-inline-end:clamp(10px,1.3vw,18px)}
+.summary{--summary-inset:clamp(18px,2.2vw,27px);background:#e8dfeb;padding:var(--summary-inset);min-width:0}
+/* Extend the scroll box into the right inset, without widening the item rows.
+   With classic scrollbars, the measured gutter puts the thumb's center at half the inset. */
+.items{
+ --items-gutter:0px;
+ --items-scroll-reach:min(var(--summary-inset),calc((var(--summary-inset) + var(--items-gutter)) / 2));
+ list-style:none;padding:0;margin:0;overflow-y:auto;scrollbar-gutter:stable;
+ margin-inline-end:calc(-1 * var(--items-scroll-reach));
+ padding-inline-end:max(0px,calc(var(--items-scroll-reach) - var(--items-gutter)));
+}
 .items li{display:grid;grid-template-columns:48px minmax(0,1fr) max-content;gap:10px;align-items:center;border-bottom:1px solid #392d4233;padding:8px 0}
 .items img{width:48px;height:50px;object-fit:contain;display:block}
 .items strong{font-weight:600;white-space:nowrap}
