@@ -132,6 +132,12 @@ html:has(.bag-dialog[open]){overflow:hidden}
 }
 #favoritesList .favorite-row:nth-child(3n+2){background:#f0e5dc}
 #favoritesList .favorite-row:nth-child(3n+3){background:#e8e9dc}
+@media(min-width:1024px){
+ /* Shift the three-tone order across rows instead of tinting entire columns. */
+ #favoritesList .favorite-row:is(:nth-child(9n+1),:nth-child(9n+6),:nth-child(9n+8)){background:#eee5ee}
+ #favoritesList .favorite-row:is(:nth-child(9n+2),:nth-child(9n+4),:nth-child(9n+9)){background:#f0e5dc}
+ #favoritesList .favorite-row:is(:nth-child(9n+3),:nth-child(9n+5),:nth-child(9n+7)){background:#e8e9dc}
+}
 #favoritesList .favorite-row .favorite-details{padding-block-start:5px}
 #favoritesList .favorite-row .favorite-media{align-self:start;place-items:start center;aspect-ratio:auto;margin-block-start:10px}
 #favoritesList .favorite-row img{height:auto;max-height:140px;object-position:center top}

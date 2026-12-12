@@ -57,16 +57,16 @@
 
 #hdr .hr a:is([href="#account"],[href="#apply"],[href="#favorites"])[aria-current="page"]::after{content:none}
 
-/* Adjacent account actions share edges; surrounding header controls keep their spacing. */
-#hdr .hr{--header-control-gap:clamp(8px,1.35vw,22px);column-gap:var(--header-control-gap)}
+/* Separate the three account actions without widening other header gaps. */
+#hdr .hr{--header-control-gap:clamp(8px,1.35vw,22px);--header-action-gap:clamp(7px,.8vw,13px);column-gap:var(--header-control-gap)}
 #hdr .hr .favorites-link,#hdr .hr .favorites-link+.account-link{
- margin-inline-start:calc(-1 * var(--header-control-gap));
+ margin-inline-start:calc(var(--header-action-gap) - var(--header-control-gap));
 }
 @media(max-width:650px){
- #hdr .hr{--header-control-gap:4px}
+ #hdr .hr{--header-control-gap:4px;--header-action-gap:6px}
 }
 @media(max-width:355px){
- #hdr .hr{--header-control-gap:0px}
+ #hdr .hr{--header-control-gap:0px;--header-action-gap:4px}
 }
 #v-account label.ca-email-notice{display:grid;grid-template-columns:20px minmax(0,1fr);align-items:start;gap:10px;font-size:20px;line-height:1.26}
 #v-account label.ca-email-notice input[type=checkbox]{appearance:auto;width:20px;height:20px;min-height:0;margin:3px 0 0;padding:0;accent-color:#414a64}
