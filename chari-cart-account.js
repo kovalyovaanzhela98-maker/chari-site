@@ -94,8 +94,9 @@
   });
   const copy=document.createElement('span'),more=document.createElement('a');
   more.href='/policy/#account-data';more.target='_blank';more.rel='noopener';
-  more.textContent='Обработка данных';
-  copy.append('Разрешаю вход по почте.',document.createElement('br'),more);
+  more.textContent='Как обрабатываются данные';
+  copy.style.fontSize='clamp(12px, 2.4vw, 14px)';
+  copy.append('Согласен на использование почты для аккаунта и отправки кода. ',more);
   notice.append(agree,copy);form.insertBefore(notice,submit);
  }
 
