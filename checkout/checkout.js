@@ -2,8 +2,8 @@
  'use strict';
  const id = name => document.getElementById(name);
  const form = id('order'), pay = id('pay'), result = id('result'), finish = id('finish');
- const email = id('email'), recipient = id('recipient'), city = id('city'), address = id('address');
- let items = [], busy = false, done = false;
+ const recipient = id('recipient'), city = id('city'), address = id('address');
+ let items = [], done = false;
  function cartItems(){
   try {
    const saved=JSON.parse(localStorage.getItem('chari-cart2')||'[]');
@@ -21,8 +21,8 @@
   items=next;
   id('empty').hidden=!!items.length;
   id('checkout-grid').hidden=!items.length;
-  pay.disabled=busy||done||!items.length;
-  pay.textContent=done?'Готово':busy?'Обрабатываем…':`Оплатить ${total()} BYN`;
+  pay.disabled=done||!items.length;
+  pay.textContent=done?'Данные проверены':'Проверить данные';
   id('subscription-note').hidden=!items.some(x=>x.club);
   id('total').textContent=`${total()} BYN`;
   list.replaceChildren(...items.map(item=>{
@@ -32,6 +32,7 @@
    price.textContent=`${item.p} BYN`; row.append(img,label,price); return row;
   }));
   alignItemsScrollbar();
+  updateItemsEdge();
  }
  function carrier(){
   id('carrier').textContent=form.querySelector('input[name=carrier]:checked')?.value||'Доставка';
@@ -40,8 +41,17 @@
  function alignItemsScrollbar(){
   list.style.setProperty('--items-gutter',Math.max(0,list.offsetWidth-list.clientWidth)+'px');
  }
- if(typeof ResizeObserver==='function')new ResizeObserver(alignItemsScrollbar).observe(list,{box:'border-box'});
- else addEventListener('resize',alignItemsScrollbar);
+ const summary=list.closest('.summary');
+ function updateItemsEdge(){
+  const extra=list.scrollHeight-list.clientHeight;
+  summary.toggleAttribute('data-items-overflow',extra>1);
+  summary.toggleAttribute('data-items-more',extra-list.scrollTop>1);
+ }
+ function measureItems(){alignItemsScrollbar();updateItemsEdge();}
+ if(typeof ResizeObserver==='function')new ResizeObserver(measureItems).observe(list,{box:'border-box'});
+ else addEventListener('resize',measureItems);
+ list.addEventListener('scroll',updateItemsEdge,{passive:true});
+ document.fonts?.ready.then(measureItems);
  phone.addEventListener('beforeinput',e=>{
   if(e.inputType==='insertText'&&e.data&&/[^0-9]/.test(e.data))e.preventDefault();
  });
@@ -100,36 +110,21 @@
  for(const field of [recipient,city,address]) field.addEventListener('input',()=>field.setCustomValidity(''));
  addEventListener('storage',e=>{if(e.key==='chari-cart2'||e.key===CHARI_CART_SELECTION.key||e.key===null)sync()});
  addEventListener('pageshow',sync);
- form.addEventListener('submit',async e=>{
+ form.addEventListener('input',()=>{
+  if(!done)return;
+  done=false;finish.hidden=true;result.textContent='';result.removeAttribute('data-result');sync();
+ });
+ form.addEventListener('submit',e=>{
   e.preventDefault();
-  if (busy||done||!items.length) return;
-  for(const field of [recipient,city,address]) field.setCustomValidity(field.value.trim()?'':'Заполни это поле');
+  if(done||!items.length)return;
+  for(const field of [recipient,city,address])field.setCustomValidity(field.value.trim()?'':'Заполни это поле');
   validateGiftContact();
   if(!form.reportValidity())return;
-  const submitted=items.map(x=>x.id);
-  const contact=email.value.trim().toLowerCase();
-  busy=true;
+  done=true;
+  result.dataset.result='success';
+  result.textContent='Контакты и данные доставки заполнены.';
+  finish.hidden=false;
   sync();
-  result.dataset.result='';
-  result.textContent='';
-  await new Promise(resolve=>setTimeout(resolve,350));
-  if(submitted.join()!==cartItems().map(x=>x.id).join()){busy=false;sync();return;}
-  const ok=Math.random()<.85;
-  done=ok;
-  result.dataset.result=ok?'success':'declined';
-  result.textContent=ok
-   ? 'Тестовая оплата прошла. Деньги не списаны, заказ не создан.'
-   : 'Тестовая оплата не прошла. Деньги не списаны. Можно попробовать ещё раз.';
-  finish.hidden=!ok;
-  busy=false;
-  sync();
-  if(!ok||!submitted.includes('club01'))return;
-  // The optional test receipt can only go to the authenticated, verified account email.
-  try{
-   const response=await fetch('/api/account-email',{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'session'})});
-   const profile=response.ok?await response.json():null;
-   if(profile?.email?.toLowerCase()===contact)await window.chariTestCheckoutEmail?.('success',submitted,result);
-  }catch{}
  });
  sync();carrier();
 })();

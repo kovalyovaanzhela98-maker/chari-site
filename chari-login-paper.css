@@ -261,10 +261,9 @@ html[data-store-page]:has(.cab-exit-dialog[open]){overflow:hidden}
 #v-account .cab-email-row{
  display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:center;
  gap:4px clamp(12px,2.1vw,28px);min-height:50px;
- padding:4px clamp(8px,1.3vw,16px);background:#ccc3d133;
- border-bottom:1px solid transparent
+ padding:0;border-bottom:1px solid transparent
 }
-#v-account .cab-email-row [data-cab-email]{min-width:0}
+#v-account .cab-email-row [data-cab-email]{justify-self:start;min-width:0;max-width:100%;padding:9px clamp(8px,1.3vw,16px);background:#ccc3d133}
 #v-account .cab-email-row #ca-account-email{margin-block-start:0}
 #v-account .cab-email-row .cab-email-edit{margin-inline-start:0;justify-self:end;text-align:end}
 @media(max-width:440px){#v-account .cab-email-row{grid-template-columns:minmax(0,1fr) minmax(0,auto)}#v-account .cab-email-row .cab-email-edit{max-width:128px;white-space:normal}}
