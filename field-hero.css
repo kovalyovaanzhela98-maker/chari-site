@@ -900,3 +900,34 @@ footer .fwrap{
 /* Storefront header stays clear over each entry surface. */
 #hdr.over-light:not(.scrolled),html:is([data-store-page="catalog"],[data-store-page="delivery"]) #hdr:not(.scrolled){color:#35293b}
 #hdr:not(.scrolled):is(.over-light,.over-ticker) :is(.account-link,.favorites-link,.pillbtn.cartbtn,.currency-control,.burger):focus-within{outline-color:#35293b}
+
+/* Browse without placing controls on the paper panel. */
+.product-dialog .product-stage{
+ position:relative;display:grid;align-items:center;width:min(1020px,100%);min-width:0;pointer-events:none
+}
+.product-dialog .product-stage>.product-panel{width:100%;min-width:0;pointer-events:auto}
+.product-dialog .product-stage.has-product-nav{
+ grid-template-columns:48px minmax(0,1fr) 48px;column-gap:clamp(10px,1.3vw,20px);width:min(1156px,100%)
+}
+.product-dialog .product-step{
+ display:grid;place-items:center;inline-size:48px;block-size:48px;min-width:0;padding:0;
+ background:#fff7e9;color:#422e2d;border:0;border-radius:0;cursor:pointer;pointer-events:auto
+}
+.product-dialog .product-step:hover{background:#e8dfeb}
+.product-dialog .product-step:focus-visible{outline:2px solid #fff7e9;outline-offset:3px}
+.product-dialog .product-step svg{width:24px;height:24px}
+.product-dialog .product-step[data-product-step="-1"] svg{transform:rotate(-90deg)}
+.product-dialog .product-step[data-product-step="1"] svg{transform:rotate(90deg)}
+@media(max-width:760px){
+ .product-dialog .product-stage.has-product-nav{grid-template-columns:1fr 1fr;gap:8px}
+ .product-dialog .product-stage.has-product-nav>.product-panel{
+  grid-column:1/-1;grid-row:1;max-height:calc(100dvh - clamp(24px,8vw,72px) - 56px)
+ }
+ .product-dialog .product-step{grid-row:2}
+ .product-dialog .product-step[data-product-step="-1"]{grid-column:1;justify-self:start}
+ .product-dialog .product-step[data-product-step="1"]{grid-column:2;justify-self:end}
+}
+@media(min-width:671px){
+ #catalog .catalog-intro:has(.catalog-cta){align-items:center}
+ #catalog .catalog-intro>.catalog-cta{position:relative;inset-block-start:clamp(-11px,-.69vw,-4px)}
+}

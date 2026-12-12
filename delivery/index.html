@@ -1079,7 +1079,7 @@ footer{background:var(--blue);color:#fff}
 }
 @media(prefers-reduced-motion:reduce){#sgrid.sgrid .catalog-card .pim:hover img{transition:none;transform:none;object-fit:contain;padding:10%}}
 </style>
-<link rel="stylesheet" href="/field-hero.css?v=catalog-line-1">
+<link rel="stylesheet" href="/field-hero.css?v=product-browse-1">
 <link rel="stylesheet" href="/chari-pages.css?v=catalog-line-1">
 <link rel="stylesheet" href="/chari-delivery.css?v=delivery-steps-1">
 <link rel="stylesheet" href="/chari-cart-account.css?v=shared-side-grid-1">
@@ -1645,17 +1645,39 @@ $('#favoritesList').addEventListener('click',e=>{
   }
 });
 
-function openItem(id,{switching=false}={}){
+let productBrowse={ids:[],index:0};
+function productStep(direction){
+  const count=productBrowse.ids.length;
+  if(count<2)return;
+  productBrowse.index=(productBrowse.index+direction+count)%count;
+  openItem(productBrowse.ids[productBrowse.index],{direction});
+}
+function productArrow(direction){
+  return `<button class="product-step" type="button" data-product-step="${direction}" aria-label="${direction<0?'Предыдущий товар':'Следующий товар'}"><svg aria-hidden="true" focusable="false"><use href="#chari-icon-chevron"/></svg></button>`;
+}
+function openItem(id,{switching=false,direction=0}={}){
   const x=ST.find(p=>p.id===id); if(!x) return;
   const panelScroll=switching?($('#layer .product-panel')?.scrollTop||0):0;
-  if(!switching) lastFocus=document.activeElement;
+  if(!switching&&!direction){
+    lastFocus=document.activeElement;
+    const source=route.cur==='favorites'?'#favoritesList .favorite-media[data-open]':'#sgrid .catalog-tile[data-open]';
+    const ids=$$(source).map(tile=>tile.dataset.open);
+    const index=ids.indexOf(id);
+    productBrowse=index<0?{ids:[id],index:0}:{ids,index};
+  }else if(switching){
+    const index=productBrowse.ids.indexOf(id);
+    if(index>=0)productBrowse.index=index;
+  }
+  const browse=productBrowse.ids.length>1;
   const variants=postcardVariants(x);
   const on=cart.includes(x.id);
   const favorite=favorites.has(x.id);
   const details=x.kind==='стикер'?['Виниловый стикер']:x.id==='k5'?['Формат A5','Плотная бумага']:x.id==='k7'?['Трекер на 21 день']:x.id==='k6'?['Судоку 9 × 9']:x.id==='k4'?['Один лист стикеров']:[];
   details.push('Можно купить без подписки');
   $('#layer').innerHTML=`<div class="modal product-dialog" role="dialog" aria-modal="true" aria-labelledby="productTitle" aria-describedby="${x.d?'productDescription':'productFacts'}" style="${productTone(x.id)}">
-    <div class="mbg" data-close aria-hidden="true"></div><div class="mcard product-panel">
+    <div class="mbg" data-close aria-hidden="true"></div>
+    <div class="product-stage${browse?' has-product-nav':''}">
+    ${browse?productArrow(-1):''}<div class="mcard product-panel">
     <button class="mx product-close" data-close type="button" aria-label="Закрыть"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M6 6L18 18M18 6L6 18" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></button>
     <div class="product-visual${x.variant&&x.hover?' with-variant-hover':''}">
       <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><defs><clipPath id="product-paper-shape" clipPathUnits="objectBoundingBox"><path transform="scale(.0025)" d="M46 118 C1 91 17 26 67 19 C99 14 120 26 137 49 C155 28 176 19 202 19 C231 19 249 29 268 50 C284 27 310 15 338 22 C381 31 399 88 366 118 C396 138 403 172 375 200 C403 228 396 262 366 282 C399 312 381 369 338 378 C310 385 284 373 268 350 C249 371 231 381 202 381 C176 381 155 372 137 351 C120 374 99 386 67 381 C17 374 1 309 46 282 C6 266 -5 227 24 200 C-5 173 6 134 46 118 Z"/></clipPath></defs></svg>
@@ -1674,15 +1696,18 @@ function openItem(id,{switching=false}={}){
         </button>
       </div>
       <div class="product-details">${x.d?`<p id="productDescription">${x.d}</p>`:''}<ul id="productFacts" class="product-facts">${details.map(value=>`<li>${value}</li>`).join('')}</ul></div>
-    </div></div></div>`;
+    </div></div>${browse?productArrow(1):''}</div></div>`;
   document.body.classList.add('lock');
   if(switching){
     $('#layer .product-panel').scrollTop=panelScroll;
     $('#layer [data-variant="'+x.id+'"]').focus({preventScroll:true});
   }
+  else if(direction)$('#layer [data-product-step="'+direction+'"]')?.focus({preventScroll:true});
   else $('#layer .mx').focus();
 }
 $('#layer').addEventListener('click',e=>{
+  const step=e.target.closest('[data-product-step]');
+  if(step){productStep(Number(step.dataset.productStep));return;}
   const button=e.target.closest('button[data-variant]');
   if(button&&button.getAttribute('aria-pressed')!=='true')openItem(button.dataset.variant,{switching:true});
 });
@@ -1815,8 +1840,11 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){closeLayer();return;}
-  if(e.key!=='Tab')return;
   const dialog=$('#layer .product-dialog');if(!dialog)return;
+  if(!e.altKey&&!e.ctrlKey&&!e.metaKey&&productBrowse.ids.length>1&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){
+    e.preventDefault();productStep(e.key==='ArrowLeft'?-1:1);return;
+  }
+  if(e.key!=='Tab')return;
   const focusables=[...dialog.querySelectorAll('button:not([disabled]),a[href]')];
   const first=focusables[0],last=focusables[focusables.length-1];
   if(!dialog.contains(document.activeElement)){e.preventDefault();(e.shiftKey?last:first)?.focus();return;}
