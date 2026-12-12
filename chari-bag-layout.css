@@ -94,17 +94,14 @@ html:has(.bag-dialog[open]){overflow:hidden}
 /* Cart items stack as individual tiles. Favorites keep their own layout. */
 #cartList.bag-list{grid-template-columns:minmax(0,1fr);gap:clamp(10px,1vw,14px)}
 #cartList .bag-cart-item{
- --bag-row-tone:var(--item-bg,#d8c8db);
  grid-template-columns:clamp(66px,8vw,104px) minmax(0,1fr) auto;
  grid-template-rows:auto minmax(8px,1fr) auto;
  gap:3px clamp(10px,1.8vw,27px);
  min-height:clamp(112px,11vw,145px);
  padding:clamp(11px,1.4vw,20px) clamp(12px,1.7vw,25px);
- background:var(--bag-row-tone);
- background:color-mix(in srgb,var(--bag-row-tone) 68%,#fbf4e7);
+ background:rgba(255,255,255,.62);
  border:0;
 }
-#cartList .bag-cart-item[data-product="k6"]{--bag-row-tone:#f7ddd5}
 #cartList .bag-cart-item .bag-photo-trigger{aspect-ratio:auto;align-self:stretch}
 #cartList .bag-cart-item img{height:clamp(72px,8vw,106px)}
 #cartList .bag-product-info{padding-block:5px}
@@ -202,13 +199,13 @@ body:has(#v-favorites:not([hidden]))>footer{flex:none}
 #v-apply .bag-selection-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-inline-start:auto}
 #v-apply .bag-selection-actions button{
  min-height:44px;padding:8px clamp(12px,1.35vw,22px);border:0;border-radius:0;
- background:#e1e5cc;color:#3c4534;font:400 20px/1.2 var(--f);cursor:pointer
+ background:#ecebe9;color:#41403e;font:400 20px/1.2 var(--f);cursor:pointer
 }
-#v-apply .bag-selection-actions button:not([aria-disabled="true"]):hover{background:#d4dbb9}
+#v-apply .bag-selection-actions button:not([aria-disabled="true"]):hover{background:#e0dfdd}
 #v-apply .bag-selection-actions button[data-bag-choice="none"]{background:transparent;color:#5a5147}
 #v-apply .bag-selection-actions button[data-bag-choice="none"]:not([aria-disabled="true"]):hover{background:#eae1d2}
 #v-apply .bag-selection-actions button[aria-disabled="true"]{opacity:.55;cursor:default}
-#v-apply .bag-selection-actions button:focus-visible{outline:2px solid #505d43;outline-offset:3px}
+#v-apply .bag-selection-actions button:focus-visible{outline:2px solid #5b5956;outline-offset:3px}
 #v-apply #bagCheckoutOpen[data-unavailable]{opacity:.55;cursor:default;filter:none;transform:none}
 
 /* The whole cart tile toggles its existing checkbox. */
