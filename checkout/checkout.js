@@ -35,6 +35,16 @@
  function carrier(){
   id('carrier').textContent=form.querySelector('input[name=carrier]:checked')?.value||'Доставка';
  }
+ const phone = id('phone');
+ function nationalPhone(value){
+  const digits=value.replace(/[^0-9]/g,'');
+  return digits.length===12&&digits.startsWith('375')?digits.slice(3):digits;
+ }
+ phone.addEventListener('input',()=>{
+  const number=nationalPhone(phone.value);
+  if(number!==phone.value)phone.value=number;
+  phone.setCustomValidity(number&&!/^[0-9]{9}$/.test(number)?'Введи девять цифр после +375':'');
+ });
  form.addEventListener('change',carrier);
  for(const field of [recipient,city,address]) field.addEventListener('input',()=>field.setCustomValidity(''));
  addEventListener('storage',e=>{if(e.key==='chari-cart2'||e.key===CHARI_CART_SELECTION.key||e.key===null)sync()});

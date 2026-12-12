@@ -57,3 +57,8 @@ input::placeholder{color:var(--muted);opacity:1}
 }
 @media(max-width:750px){.checkout-grid{grid-template-columns:minmax(0,1fr)}.summary .items{max-block-size:clamp(128px,38dvh,240px)}}
 @media(max-width:460px){.fields{gap:10px}.fields>label:not(.gift){grid-column:1/-1}.carrier-list label{font-size:18px}}
+
+/* Keep the Belarus country code outside the editable value. */
+.phone-field{position:relative;display:block;min-width:0}
+.phone-prefix{position:absolute;inset-inline-start:11px;inset-block:0;display:flex;align-items:center;color:inherit;pointer-events:none;user-select:none;white-space:nowrap}
+.fields .phone-field input[type=tel]{padding-inline-start:calc(11px + 4.65ch)}
