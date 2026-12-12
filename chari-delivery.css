@@ -80,10 +80,10 @@
 .ds .ds-carriers{min-width:0;border:0;margin:0;padding:0;}
 .ds .ds-carriers legend{margin:0 0 12px;}
 .ds .ds-lanes{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
-.ds .ds-lanes label{background:#e8dfeb;min-height:54px;padding:12px 8px;display:grid;place-items:center;cursor:pointer;color:#414a64;overflow-wrap:anywhere;text-align:center;border-bottom:2px solid transparent;}
+.ds .ds-lanes label{background:#e8dfeb;min-height:54px;padding:12px 8px;display:grid;place-items:center;cursor:pointer;color:#414a64;overflow-wrap:anywhere;text-align:center;}
 .ds .ds-lanes label[for="ds-bel"]{background:#e0e1c4;color:#414322;}
-.ds #ds-euro:checked~.ds-lanes label[for="ds-euro"]{background:#ccc3d1;color:#3e3048;border-color:#74627c;}
-.ds #ds-bel:checked~.ds-lanes label[for="ds-bel"]{background:#c1bc77;color:#333419;border-color:#686439;}
+.ds #ds-euro:checked~.ds-lanes label[for="ds-euro"]{background:#ccc3d1;color:#3e3048;}
+.ds #ds-bel:checked~.ds-lanes label[for="ds-bel"]{background:#c1bc77;color:#333419;}
 .ds .ds-route-open .ds-steps li>span{background:#ccc3d1;color:#3e3048;}
 .ds .ds-route-open:has(#ds-bel:checked) .ds-steps li>span{background:#c1bc77;color:#333419;}
 .ds #ds-euro:focus-visible~.ds-lanes label[for="ds-euro"],.ds #ds-bel:focus-visible~.ds-lanes label[for="ds-bel"]{outline:2px solid #414a64;outline-offset:3px;}

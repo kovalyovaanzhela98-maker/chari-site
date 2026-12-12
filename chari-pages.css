@@ -12,9 +12,10 @@ html[data-store-page="catalog"] #v-home > :not(#catalog){display:none!important}
 html[data-store-page="catalog"] #catalog{padding-top:calc(var(--field-nav,72px) + 10px);padding-bottom:clamp(52px,8vw,110px)}
 #catalog .catalog-page-intro{display:none}
 html[data-store-page="catalog"] #catalog .catalog-intro-copy,html[data-store-page="catalog"] #catalog .catalog-cta{display:none}
-html[data-store-page="catalog"] #catalog .catalog-page-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,37ch);align-items:end;gap:var(--store-title-gap) clamp(22px,6vw,90px);width:100%;font:var(--store-page-desc)}
+html[data-store-page="catalog"] #catalog .catalog-page-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,37ch);align-items:center;gap:var(--store-title-gap) clamp(22px,6vw,90px);width:100%;font:var(--store-page-desc)}
 html[data-store-page="catalog"] #catalog .catalog-heading .catalog-page-intro h1{margin:0}
 html[data-store-page="catalog"] #catalog .catalog-page-intro .catalog-page-desc{justify-self:end;text-wrap:pretty}
+@media(min-width:671px){html[data-store-page="catalog"] #catalog .catalog-page-intro .catalog-page-desc{position:relative;inset-block-start:clamp(-11px,-.69vw,-4px)}}
 @media(max-width:670px){
  html[data-store-page="catalog"] #catalog .catalog-page-intro{grid-template-columns:minmax(0,1fr)}
  html[data-store-page="catalog"] #catalog .catalog-page-intro .catalog-page-desc{justify-self:start}
