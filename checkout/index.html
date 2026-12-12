@@ -7,7 +7,7 @@
   <title>Оформление заказа · Чари</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/chari-page-surfaces.css?v=soft-sheets-1">
-  <link rel="stylesheet" href="/checkout/checkout.css?v=checkout-neutral-1">
+  <link rel="stylesheet" href="/checkout/checkout.css?v=section-divider-1">
   <script defer src="/chari-postcards-20261211.js?v=postcard-variants-1"></script>
   <script defer src="/chari-store-items.js?v=cart-selection-1"></script>
   <script defer src="/checkout/checkout.js?v=summary-shadow-only-1"></script>
@@ -28,7 +28,7 @@
     <div class="checkout-grid" id="checkout-grid" hidden>
       <form method="post" id="order">
         <fieldset class="section">
-          <legend>Контакты</legend>
+          <legend class="section-label">Контакты</legend>
           <div class="fields">
             <label class="wide"><span>Электронная почта&nbsp;<span aria-hidden="true">*</span></span>
               <input id="email" type="email" autocomplete="email" maxlength="254" required>
@@ -47,7 +47,7 @@
           </div>
         </fieldset>
         <fieldset class="section">
-          <legend>Доставка</legend>
+          <legend class="section-label">Доставка</legend>
           <div class="fields">
             <label><span>Получатель&nbsp;<span aria-hidden="true">*</span></span>
               <input id="recipient" placeholder="Имя и фамилия" autocomplete="section-delivery name" maxlength="120" required>
