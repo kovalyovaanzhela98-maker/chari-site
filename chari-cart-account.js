@@ -219,7 +219,7 @@
      const retry=node('button','cab-link','Повторить');retry.type='button';retry.addEventListener('click',loadOrders);orderList.append(retry);
     }
    }else if(!orders.length){
-    orderList.append(node('p','cab-empty-title',emptyOrders[activeFilter]));
+    orderList.append(node('p','cab-empty-title cab-orders-empty',emptyOrders[activeFilter]));
    }else for(const o of orders){
     const row=node('article','cab-order-row'), details=node('div','cab-order-details'), header=node('p','cab-order-heading'), summary=node('div','cab-order-summary');
     header.append(node('strong','',o.title));
