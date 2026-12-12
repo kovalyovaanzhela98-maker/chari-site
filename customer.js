@@ -6,7 +6,7 @@
  const format=n=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2,minimumFractionDigits:0}).format(n);
  const originals=new WeakMap();
  function updatePrices(){
-  const containers=document.querySelectorAll('.pp,.pr,.mpr,.cl small,.total span:last-child');
+  const containers=document.querySelectorAll('.pp,.pr,.mpr,.cl small,.total span:last-child,.bag-line-price,#cartTotal,.favorite-details small');
   for(const el of containers){
    const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let node;
    while(node=walker.nextNode()){
@@ -20,7 +20,8 @@
   if($('#currencyNote').textContent!==note)$('#currencyNote').textContent=note;
  }
  let pending=false;
- new MutationObserver(()=>{if(!pending){pending=true;queueMicrotask(()=>{pending=false;updatePrices()})}}).observe(document.querySelector('main'),{childList:true,subtree:true});
+ const priceObserver=new MutationObserver(()=>{if(!pending){pending=true;queueMicrotask(()=>{pending=false;updatePrices()})}});
+ for(const scope of document.querySelectorAll('main,#layer'))priceObserver.observe(scope,{childList:true,subtree:true});
  $('#currencySelect').addEventListener('change',e=>{currency=rates[e.target.value]?e.target.value:'BYN';local.set('chari-currency',currency);updatePrices()});
  const readRates=url=>fetch(url).then(r=>{if(!r.ok)throw Error();return r.json()});
  const latestRates=location.protocol==='https:'&&location.hostname==='chari.by'

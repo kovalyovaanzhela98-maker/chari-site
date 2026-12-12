@@ -1,5 +1,5 @@
 /* One die-cut label for written actions. The physical button stays rectangular for focus and touch. */
-html body :is(#v-home,#v-account,#v-apply,#v-delivery,#cookieNote,#layer,.toast,footer) [data-ticket]{
+html body :is(#v-home,#v-account,#v-apply,#v-favorites .ca-cart-head,#v-delivery,#cookieNote,#layer,.toast,footer) [data-ticket]{
  --ticket-fill:var(--ticket-face,#414a64);
  --ticket-notch:9.5px;
  box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;
@@ -20,18 +20,18 @@ html body :is(#v-home,#v-account,#v-apply,#v-delivery,#cookieNote,#layer,.toast,
 [data-ticket="quiet"]{--ticket-face:#e8dbe5;--ticket-over:#d9c9d6;--ticket-ink:#432f47}
 
 @media (hover:hover){
- html body :is(#v-home,#v-account,#v-apply,#v-delivery,#cookieNote,#layer,.toast,footer) [data-ticket]:hover:not(:disabled){
+ html body :is(#v-home,#v-account,#v-apply,#v-favorites .ca-cart-head,#v-delivery,#cookieNote,#layer,.toast,footer) [data-ticket]:hover:not(:disabled){
   --ticket-fill:var(--ticket-over,#333d56);
  }
 }
-html body :is(#v-home,#v-account,#v-apply,#v-delivery,#cookieNote,#layer,.toast,footer) [data-ticket]:active:not(:disabled){
+html body :is(#v-home,#v-account,#v-apply,#v-favorites .ca-cart-head,#v-delivery,#cookieNote,#layer,.toast,footer) [data-ticket]:active:not(:disabled){
  --ticket-fill:var(--ticket-over,#333d56);transform:translateY(1px);
 }
-html body :is(#v-home,#v-account,#v-apply,#v-delivery,#cookieNote,#layer,.toast,footer) [data-ticket]:focus-visible{
+html body :is(#v-home,#v-account,#v-apply,#v-favorites .ca-cart-head,#v-delivery,#cookieNote,#layer,.toast,footer) [data-ticket]:focus-visible{
  outline:2px solid #414a64;outline-offset:3px;
 }
 #layer .sheet [data-ticket]:focus-visible,.toast [data-ticket]:focus-visible{outline-color:#fffaf0}
-html body :is(#v-home,#v-account,#v-apply,#v-delivery,#cookieNote,#layer,.toast,footer) [data-ticket]:disabled{
+html body :is(#v-home,#v-account,#v-apply,#v-favorites .ca-cart-head,#v-delivery,#cookieNote,#layer,.toast,footer) [data-ticket]:disabled{
  --ticket-fill:#ddd3de;--ticket-ink:#5c4d62;
  opacity:1;cursor:not-allowed;
 }
@@ -60,7 +60,7 @@ html body :is(#cookieNote,.toast,footer,#v-apply) :is(.cookie-actions button,.fo
 [data-ticket][hidden]{display:none!important}
 
 /* Add breathing room to written actions without resizing the hero ticket. */
-html body :is(#v-home,#v-account,#v-apply,#v-delivery,#cookieNote,#layer,.toast,footer) [data-ticket]:not(.field-hero .field-cta){
+html body :is(#v-home,#v-account,#v-apply,#v-favorites .ca-cart-head,#v-delivery,#cookieNote,#layer,.toast,footer) [data-ticket]:not(.field-hero .field-cta){
  min-height:52px;
  padding-block:13px;
 }

@@ -1091,8 +1091,8 @@ if ('scrollRestoration' in history) history.scrollRestoration='manual';
 const entrySections=new Set(['#catalog','#catalog-products','#stickers','#box','#subscription','#faq','#join']);
 if(entrySections.has(location.hash)) history.replaceState(history.state,'',location.pathname+location.search);
 </script>
-<link rel="stylesheet" href="/ticket-buttons.css?v=chari-layout-20261211">
-<link rel="stylesheet" href="/chari-bag-layout.css?v=cart-edge-1">
+<link rel="stylesheet" href="/ticket-buttons.css?v=cart-edge-2">
+<link rel="stylesheet" href="/chari-bag-layout.css?v=cart-edge-2">
 <style>
 @font-face{font-family:ChariCookie;src:url('/fonts/tt2020-style-e.woff2') format('woff2');font-display:swap}
 html:has(.chari-cookie-dialog[open]){overflow:hidden}
@@ -1705,7 +1705,7 @@ function renderFavorites(){
       <button type="button" class="favorite-media" data-open="${x.id}" aria-label="Посмотреть товар"><img src="${IMG(x.img)}" alt=""></button>
       <div class="favorite-details"><button type="button" data-open="${x.id}"><b>${title}</b></button><small>${x.p} BYN</small></div>
       <button type="button" class="favorite-remove" data-fav-remove="${x.id}" aria-label="Убрать из избранного: ${title}" title="Убрать из избранного"><svg aria-hidden="true"><use href="#chari-icon-favorite"/></svg></button>
-      ${on?'<span class="bag-in-cart">В корзине</span>':`<button type="button" class="favorite-buy" data-ticket="ink" data-fav-buy="${x.id}">Добавить в корзину</button>`}
+      ${on?'<span class="bag-in-cart"><span aria-hidden="true" class="bag-cart-label-size">Добавить в корзину</span><span>В корзине</span></span>':`<button type="button" class="favorite-buy" data-ticket="ink" data-fav-buy="${x.id}">Добавить в корзину</button>`}
     </article>`;
   }).join('') || '<div class="ca-cart-empty"><p>Здесь пока пусто. Нажми на цветок в карточке товара, чтобы сохранить его.</p><a class="ca-primary" data-ticket="ink" href="/catalog/">В каталог</a></div>';
   if(pending&&route.cur==='favorites'){
@@ -2004,7 +2004,7 @@ upd(); route();
 })();
 
 </script>
-<script src="/customer.js?v=chari-layout-20261211"></script>
+<script src="/customer.js?v=cart-currency-1"></script>
 <script src="/currency-picker.js"></script>
 <script src="/chari-cart-account.js?v=chari-session-v2"></script>
 </body></html>
