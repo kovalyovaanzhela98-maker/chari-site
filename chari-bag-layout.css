@@ -58,7 +58,7 @@ html:has(.bag-dialog[open]){overflow:hidden}
  font:500 clamp(36px,5.4vw,70px)/1 'Santa Catarina',serif;color:#392d42;letter-spacing:normal;
  text-wrap:balance;padding-right:28px;margin:0 0 12px;
 }
-.bag-test-note{background:#e8dfeb;padding:11px 15px;margin:0 0 clamp(18px,3vw,34px);line-height:1.25}
+.bag-test-note{display:none}
 .bag-checkout-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(22px,5vw,64px);align-items:start}
 .bag-dialog h3{font:650 24px/1.18 var(--f);text-transform:none;letter-spacing:0;margin:0}
 .bag-dialog #form{padding:0;grid-area:auto;box-shadow:none;background:none;gap:16px}
