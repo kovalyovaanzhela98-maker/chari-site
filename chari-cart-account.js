@@ -195,7 +195,6 @@
       <div class="cab-city-picker"><label for="cab-city">Город или населённый пункт</label><input id="cab-city" name="city" maxlength="100" autocomplete="off" inputmode="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="cab-city-options" pattern="[^0-9]+" required><ul id="cab-city-options" class="cab-city-options" role="listbox" aria-label="Населённые пункты Беларуси" hidden></ul></div>
       <div><label for="cab-detail">Адрес и индекс</label><input id="cab-detail" name="address" maxlength="220" autocomplete="street-address" required></div>
       <label class="cab-check"><input name="make_primary" type="checkbox"> Сделать основным</label>
-      <p class="cab-hint">Адрес сохранится в аккаунте. <a href="/policy/#account-data" target="_blank" rel="noopener">Подробнее о данных</a></p>
       <div class="cab-form-actions"><button type="submit" class="cab-add" data-ticket="ink">Сохранить</button><button type="button" class="cab-link cab-cancel">Отменить</button></div>
      </form>
     </section>
