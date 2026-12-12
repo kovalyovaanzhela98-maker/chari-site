@@ -120,3 +120,31 @@
 
 .ds .ds-intro h1{font:var(--store-page-title);color:#302339;letter-spacing:-.01em;margin-block:0 var(--store-title-gap)}
 .ds .ds-intro>p:not(.ds-eyebrow){font:var(--store-page-desc)}
+
+/* Separate envelope faces retain the overlap and tilt of the reference. */
+.ds .ds-envelope-stack{position:relative;width:min(100%,560px);aspect-ratio:2048/1630}
+.ds .ds-envelope-stack>img{
+ position:absolute;display:block;max-width:none;max-height:none;object-fit:contain;filter:none;
+ height:auto;transform-origin:center;user-select:none
+}
+.ds .ds-envelope-stack>.ds-envelope-back{
+ width:84.2%;left:46.1%;top:43.6%;transform:translate(-50%,-50%) rotate(-9.25deg)
+}
+.ds .ds-envelope-stack>.ds-envelope-front{
+ width:89.3%;left:55.5%;top:61.1%;transform:translate(-50%,-50%) rotate(0deg)
+}
+@keyframes ds-envelope-back-drift{
+ 0%,100%{transform:translate(-50%,-50%) rotate(-9.25deg)}
+ 45%{transform:translate(-50%,calc(-50% - 1.5px)) rotate(-10.65deg)}
+ 75%{transform:translate(-50%,-50%) rotate(-8.1deg)}
+}
+@keyframes ds-envelope-front-drift{
+ 0%,100%{transform:translate(-50%,-50%) rotate(0deg)}
+ 46%{transform:translate(-50%,-50%) rotate(1.05deg)}
+ 76%{transform:translate(-50%,calc(-50% + 1px)) rotate(-.85deg)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .ds .ds-envelope-back{animation:ds-envelope-back-drift 7.4s ease-in-out infinite}
+ .ds .ds-envelope-front{animation:ds-envelope-front-drift 8.6s ease-in-out infinite}
+}
+@media(max-width:620px){.ds .ds-envelope-stack{width:min(100%,370px)}}

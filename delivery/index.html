@@ -1081,7 +1081,7 @@ footer{background:var(--blue);color:#fff}
 </style>
 <link rel="stylesheet" href="/field-hero.css?v=product-browse-1">
 <link rel="stylesheet" href="/chari-pages.css?v=catalog-line-1">
-<link rel="stylesheet" href="/chari-delivery.css?v=delivery-steps-1">
+<link rel="stylesheet" href="/chari-delivery.css?v=envelope-stack-1">
 <link rel="stylesheet" href="/chari-cart-account.css?v=shared-side-grid-1">
 <link rel="stylesheet" href="/chari-login-paper.css?v=account-entry-1">
 <link rel="stylesheet" href="/favorites.css?v=header-action-gap-1">
@@ -1379,7 +1379,12 @@ html:has(.chari-cookie-dialog[open]){overflow:hidden}
     <h1 id="ds-title">Доставка</h1>
     <p>По Беларуси отправляем письма клуба и открытки из каталога. Здесь можно узнать, как получить посылку.</p>
    </div>
-   <div class="ds-art"><img src="/img/chari-delivery-envelope-v2.webp" width="1440" height="1146" alt="Фирменные крафтовые конверты CHARI" fetchpriority="high" decoding="async"></div>
+   <div class="ds-art">
+    <div class="ds-envelope-stack" role="img" aria-label="Лицевая и обратная стороны конверта CHARI">
+      <img class="ds-envelope-back" src="/img/chari-delivery-address-side.webp" width="1350" height="905" alt="" fetchpriority="high" decoding="async">
+      <img class="ds-envelope-front" src="/img/chari-delivery-contents-side.webp" width="1350" height="933" alt="" fetchpriority="high" decoding="async">
+    </div>
+   </div>
   </div>
   <section class="ds-section" aria-labelledby="ds-orders-title">
 
