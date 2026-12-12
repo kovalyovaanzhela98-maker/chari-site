@@ -6,6 +6,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 
 <script src="/chari-postcards-20261211.js?v=postcard-variants-1"></script>
+<script src="/checkout-test.js?v=1"></script>
 <style>
 /* Стиль набора: винный лист с крестиком и лучами, зелёный конверт, постер с повторяющейся прописью, карточка с красной штриховкой, жирный курсив.
    Цвета — розовый чари и комплементарные к нему: винный, тёмно-зелёный; бренд-аква для прописи, лайм — точечно. */
@@ -1490,7 +1491,8 @@ html:has(.chari-cookie-dialog[open]){overflow:hidden}
             <label><input type="radio" name="testPayment" value="declined"><span><b>Отказ в оплате</b></span></label>
           </div>
         </fieldset>
-        <button class="apx-send" data-ticket="ink" type="submit" id="sendBtn" disabled>Проверить оплату</button>
+        <p class="hint" id="testEmailInfo">Если в корзине есть подписка, после успешного теста письмо может прийти на подтверждённую почту в профиле.</p>
+        <button class="apx-send" data-ticket="ink" type="submit" id="sendBtn" aria-describedby="testEmailInfo" disabled>Проверить оплату</button>
         <p class="hint" style="text-align:center;margin-top:10px" id="sendNote" role="status"></p>
       </div>
     </form>
@@ -1851,8 +1853,9 @@ $('#form').addEventListener('submit',e=>{
   const ok=$('input[name="testPayment"]:checked')?.value==='success';
   $('#sendNote').dataset.result=ok?'success':'declined';
   $('#sendNote').textContent=ok
-    ? 'Тест пройден. Денег не списали, заказ не создан.'
+    ? 'Тест пройден. Деньги не списаны, заказ и подписка не созданы.'
     : 'В тесте оплата отклонена. Можно выбрать другой результат и повторить.';
+  window.chariTestCheckoutEmail?.(ok?'success':'declined',cart,$('#sendNote'));
 });
 $$('input[name="testPayment"]').forEach(el=>el.addEventListener('change',()=>{$('#sendNote').textContent=''}));
 
