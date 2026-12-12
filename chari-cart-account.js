@@ -402,8 +402,11 @@
     card.classList.toggle('is-primary',ctrl.checked);
     ctrl.addEventListener('change',()=>{if(ctrl.checked)void save(snapshot.addresses,a.id,'Основной адрес изменён',a.id);});
     if(ctrl.checked)choice.append(node('span','cab-badge','Основной'));
-    copy.append(node('strong','',a.label),node('span','',a.city+', '+a.address),
-     node('span','cab-label',a.method==='belpost'?'Белпочта':'Европочта'));
+    const isEuropost=a.method==='europost';
+    const branch=isEuropost?String(a.address||'').trim().match(/^(?:(?:отделение|пункт(?:\s+выдачи)?)\s*)?(?:№\s*|#\s*)?([0-9]{1,6}(?:[/-][0-9]{1,6})?)$/iu)?.[1]:null;
+    const locationLine=branch?a.city:[a.city,a.address].filter(Boolean).join(', ');
+    const carrierLine=branch?'Европочта, отделение '+branch:(a.method==='belpost'?'Белпочта':'Европочта');
+    copy.append(node('strong','',a.label),node('span','',locationLine),node('span','cab-label',carrierLine));
     choice.append(ctrl,copy);card.append(choice);
     const actions=node('div','cab-address-actions'),edit=node('button','cab-ticket','Изменить'),remove=node('button','cab-ticket cab-ticket-muted','Удалить');
     edit.type=remove.type='button';edit.setAttribute('aria-label','Изменить адрес «'+a.label+'»');remove.setAttribute('aria-label','Удалить адрес «'+a.label+'»');edit.addEventListener('click',()=>editor(true,a));
