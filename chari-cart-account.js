@@ -101,9 +101,13 @@
  const rememberCopy=document.createElement('span');rememberCopy.textContent='Запомнить вход в этом браузере на 7 дней';
  rememberOption.append(remember,rememberCopy);
  q('ca-login-code').append(rememberOption);
+ let sessionChecking=false;
  async function loadSession() {
-  if(location.hash!=='#account'||stage!=='email'||busy)return;
-  const notice=q('ca-opening-note');
+  if(location.hash!=='#account'||stage!=='email'||busy||sessionChecking)return;
+  const view=q('v-account'), notice=q('ca-opening-note');
+  sessionChecking=true;
+  view.setAttribute('data-account-pending','');
+  view.setAttribute('aria-busy','true');
   try {
    const u=await call('session');
    if(location.hash!=='#account'||stage!=='email'||busy)return;
@@ -113,12 +117,18 @@
    if(u.email)showSession(u.email);
    else {
     if(testLink&&!publicLogin)intro.textContent='Тестовый вход для владельца CHARI. Введи почту, чтобы получить код';
+    intro.hidden=false;
     form.hidden=false;
    }
   }catch{
    if(location.hash!=='#account'||stage!=='email'||busy)return;
+   intro.hidden=true;
    notice.textContent='Не удалось проверить вход. Обнови страницу или попробуй чуть позже';
    notice.hidden=false;
+  }finally{
+   sessionChecking=false;
+   view.removeAttribute('data-account-pending');
+   view.removeAttribute('aria-busy');
   }
  }
  function buildDashboard(){

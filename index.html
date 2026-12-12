@@ -1083,10 +1083,18 @@ footer{background:var(--blue);color:#fff}
 <script src="/hero-stamp.js" defer></script>
 <link rel="stylesheet" href="/chari-pages.css?v=catalog-line-1">
 <link rel="stylesheet" href="/chari-cart-account.css?v=shared-side-grid-1">
-<link rel="stylesheet" href="/chari-login-paper.css?v=address-top-1">
+<link rel="stylesheet" href="/chari-login-paper.css?v=account-entry-1">
 <link rel="stylesheet" href="/favorites.css?v=header-action-gap-1">
 <script id="chari-entry-position">
 const STORE_PAGE=document.documentElement.dataset.storePage;
+const FIRST_STORE_ENTRY=(()=>{
+ const fromStore=!!document.referrer&&new URL(document.referrer).origin===location.origin;
+ try{
+  const seen=sessionStorage.getItem('chari-store-entry')==='1';
+  sessionStorage.setItem('chari-store-entry','1');
+  return !fromStore&&!seen;
+ }catch{return !fromStore;}
+})();
 if ('scrollRestoration' in history) history.scrollRestoration='manual';
 const entrySections=new Set(['#catalog','#catalog-products','#stickers','#box','#subscription','#faq','#join']);
 if(entrySections.has(location.hash)) history.replaceState(history.state,'',location.pathname+location.search);
@@ -1126,7 +1134,7 @@ html:has(.chari-cookie-dialog[open]){overflow:hidden}
  const loader=document.getElementById('scrapLoader');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  if(!loader)return;
- if(STORE_PAGE!=='home'||(location.hash&&location.hash!=='#home')||reduced.matches){loader.remove();return}
+ if(STORE_PAGE!=='home'||!FIRST_STORE_ENTRY||(location.hash&&location.hash!=='#home')||reduced.matches){loader.remove();return}
  const shape=new Path2D('M186.986 51.6809L162.284 17.4883C131.786 -16.9014 74.4093 2.54669 71.4243 48.6719C70.5688 61.9236 72.2282 75.917 71.2128 89.2439C58.6573 94.0742 44.7292 96.9799 32.3241 101.984C-11.3781 119.615 -10.5884 181.283 33.6121 198.45C45.7445 203.163 59.0757 206.228 71.3538 210.697C72.0918 223.981 70.5876 237.97 71.4244 251.175C74.3858 297.976 132.867 317.166 162.97 281.636L187.263 248.663C204.632 252.104 224.145 263.685 242.101 262.662C280.12 260.488 304.042 216.513 283.392 183.949L258.93 149.93L282.739 117.127C307.586 78.0857 272.392 28.2005 226.932 38.9079L186.995 51.6809L186.986 51.6809Z');
  const canvas=document.createElement('canvas');
  canvas.setAttribute('aria-hidden','true');
@@ -1313,7 +1321,7 @@ html:has(.chari-cookie-dialog[open]){overflow:hidden}
 </header>
 
 <main id="site-content" tabindex="-1">
-<section id="v-account" hidden class="account-view ca-account" aria-labelledby="ca-title">
+<section id="v-account" hidden data-account-pending class="account-view ca-account" aria-labelledby="ca-title">
  <div class="ca-login-card">
   <div class="ca-login-mark" aria-hidden="true">
    <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11h26v18H7zM7 11l13 11 13-11M7 29l8-8m18 8-8-8"/><path fill="#f7ddd5" stroke="none" d="M16 19h8v8h-8z"/><path fill="currentColor" stroke="none" d="M20 18c1.3-2.6 4.3-1.6 4.1.9 2.8.2 3.2 3.4.5 4.5 1.1 2.7-1.7 4.1-3.5 2.2-2 2-4.7.5-3.6-2.2-2.8-.9-2.4-4.1.4-4.5-.2-2.5 2.8-3.5 4.1-.9Z" transform="translate(-.6 .1) scale(.98)"/></svg>
@@ -2034,5 +2042,5 @@ upd(); route();
 </script>
 <script src="/customer.js?v=round-currency-1"></script>
 <script src="/currency-picker.js"></script>
-<script src="/chari-cart-account.js?v=empty-orders-1"></script>
+<script src="/chari-cart-account.js?v=account-entry-1"></script>
 </body></html>

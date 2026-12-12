@@ -253,3 +253,6 @@ html[data-store-page]:has(.cab-exit-dialog[open]){overflow:hidden}
 /* Saved addresses start at the top edge of the cabinet content. */
 #v-account .cab-address-list:has(>.cab-address-card){margin-block-start:0}
 #v-account .cab-address-list>.cab-address-card:first-child{padding-block-start:0;align-items:start}
+
+/* Don't show the sign-in card until the session check is resolved. */
+#v-account[data-account-pending] .ca-login-card{visibility:hidden}
