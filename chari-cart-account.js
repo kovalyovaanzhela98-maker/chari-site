@@ -11,6 +11,7 @@
  const testLink = new URLSearchParams(location.search).get('account-test') === '1';
  let publicLogin=false, accepted=false, notice, agree, remember;
  let address = '', stage = 'email', busy = false, retryAt = 0, timer;
+ const consentWarning = 'Подтверди, что согласна или согласен использовать почту для входа';
  function tell(value) { message.textContent = value; message.hidden = !value; }
  function setBusy(value) { busy = value; submit.disabled = value; reset.disabled = value; tick(); }
  function tick() {
@@ -63,7 +64,7 @@
    if(!email.validity.valid || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)){
     email.setAttribute('aria-invalid','true');tell('Проверь адрес почты');email.focus();return;
    }
-   if(publicLogin&&!agree?.checked){tell('Подтверди, что согласна или согласен использовать почту для входа');agree?.focus();return;}
+   if(publicLogin&&!agree?.checked){tell(consentWarning);agree?.focus();return;}
    accepted=Boolean(agree?.checked);address=email.value; await send();return;
   }
   if(stage!=='code')return;
@@ -88,10 +89,13 @@
   notice=document.createElement('label');
   notice.className='ca-email-notice';
   agree=document.createElement('input');agree.type='checkbox';
+  agree.addEventListener('change', () => {
+   if(agree.checked && message.textContent === consentWarning) tell('');
+  });
   const copy=document.createElement('span'),more=document.createElement('a');
   more.href='/policy/#account-data';more.target='_blank';more.rel='noopener';
-  more.textContent='Как обрабатываются данные';
-  copy.append('Согласен на использование почты для аккаунта и отправки кода. ',more);
+  more.textContent='Обработка данных';
+  copy.append('Разрешаю вход по почте.',document.createElement('br'),more);
   notice.append(agree,copy);form.insertBefore(notice,submit);
  }
 
