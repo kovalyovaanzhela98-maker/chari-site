@@ -1099,7 +1099,7 @@ const entrySections=new Set(['#catalog','#catalog-products','#stickers','#box','
 if(entrySections.has(location.hash)) history.replaceState(history.state,'',location.pathname+location.search);
 </script>
 <link rel="stylesheet" href="/ticket-buttons.css?v=cart-edge-2">
-<link rel="stylesheet" href="/chari-bag-layout.css?v=cart-neutral-1">
+<link rel="stylesheet" href="/chari-bag-layout.css?v=cart-dock-before-footer-1">
 <style>
 @font-face{font-family:ChariCookie;src:url('/fonts/tt2020-style-e.woff2') format('woff2');font-display:swap}
 html:has(.chari-cookie-dialog[open]){overflow:hidden}
@@ -1446,13 +1446,13 @@ html:has(.chari-cookie-dialog[open]){overflow:hidden}
       </div>
     </div>
     <div class="bag-list" id="cartList" aria-label="Товары в корзине"></div>
+  </div>
+  </div>
     <div class="bag-total" id="cartReview" hidden>
       <div><strong>Итого</strong><strong id="cartTotal"></strong></div>
       <p id="cartDeliveryNote">Доставка включена</p>
       <a class="ca-primary" data-ticket="ink" id="bagCheckoutOpen" href="/checkout/">Оформить заказ</a>
     </div>
-  </div>
-  </div>
 </div>
 </main>
 

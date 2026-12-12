@@ -149,9 +149,11 @@ html:has(.bag-dialog[open]){overflow:hidden}
  #cartList .bag-cart-item{grid-template-areas:"photo detail cross" "photo detail ." "photo detail price"}
 }
 html:has(#v-apply:not([hidden]) #cartReview:not([hidden])){scroll-padding-bottom:var(--bag-review-height,0px)}
-body:has(#v-apply:not([hidden]) #cartReview:not([hidden])){padding-bottom:var(--bag-review-height,0px)}
+body:has(#v-apply:not([hidden])){overflow-x:clip}
+#v-apply:not([hidden]):has(> #cartReview:not([hidden])){display:flex;flex-direction:column;min-block-size:100vh;min-block-size:100dvh}
+#v-apply:has(> #cartReview:not([hidden]))>.ca-cart-page{flex:1 0 auto}
 #v-apply #cartReview:not([hidden]){
- position:fixed;z-index:55;inset:auto 0 0;box-sizing:border-box;width:100%;max-width:none;margin:0;justify-self:stretch;
+ position:sticky;z-index:55;inset:auto 0 0;box-sizing:border-box;width:100%;max-width:none;margin:0;flex:none;
  display:grid;grid-template-columns:minmax(0,1fr) max-content max-content;
  grid-template-areas:"total price checkout" "delivery price checkout";align-items:center;
  gap:3px clamp(14px,2.4vw,36px);
