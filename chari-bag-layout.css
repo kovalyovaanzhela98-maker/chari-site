@@ -34,6 +34,7 @@
 .bag-item .bag-in-cart{color:#655c66;display:inline-grid;place-items:center;min-height:44px;max-width:100%;font:600 16px/1.2 var(--f);padding:7px 17px;border:0;background:none;text-align:center}
 .bag-in-cart>span{grid-area:1/1}
 .bag-in-cart .bag-cart-label-size{visibility:hidden}
+#favoritesList .bag-in-cart>span:last-child{justify-self:end;align-self:end;margin-inline-end:-13px;margin-block-end:-3px;text-align:right}
 .chari-favorites .bag-item .favorite-buy{
  display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;
  font:600 16px/1.2 var(--f);white-space:normal;opacity:1;pointer-events:auto;

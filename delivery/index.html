@@ -1081,7 +1081,7 @@ footer{background:var(--blue);color:#fff}
 </style>
 <link rel="stylesheet" href="/field-hero.css?v=catalog-line-1">
 <link rel="stylesheet" href="/chari-pages.css?v=catalog-line-1">
-<link rel="stylesheet" href="/chari-delivery.css?v=catalog-line-1">
+<link rel="stylesheet" href="/chari-delivery.css?v=delivery-steps-1">
 <link rel="stylesheet" href="/chari-cart-account.css?v=shared-side-grid-1">
 <link rel="stylesheet" href="/chari-login-paper.css?v=cabinet-spacing-1">
 <link rel="stylesheet" href="/favorites.css?v=chari-release-email">
@@ -1092,7 +1092,7 @@ const entrySections=new Set(['#catalog','#catalog-products','#stickers','#box','
 if(entrySections.has(location.hash)) history.replaceState(history.state,'',location.pathname+location.search);
 </script>
 <link rel="stylesheet" href="/ticket-buttons.css?v=cart-edge-2">
-<link rel="stylesheet" href="/chari-bag-layout.css?v=cart-edge-2">
+<link rel="stylesheet" href="/chari-bag-layout.css?v=cart-edge-3">
 <style>
 @font-face{font-family:ChariCookie;src:url('/fonts/tt2020-style-e.woff2') format('woff2');font-display:swap}
 html:has(.chari-cookie-dialog[open]){overflow:hidden}
@@ -1384,22 +1384,17 @@ html:has(.chari-cookie-dialog[open]){overflow:hidden}
   <section class="ds-section ds-route ds-route-open" id="ds-methods" tabindex="-1" aria-labelledby="ds-methods-title">
 
    <h2 id="ds-methods-title">От Чари до тебя</h2>
-   <fieldset class="ds-carriers">
-    <legend>Выбери службу доставки</legend>
-    <input class="ca-sr" type="radio" name="ds-carrier" id="ds-euro" checked>
-    <input class="ca-sr" type="radio" name="ds-carrier" id="ds-bel">
-    <div class="ds-lanes"><label for="ds-euro">Европочта</label><label for="ds-bel">Белпочта</label></div>
-    <div class="ds-carrier-info ds-euro-info">
-     <h3>В пункт выдачи Европочты</h3><p>Выбери удобный пункт выдачи при оформлении. Статус посылки и срок хранения проверяй по уведомлению или трек-номеру службы.</p>
-    </div>
-    <div class="ds-carrier-info ds-bel-info">
-     <h3>В отделение Белпочты</h3><p>Укажи населённый пункт и почтовые данные при оформлении. Если отправление будет с треком, статус можно проверить у Белпочты.</p>
-    </div>
-   </fieldset>
-   <ol class="ds-steps">
-    <li><span aria-hidden="true">01</span><div><h3>Выбери способ доставки</h3><p>При оформлении укажи город и проверь данные для получения.</p></div></li>
-    <li><span aria-hidden="true">02</span><div><h3>Дождись отправки</h3><p>Если служба выдаст трек-номер, пришлём его после отправки.</p></div></li>
-    <li><span aria-hidden="true">03</span><div><h3>Забери посылку</h3><p>По статусу у службы доставки можно узнать, когда посылка готова к выдаче.</p></div></li>
+   <ol class="ds-steps" role="list">
+    <li><span aria-hidden="true">01</span><div>
+     <h3>Укажи, куда отправить заказ</h3>
+     <p>При оформлении укажи населённый пункт и проверь данные получателя.</p>
+     <dl class="ds-step-options">
+      <div><dt>Европочта</dt><dd>Выбери удобный пункт выдачи.</dd></div>
+      <div><dt>Белпочта</dt><dd>Укажи почтовые данные для доставки в отделение.</dd></div>
+     </dl>
+    </div></li>
+    <li><span aria-hidden="true">02</span><div><h3>Дождись отправки</h3><p>Если отправление будет с трек-номером, пришлём его после отправки.</p></div></li>
+    <li><span aria-hidden="true">03</span><div><h3>Забери посылку</h3><p>Когда посылка будет готова к выдаче, проверь в уведомлении или по статусу отправления, где и до какого дня её можно забрать.</p></div></li>
    </ol>
   </section>
   <section class="ds-section ds-faq ds-faq-home" aria-labelledby="ds-faq-title">
