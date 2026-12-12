@@ -1539,7 +1539,7 @@ html:has(.chari-cookie-dialog[open]){overflow:hidden}
   </div>
     <div class="bag-total" id="cartReview" hidden>
       <div><strong>Итого</strong><strong id="cartTotal"></strong></div>
-      <p id="cartDeliveryNote">Доставка включена</p>
+      <p id="cartDeliveryNote">0 товаров к оформлению</p>
       <a class="ca-primary" data-ticket="ink" id="bagCheckoutOpen" href="/checkout/">Оформить заказ</a>
     </div>
 </div>
@@ -1739,6 +1739,7 @@ document.addEventListener('click',e=>{ const o=e.target.closest('[data-open]'); 
 const bagPrice=x=>`${x.p} BYN${x.club?' / месяц':''}`;
 const bagTitle=x=>x.club?x.n:catalogTitle(x)+(x.variant?' · '+x.variant:'');
 const bagCloseGlyph=`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+const cartQuantityRules=new Intl.PluralRules('ru');
 function renderCart(){
   const items=cart.map(id=>ALL.find(p=>p.id===id)).filter(Boolean);
   const excluded=CHARI_CART_SELECTION.retain(cart);
@@ -1771,7 +1772,8 @@ function updateCartSelection(){
   link.toggleAttribute('data-unavailable',!selected);
   if(selected){link.href='/checkout/';link.removeAttribute('aria-disabled');link.removeAttribute('tabindex');}
   else {link.removeAttribute('href');link.setAttribute('aria-disabled','true');link.tabIndex=-1;}
-  $('#cartDeliveryNote').textContent=selected?'Доставка включена':'Выбери товары для оформления';
+  const quantityWord={one:'товар',few:'товара',many:'товаров',other:'товара'}[cartQuantityRules.select(selected)];
+  $('#cartDeliveryNote').textContent=selected+' '+quantityWord+' к оформлению';
   $('#cartTotal').textContent=sum+' BYN'+(selected===1&&picked[0].club?' / месяц':'');
 }
 $('#bagSelection').addEventListener('click',e=>{
