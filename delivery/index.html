@@ -6,7 +6,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 
 <script src="/chari-postcards-20261211.js?v=postcard-variants-1"></script>
-<script src="/chari-store-items.js?v=cart-selection-1"></script>
+<script src="/chari-store-items.js?v=cart-selection-2"></script>
 <style>
 /* Стиль набора: винный лист с крестиком и лучами, зелёный конверт, постер с повторяющейся прописью, карточка с красной штриховкой, жирный курсив.
    Цвета — розовый чари и комплементарные к нему: винный, тёмно-зелёный; бренд-аква для прописи, лайм — точечно. */
@@ -1101,7 +1101,7 @@ const entrySections=new Set(['#catalog','#catalog-products','#stickers','#box','
 if(entrySections.has(location.hash)) history.replaceState(history.state,'',location.pathname+location.search);
 </script>
 <link rel="stylesheet" href="/ticket-buttons.css?v=cart-edge-2">
-<link rel="stylesheet" href="/chari-bag-layout.css?v=cart-selection-1">
+<link rel="stylesheet" href="/chari-bag-layout.css?v=cart-selection-2">
 <style>
 @font-face{font-family:ChariCookie;src:url('/fonts/tt2020-style-e.woff2') format('woff2');font-display:swap}
 html:has(.chari-cookie-dialog[open]){overflow:hidden}
@@ -1445,8 +1445,14 @@ html:has(.chari-cookie-dialog[open]){overflow:hidden}
   <div class="wrap apx" id="applyMain">
     <div class="apx-hd ca-cart-head">
       <h1>Корзина</h1>
-      <p id="cartCnt" aria-live="polite"></p>
       <a class="ca-plain" data-ticket="quiet" href="/catalog/">Продолжить покупки ↗</a>
+      <div class="bag-selection" id="bagSelection" hidden>
+        <p id="cartCnt" aria-live="polite"></p>
+        <div class="bag-selection-actions" role="group" aria-label="Выбор товаров">
+          <button type="button" data-bag-choice="all" aria-controls="cartList">Выбрать все</button>
+          <button type="button" data-bag-choice="none" aria-controls="cartList">Сброс</button>
+        </div>
+      </div>
     </div>
     <div class="bag-list" id="cartList" aria-label="Товары в корзине"></div>
     <div class="bag-total" id="cartReview" hidden>
@@ -1682,8 +1688,10 @@ function updateCartSelection(){
   const picked=rows.filter(input=>input.checked).map(input=>ALL.find(item=>item.id===input.dataset.bagCheck));
   const sum=picked.reduce((t,x)=>t+x.p,0);
   const number=rows.length, selected=picked.length;
-  const goods=number%10===1&&number%100!==11?'товар':[2,3,4].includes(number%10)&&![12,13,14].includes(number%100)?'товара':'товаров';
-  $('#cartCnt').textContent=!number?'':selected===number?number+' '+goods:'Выбрано '+selected+' из '+number;
+  $('#bagSelection').hidden=!number;
+  $('#cartCnt').textContent=number?'Выбрано '+selected+' из '+number:'';
+  $('[data-bag-choice="all"]').setAttribute('aria-disabled',String(selected===number));
+  $('[data-bag-choice="none"]').setAttribute('aria-disabled',String(!selected));
   $('#cartReview').hidden=!number;
   const link=$('#bagCheckoutOpen');
   link.toggleAttribute('data-unavailable',!selected);
@@ -1699,6 +1707,12 @@ function showBagPhoto(button){
   bagPhotoImg.src=IMG(x.img);bagPhotoImg.alt=bagTitle(x);
   bagPhoto.showModal();
 }
+$('#bagSelection').addEventListener('click',e=>{
+  const button=e.target.closest('button[data-bag-choice]');
+  if(!button||button.getAttribute('aria-disabled')==='true')return;
+  CHARI_CART_SELECTION.setAll(cart,button.dataset.bagChoice==='all');
+  updateCartSelection();
+});
 const bagList=$('#cartList');
 bagList.addEventListener('change',e=>{
   const input=e.target.closest('input[data-bag-check]');

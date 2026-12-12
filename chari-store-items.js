@@ -50,5 +50,6 @@ const CHARI_CART_SELECTION=(()=>{
   if(checked)next.delete(id);else next.add(id);
   save(next);
  }
- return {key,read,retain,set};
+ function setAll(cart,checked){save(checked?[]:cart);}
+ return {key,read,retain,set,setAll};
 })();

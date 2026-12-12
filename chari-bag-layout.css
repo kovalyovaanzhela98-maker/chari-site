@@ -195,9 +195,15 @@ body:has(#v-favorites:not([hidden]))>footer{flex:none}
  accent-color:#414a64;cursor:pointer
 }
 #cartList .bag-check-target input:focus-visible{outline:2px solid #414a64;outline-offset:3px}
-@media(hover:hover) and (pointer:fine){
- #cartList .bag-check-target{opacity:0;pointer-events:none}
- #cartList .bag-cart-item:hover .bag-check-target,
- #cartList .bag-check-target:has(:focus-visible){opacity:1;pointer-events:auto}
+#v-apply .bag-selection{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+#v-apply .bag-selection[hidden]{display:none}
+#v-apply #cartCnt{margin:0}
+#v-apply .bag-selection-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-inline-start:auto}
+#v-apply .bag-selection-actions button{
+ min-height:44px;padding:8px clamp(12px,1.35vw,22px);border:0;border-radius:0;
+ background:#e8dfeb;color:#42334c;font:400 20px/1.2 var(--f);cursor:pointer
 }
+#v-apply .bag-selection-actions button:not([aria-disabled="true"]):hover{background:#d9cddd}
+#v-apply .bag-selection-actions button[aria-disabled="true"]{opacity:.55;cursor:default}
+#v-apply .bag-selection-actions button:focus-visible{outline:2px solid #524057;outline-offset:3px}
 #v-apply #bagCheckoutOpen[data-unavailable]{opacity:.55;cursor:default;filter:none;transform:none}
