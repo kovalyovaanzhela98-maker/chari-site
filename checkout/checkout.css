@@ -13,7 +13,7 @@ a{color:inherit;text-underline-offset:.2em}
 .back{gap:9px;text-decoration:none}
 .back:hover{text-decoration:underline}
 html{scroll-padding-block-start:calc(var(--mast-offset) + 12px)}
-main{flex:1;padding-block:clamp(16px,2.4vw,36px) 48px}
+main{flex:1;min-block-size:calc(100vh - var(--mast-offset));min-block-size:calc(100dvh - var(--mast-offset));padding-block:clamp(16px,2.4vw,36px) 48px}
 h1,h2,p{margin:0}
 h1{font:400 clamp(38px,6.6vw,96px)/.95 'Santa Catarina',serif;color:#302339;margin-bottom:clamp(20px,3vw,40px);text-wrap:balance}
 .checkout-grid{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(295px,1fr);align-items:start;gap:clamp(22px,4vw,62px)}
@@ -60,7 +60,22 @@ input::placeholder{color:#6b6470;opacity:1;font-size:16px;font-weight:300}
 .result[data-result=success]{background:#dce1c4;color:#38452d}
 .result[data-result=declined]{background:#f7ddd5;color:#6b403b}
 .go-back{display:inline-block;margin-top:12px}
-.checkout-footer{border-top:1px solid #392d4233;padding-block:14px;color:var(--muted);font-size:16px}
+.chari-checkout-footer{background:#65704d;color:#faf5e9;flex:none}
+.chari-checkout-footer .fwrap{
+ --footer-breathing:clamp(28px,4vw,55px);
+ display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;
+ gap:16px clamp(24px,6vw,96px);padding-block:var(--footer-breathing) calc(var(--footer-breathing) + env(safe-area-inset-bottom,0px));
+}
+.chari-checkout-footer .logo{display:flex;align-items:center;text-decoration:none}
+.chari-checkout-footer .word{display:block;height:24px;width:auto}
+.chari-checkout-footer .footer-details{display:grid;justify-items:start;gap:14px}
+.chari-checkout-footer .footer-documents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px clamp(20px,4vw,56px)}
+.chari-checkout-footer .footer-documents a{color:inherit;text-decoration:none;text-align:left;line-height:1.35}
+.chari-checkout-footer .footer-documents a:hover{text-decoration:underline;text-underline-offset:.2em}
+.chari-checkout-footer a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:760px){.chari-checkout-footer .footer-documents{grid-template-columns:1fr}}
+@media(max-width:520px){.chari-checkout-footer .fwrap{grid-template-columns:1fr;--gutter:16px}}
+@media(max-width:355px){.chari-checkout-footer .fwrap{--gutter:10px}}
 @media(min-width:751px){
  .summary{position:sticky;inset-block-start:calc(var(--mast-offset) + 20px);max-block-size:calc(100vh - var(--mast-offset) - 40px);max-block-size:calc(100dvh - var(--mast-offset) - 40px);display:flex;flex-direction:column;overflow:auto}
  .summary > :not(.items){flex:none}
