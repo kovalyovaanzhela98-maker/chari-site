@@ -6,7 +6,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 
 <script src="/chari-postcards-20261211.js?v=postcard-variants-1"></script>
-<script src="/checkout-test.js?v=1"></script>
+<script src="/chari-store-items.js?v=1"></script>
 <style>
 /* Стиль набора: винный лист с крестиком и лучами, зелёный конверт, постер с повторяющейся прописью, карточка с красной штриховкой, жирный курсив.
    Цвета — розовый чари и комплементарные к нему: винный, тёмно-зелёный; бренд-аква для прописи, лайм — точечно. */
@@ -1214,7 +1214,7 @@ html:has(.chari-cookie-dialog[open]){overflow:hidden}
     </a>
     <nav class="main" aria-label="Разделы">
       <a href="/" data-page="home">Главная</a>
-        <a href="/catalog/" data-page="catalog">Каталог</a>
+        <a href="/catalog/" data-page="catalog">Мастерская Чари</a>
         <a href="/delivery/" data-page="delivery">Доставка</a>
     </nav>
     <div class="hr">
@@ -1289,12 +1289,12 @@ html:has(.chari-cookie-dialog[open]){overflow:hidden}
     </svg>
     <div class="catalog-heading"><div class="wrap catalog-intro">
       <div class="catalog-intro-copy">
-        <p class="catalog-eyebrow"><span aria-hidden="true">✦</span> Каталог</p>
+        <p class="catalog-eyebrow"><span aria-hidden="true">✦</span> CHARI MAIL CLUB</p>
         <h2 id="catalogTitle">Из мастерской <span>Чари</span></h2>
       </div>
       <div class="catalog-page-intro">
         <p class="catalog-eyebrow"><span aria-hidden="true">✦</span> CHARI MAIL CLUB</p>
-        <h1 id="catalogPageTitle">Каталог</h1>
+        <h1 id="catalogPageTitle">Мастерская Чари</h1>
         <p class="catalog-page-desc">Открытки, стикеры и другие бумажные мелочи, которые можно выбрать отдельно</p>
       </div>
       <a class="catalog-cta" data-ticket="cacao" href="/catalog/">В каталог</a>
@@ -1449,71 +1449,9 @@ html:has(.chari-cookie-dialog[open]){overflow:hidden}
     <div class="bag-total" id="cartReview" hidden>
       <div><strong>Итого</strong><strong id="cartTotal"></strong></div>
       <p>Доставка включена</p>
-      <button type="button" class="ca-primary" data-ticket="ink" id="bagCheckoutOpen" aria-haspopup="dialog">Оформить заказ</button>
+      <a class="ca-primary" data-ticket="ink" id="bagCheckoutOpen" href="/checkout/">Оформить заказ</a>
     </div>
   </div>
-  <dialog class="bag-dialog" id="bagCheckout" aria-labelledby="bagCheckoutTitle">
-    <div class="bag-dialog-paper">
-      <button class="bag-close" type="button" data-bag-close aria-label="Закрыть оформление"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-      <h2 id="bagCheckoutTitle">Оформление заказа</h2>
-      <p class="bag-test-note">Тестовый режим. Деньги не списываются, заказ не создаётся. Можно использовать вымышленные данные.</p>
-      <div class="bag-checkout-grid">
-        <form class="apx-form" id="form" novalidate>
-      <h3>Контакты</h3>
-      <div class="apx-step">
-        <div class="apx-lbl"><label for="tg">Электронная почта</label></div>
-        <div class="apx-tg"><input id="tg" type="email" value="demo@example.com" readonly autocomplete="off" spellcheck="false" maxlength="80" aria-describedby="e-tg h-tg"></div>
-        <span class="err" id="e-tg"></span>
-        <p class="hint" id="h-tg">Для теста используется пример. Подтверждение не отправляется.</p>
-      </div>
-      <div class="bag-contact-fields">
-        <label>Телефон <span>(необязательно)</span><input type="tel" placeholder="+375 (__) ___-__-__" autocomplete="off"></label>
-        <label>Telegram <span>(необязательно)</span><input type="text" placeholder="@имя" autocomplete="off"></label>
-      </div>
-      <h3>Доставка</h3>
-      <div class="apx-step country-field"><label for="country">Страна</label><input id="country" value="Беларусь" readonly autocomplete="country-name"><p class="hint" id="locationHint">Доставка по Беларуси</p></div>
-      <div class="apx-step">
-        <div class="apx-lbl"><span id="cityL">Город</span></div>
-        <div class="dd" id="dd">
-          <button type="button" class="dd-btn" id="ddBtn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="cityL ddVal"><span id="ddVal">Минск</span><svg aria-hidden="true" ><use href="#chari-icon-chevron"/></svg></button>
-          <ul class="dd-list" id="ddList" role="listbox" aria-labelledby="cityL" tabindex="-1" hidden></ul>
-        </div>
-        <input type="hidden" id="city" value="Минск">
-        <div id="cityOtherBox" class="apx-other" hidden><input id="cityOther" placeholder="Например, Новополоцк" maxlength="40" aria-label="Твой город"><span class="err" id="e-cityOther"></span></div>
-      </div>
-      <fieldset class="apx-step">
-        <legend class="apx-lbl">Способ доставки</legend>
-        <div class="seg" role="radiogroup">
-          <label><input type="radio" name="ship" value="Европочта" checked><span><b>Европочта</b><small>в пункт выдачи</small></span></label>
-          <label><input type="radio" name="ship" value="Белпочта"><span><b>Белпочта</b><small>в отделение</small></span></label>
-        </div>
-      </fieldset>
-      <div class="bag-contact-fields">
-        <label>Получатель<input type="text" placeholder="Имя и фамилия" autocomplete="off"></label>
-        <label>Адрес отделения или пункта выдачи<input type="text" placeholder="Улица, дом или номер отделения" autocomplete="off"></label>
-      </div>
-      <label class="check small"><input type="checkbox" id="gift"><span>Это подарок</span></label>
-      <div class="apx-end">
-        <fieldset class="apx-step ca-test-result">
-          <legend class="apx-lbl">Результат тестовой оплаты</legend>
-          <div class="seg">
-            <label><input type="radio" name="testPayment" value="success" checked><span><b>Успешная оплата</b></span></label>
-            <label><input type="radio" name="testPayment" value="declined"><span><b>Отказ в оплате</b></span></label>
-          </div>
-        </fieldset>
-        <p class="hint" id="testEmailInfo">Если в корзине есть подписка, после успешного теста письмо может прийти на подтверждённую почту в профиле.</p>
-        <button class="apx-send" data-ticket="ink" type="submit" id="sendBtn" aria-describedby="testEmailInfo" disabled>Проверить оплату</button>
-        <p class="hint" style="text-align:center;margin-top:10px" id="sendNote" role="status"></p>
-      </div>
-    </form>
-    <aside class="bag-order-summary" aria-label="Состав заказа">
-      <h3>В заказе</h3>
-      <div id="bagSummaryItems"></div>
-      <p class="bag-summary-delivery"><strong id="bagSummaryCarrier"></strong><span>Доставка включена</span></p>
-      <p class="bag-summary-total"><strong>Итого</strong><strong id="bagSummaryTotal"></strong></p>
-    </aside>
-    </div></div>
-  </dialog>
   <dialog class="bag-dialog bag-lightbox" id="bagPhoto" aria-label="Фото товара">
     <div class="bag-lightbox-paper">
       <button class="bag-close" type="button" data-bag-close aria-label="Закрыть фото"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -1553,28 +1491,10 @@ const IMG=n=>`/img/${n}.webp`;
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const visitedBeforeCookieNotice=store.get('chari-cart2',null)!==null;
 
-const CLUB={id:'club01',n:'Подписка CHARI · выпуск №01',img:'issue-detox-cover',p:25,per:'месяц',club:1};
-const ST=[
-  ['k1','Котик с какао','c-cat',4,'стикер','Ворчит, но греется. Виниловый, не боится воды.'],
-  ['k2','Ёлочка','c-tree',4,'стикер','Нарядился и недоволен. Виниловый стикер.'],
-  ['k3','Волшебник','c-wizard',4,'стикер','Чародей с книжкой и котом в сумке.'],
-  ['k4','Лист стикеров №01','issue-detox-stickers',14,'стикерпак','Лист с персонажами из выпуска «Диджитал детокс».'],
-  ['k5','Постер «Диджитал детокс»','issue-detox-cover',12,'постер A5','Напоминание отложить телефон. Плотная бумага.'],
-  ['k6','Судоку','c-sudoku',5,'карточка','Карточка с судоку на вечер без экрана.'],
-  ['k7','«21 день»','c-21',5,'карточка-челлендж','Трекер привычки на 21 день.'],
-  ['o1','Ворчун','c-grumpy',7,'открытка',''],
-  ['o2','Good things','c-good',7,'открытка','Slow days make big plans.'],
-  ['o3','Можно. А зачем?','c-mozhno',7,'открытка','Открытка-коллаж с вопросом на все случаи.'],
-  ['o4','Грибочек с какао','c-mush',7,'открытка','Пиксельный уют в зимний вечер.'],
-  ['o5','New Year Mood','c-newyear',7,'открытка','Омела и пиксельные звёздочки.'],
-  ['o6','Сонная ёлка','c-blur',7,'открытка','Размытая, тёплая, праздничная.'],
-  ['o7','Ёлка от руки','c-treedraw',7,'открытка','Ворчун под нарисованной ёлкой.'],
-  ['o8','Пусть всё идёт по плану','c-dog',7,'открытка','Для тех, у кого всё по плану. Почти.'],
-].map(([id,n,img,p,kind,d])=>({id,n,img,p,kind,d})).concat(CHARI_POSTCARDS);
+
 const BLOBS=["M90.8 44.6 C90.5 54.3 86.7 74.8 78.3 81.1 C69.9 87.4 50.9 82.9 40.4 82.6 C29.8 82.3 19.1 86.5 14.9 79.1 C10.8 71.7 9.4 49.7 15.4 38.2 C21.4 26.7 40.2 12.5 50.9 10.0 C61.7 7.5 73.3 17.5 79.9 23.2 C86.6 29.0 91.1 35.0 90.8 44.6Z", "M91.4 49.0 C90.7 58.2 78.6 76.5 71.7 83.6 C64.8 90.7 57.4 91.9 49.8 91.8 C42.2 91.7 33.5 90.4 26.1 82.9 C18.7 75.5 6.4 56.0 5.2 47.1 C4.0 38.2 12.7 36.2 18.6 29.3 C24.6 22.5 31.3 5.9 40.8 5.8 C50.4 5.7 67.5 21.4 76.0 28.6 C84.4 35.8 92.1 39.9 91.4 49.0Z", "M94.6 54.0 C95.9 64.9 83.8 74.8 75.0 82.1 C66.2 89.3 51.0 99.5 41.8 97.3 C32.7 95.0 24.5 78.4 20.0 68.5 C15.6 58.7 12.0 47.0 15.1 38.1 C18.2 29.1 30.0 18.4 38.7 14.8 C47.4 11.1 58.1 9.8 67.4 16.3 C76.7 22.9 93.3 43.0 94.6 54.0Z", "M93.4 53.2 C92.5 65.6 72.7 75.4 65.5 82.5 C58.2 89.5 57.8 97.5 49.7 95.4 C41.6 93.2 21.6 80.5 16.8 69.6 C11.9 58.6 15.2 39.6 20.6 29.6 C26.0 19.6 40.9 13.2 49.2 9.6 C57.6 6.0 63.3 0.8 70.7 8.1 C78.1 15.3 94.3 40.8 93.4 53.2Z", "M94.2 51.1 C93.9 61.1 84.8 78.6 78.3 86.3 C71.7 94.0 65.2 98.2 55.1 97.2 C45.0 96.2 26.3 89.1 17.7 80.2 C9.1 71.3 3.1 53.1 3.4 44.0 C3.8 35.0 11.4 31.9 19.9 26.0 C28.4 20.1 44.4 8.4 54.5 8.5 C64.6 8.5 73.8 19.3 80.4 26.4 C87.0 33.5 94.6 41.1 94.2 51.1Z", "M91.1 48.1 C89.6 57.0 76.3 73.5 70.3 79.3 C64.2 85.2 61.0 83.4 54.6 83.1 C48.1 82.8 38.9 81.8 31.5 77.5 C24.0 73.1 10.5 67.7 9.9 57.0 C9.3 46.2 21.4 20.4 27.7 12.8 C33.9 5.1 39.0 8.8 47.6 11.0 C56.2 13.2 72.0 19.7 79.2 25.9 C86.5 32.1 92.6 39.2 91.1 48.1Z", "M82.9 58.0 C83.3 70.1 76.0 83.5 66.1 86.9 C56.2 90.4 32.0 86.1 23.5 78.8 C15.1 71.4 12.8 53.7 15.4 42.6 C18.0 31.6 31.3 17.0 39.3 12.3 C47.4 7.6 56.4 6.7 63.6 14.3 C70.9 21.9 82.4 45.9 82.9 58.0Z", "M91.4 49.9 C90.3 59.1 78.5 73.3 72.3 80.5 C66.0 87.8 62.1 93.8 53.9 93.2 C45.7 92.7 30.0 84.2 23.0 77.3 C16.1 70.4 13.4 60.5 12.1 51.8 C10.8 43.1 7.7 32.7 15.4 25.3 C23.1 18.0 47.9 7.6 58.5 7.5 C69.0 7.4 73.2 17.9 78.7 25.0 C84.1 32.0 92.4 40.6 91.4 49.9Z"];
 const BCOL=['#F7DCEA','#EBF3C4','#DCEBF8','#E9DEF6','#DDF3E4','#FBE6D6'];
 const TINT={"c-cat": "#F0E1DB", "c-tree": "#E4ECD6", "c-wizard": "#E9EFD2", "c-sheet": "#EEDDE1", "c-detox": "#F4D7D9", "c-sudoku": "#EDE0DE", "c-21": "#EDDEE5", "c-grumpy": "#F3D9D8", "c-good": "#E6DEF3", "c-mozhno": "#EBE0E0", "c-mush": "#EFE3DC", "c-newyear": "#F4DAD7", "c-blur": "#F4DFD7", "c-treedraw": "#EFDFDC", "c-dog": "#F4D8D7", "set-frame-800": "#EEDDDE"};
-const ALL=[CLUB,...ST];
 let cart=store.get('chari-cart2',[]).filter(id=>ALL.some(p=>p.id===id));
 
 const bw=['письма','стикеры','открытки','чари','календарики'];
@@ -1589,12 +1509,7 @@ const PRODUCT_TONES={"k1":["#b8c5a5","#386340"],"k2":["#d8a9b5","#7f3b53"],"k3":
 function productTone(id){const [bg,ink]=CHARI_POSTCARDS.find(p=>p.id===id)?.tone||PRODUCT_TONES[id]||['#d8c8db','#523a58'];return `--item-bg:${bg};--item-ink:${ink}`;}
 const CATALOG_FEATURED=['o1','k6','o2','o3'];
 const CATALOG_CUTS={o1:'rectangle',k6:'scalloped',o2:'wave'};
-function catalogTitle(x){
-  if(x.tone)return `Открытка, «${x.n}»`;
-  if(x.kind==='открытка')return `Открытка А6, «${x.n}»`;
-  if(x.kind==='стикер')return `Стикер, «${x.n}»`;
-  return {k4:'Стикерпак №01',k5:'Постер А5, «Диджитал детокс»',k6:'Карточка, «Судоку»',k7:'Карточка-челлендж, «21 день»'}[x.id]||x.n;
-}
+
 const postcardVariants=x=>x.variantGroup?CHARI_POSTCARDS.filter(p=>p.variantGroup===x.variantGroup):[];
 function renderCatalog(){
   const featured=CATALOG_FEATURED.map(id=>ST.find(item=>item.id===id)).filter(Boolean);
@@ -1736,20 +1651,14 @@ $('#layer').addEventListener('click',e=>{
   if(button&&button.getAttribute('aria-pressed')!=='true')openItem(button.dataset.variant,{switching:true});
 });
 document.addEventListener('click',e=>{ const o=e.target.closest('[data-open]'); if(o){ openItem(o.dataset.open); } });
-const bagCheckout=$('#bagCheckout'),bagPhoto=$('#bagPhoto'),bagPhotoImg=bagPhoto.querySelector('img');
+const bagPhoto=$('#bagPhoto'),bagPhotoImg=bagPhoto.querySelector('img');
 let bagHoverTimer,bagHoverBlockedUntil=0,bagPricePreviewTarget;
 const bagPrice=x=>`${x.p} BYN${x.club?' / месяц':''}`;
 const bagTitle=x=>x.club?x.n:catalogTitle(x)+(x.variant?' · '+x.variant:'');
 const bagCloseGlyph=`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
-function updateBagDelivery(){
-  const place=$('#city').value==='Другой город'?$('#cityOther').value.trim():$('#city').value;
-  $('#bagSummaryCarrier').textContent=($('input[name="ship"]:checked')?.value||'Доставка')+(place?' · '+place:'');
-}
 function renderCart(){
   const items=cart.map(id=>ALL.find(p=>p.id===id)).filter(Boolean);
   const sum=items.reduce((t,x)=>t+x.p,0);
-  $('#sendBtn').disabled=!items.length;
-  $('#sendNote').textContent='';
   $('#cartN').textContent=items.length||'';
   $('#cartCnt').textContent=items.length?items.length+' '+(items.length%10===1&&items.length%100!==11?'товар':[2,3,4].includes(items.length%10)&&![12,13,14].includes(items.length%100)?'товара':'товаров'):'';
   $('#cartList').innerHTML=items.map(x=>`<article class="bag-item bag-cart-item">
@@ -1760,13 +1669,10 @@ function renderCart(){
   </article>`).join('') || `<div class="ca-cart-empty"><p>Корзина пока пуста</p><a class="ca-primary" data-ticket="plum" href="/catalog/">В каталог</a><a class="ca-plain" data-ticket="quiet" href="/#box">Посмотреть выпуск ↗</a></div>`;
   const total=`${sum} BYN${items.length===1&&items[0].club?' / месяц':''}`;
   $('#cartReview').hidden=!items.length;
-  $('#cartTotal').textContent=$('#bagSummaryTotal').textContent=total;
-  $('#bagSummaryItems').innerHTML=items.map(x=>`<div class="bag-summary-row"><img src="${IMG(x.img)}" alt=""><span>${bagTitle(x)}</span><strong>${bagPrice(x)}</strong></div>`).join('');
-  updateBagDelivery();
-  if(!items.length&&bagCheckout.open)bagCheckout.close();
+  $('#cartTotal').textContent=total;
 }
 function showBagPhoto(button,fromHover=false){
-  if(bagPhoto.open||bagCheckout.open||route.cur!=='apply'||(fromHover&&Date.now()<bagHoverBlockedUntil))return;
+  if(bagPhoto.open||route.cur!=='apply'||(fromHover&&Date.now()<bagHoverBlockedUntil))return;
   const x=ALL.find(p=>p.id===button.dataset.bagPhoto);if(!x)return;
   bagPricePreviewTarget=button;
   bagPhotoImg.src=IMG(x.img);bagPhotoImg.alt=bagTitle(x);
@@ -1797,11 +1703,8 @@ bagList.addEventListener('click',e=>{
   cart=cart.filter(id=>id!==remove.dataset.bagRemove);upd();
   (bagList.querySelectorAll('[data-bag-remove]')[index]||bagList.querySelector('[data-bag-remove]')||bagList.querySelector('a'))?.focus({preventScroll:true});
 });
-$('#bagCheckoutOpen').addEventListener('click',()=>{if(cart.length&&!bagCheckout.open){clearTimeout(bagHoverTimer);updateBagDelivery();bagCheckout.showModal();bagCheckout.scrollTop=0;}});
-[bagCheckout,bagPhoto].forEach(dialog=>dialog.addEventListener('click',e=>{if(e.target===dialog||e.target.closest('[data-bag-close]'))dialog.close();}));
+bagPhoto.addEventListener('click',e=>{if(e.target===bagPhoto||e.target.closest('[data-bag-close]'))bagPhoto.close();});
 bagPhoto.addEventListener('close',()=>{bagHoverBlockedUntil=Date.now()+520;if(route.cur==='apply'&&bagPricePreviewTarget?.isConnected)bagPricePreviewTarget.focus({preventScroll:true});});
-$('#form').addEventListener('input',updateBagDelivery);
-$('#form').addEventListener('change',updateBagDelivery);
 const LIVE=location.protocol==='https:'&&location.hostname==='chari.by';
 function src(){ try{ let s=sessionStorage.getItem('chari-src'); if(!s){ const u=new URLSearchParams(location.search).get('utm_source'); const r=document.referrer&&!document.referrer.includes(location.host)?new URL(document.referrer).hostname.replace(/^www\./,''):''; s=u||r||'прямой заход'; sessionStorage.setItem('chari-src',s);} return s; }catch(e){ return 'неизвестно'; } }
 function upd(){ store.set('chari-cart2',cart); render(); renderCart(); renderFavorites(); }
@@ -1812,45 +1715,10 @@ let lastFocus=null;
 function closeLayer(){ if(!$('#layer').innerHTML) return; $('#layer').innerHTML=''; document.body.classList.remove('lock'); lastFocus?.focus?.(); }
 $('#menuBtn').addEventListener('click',()=>{ lastFocus=document.activeElement;
   $('#layer').innerHTML=`<div class="sheet bg-wine" role="dialog" aria-modal="true" aria-label="Меню"><div class="top"><a class="logo" href="/" data-close><svg class="word" viewBox="205 238 432 122" fill="currentColor"><use href="#word" x="205" y="238" width="432" height="122"/></svg></a><button class="iconbtn sheet-close" data-close aria-label="Закрыть">Закрыть</button></div>
-  <nav><a href="#account" data-close>Кабинет</a><a href="#favorites" data-close>Избранное</a><a href="#apply" data-close>Корзина${cart.length?' · '+cart.length:''}</a><a href="/" ${navCurrent("home")}>Главная</a><a href="/catalog/" ${navCurrent("catalog")}>Каталог</a><a href="/delivery/" ${navCurrent("delivery")}>Доставка</a></nav>
+  <nav><a href="#account" data-close>Кабинет</a><a href="#favorites" data-close>Избранное</a><a href="#apply" data-close>Корзина${cart.length?' · '+cart.length:''}</a><a href="/" ${navCurrent("home")}>Главная</a><a href="/catalog/" ${navCurrent("catalog")}>Мастерская Чари</a><a href="/delivery/" ${navCurrent("delivery")}>Доставка</a></nav>
   <div class="bottom"><a class="btn btn-ghost btn-block" data-ticket="lavender" href="https://www.instagram.com/chari.mail_club/" target="_blank" rel="noopener">@chari.mail_club</a></div></div>`;
   document.body.classList.add('lock'); $('#layer .iconbtn').focus(); });
 
-const city=$('#city');
-const CITIES=['Минск','Брест','Витебск','Гомель','Гродно','Могилёв','Другой город'];
-const ddBtn=$('#ddBtn'), ddList=$('#ddList'); let ddAct=0;
-ddList.innerHTML=CITIES.map((c,i)=>`<li role="option" id="dd${i}" class="${c==='Другой город'?'sep':''}" aria-selected="${i===0}">${c}</li>`).join('');
-const ddItems=[...ddList.children];
-function ddHi(i){ ddAct=(i+ddItems.length)%ddItems.length; ddItems.forEach((li,k)=>li.classList.toggle('act',k===ddAct)); ddList.setAttribute('aria-activedescendant','dd'+ddAct); ddItems[ddAct].scrollIntoView({block:'nearest'}); }
-function ddOpen(){ ddList.hidden=false; ddBtn.setAttribute('aria-expanded','true'); ddHi(CITIES.indexOf(city.value)); ddList.focus(); }
-function ddClose(f){ ddList.hidden=true; ddBtn.setAttribute('aria-expanded','false'); if(f) ddBtn.focus(); }
-function ddPick(i){ const v=CITIES[i]; city.value=v;updateBagDelivery(); $('#ddVal').textContent=v; ddItems.forEach((li,k)=>li.setAttribute('aria-selected',k===i)); ddClose(true);
-  const o=v==='Другой город'; $('#cityOtherBox').hidden=!o; if(o) setTimeout(()=>$('#cityOther').focus(),0); else setErr('cityOther',''); }
-ddBtn.addEventListener('click',()=>ddList.hidden?ddOpen():ddClose());
-ddBtn.addEventListener('keydown',e=>{ if(['ArrowDown','ArrowUp'].includes(e.key)){ e.preventDefault(); ddOpen(); } });
-ddList.addEventListener('keydown',e=>{
-  if(e.key==='ArrowDown'){e.preventDefault();ddHi(ddAct+1);} else if(e.key==='ArrowUp'){e.preventDefault();ddHi(ddAct-1);}
-  else if(e.key==='Home'){e.preventDefault();ddHi(0);} else if(e.key==='End'){e.preventDefault();ddHi(-1);}
-  else if(e.key==='Enter'||e.key===' '){e.preventDefault();ddPick(ddAct);} else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();ddClose(true);} else if(e.key==='Tab'){ddClose();}
-  else if(e.key.length===1){ const k=ddItems.findIndex(li=>li.textContent.toLowerCase().startsWith(e.key.toLowerCase())); if(k>=0) ddHi(k); } });
-ddList.addEventListener('mousemove',e=>{ const li=e.target.closest('li'); if(li) ddHi(ddItems.indexOf(li)); });
-ddList.addEventListener('click',e=>{ const li=e.target.closest('li'); if(li) ddPick(ddItems.indexOf(li)); });
-document.addEventListener('pointerdown',e=>{ if(!ddList.hidden&&!e.target.closest('#dd')) ddClose(); });
-function setErr(id,m){ const el=$('#'+id); if(el) el.setAttribute('aria-invalid',!!m); $('#e-'+id).textContent=m||''; return !m; }
-$('#form').addEventListener('submit',e=>{
-  e.preventDefault();
-  if(!cart.length)return;
-  if(city.value==='Другой город'&&!setErr('cityOther',$('#cityOther').value.trim().length<2?'Напиши город':'')){
-    $('#cityOther').focus();return;
-  }
-  const ok=$('input[name="testPayment"]:checked')?.value==='success';
-  $('#sendNote').dataset.result=ok?'success':'declined';
-  $('#sendNote').textContent=ok
-    ? 'Тест пройден. Деньги не списаны, заказ и подписка не созданы.'
-    : 'В тесте оплата отклонена. Можно выбрать другой результат и повторить.';
-  window.chariTestCheckoutEmail?.(ok?'success':'declined',cart,$('#sendNote'));
-});
-$$('input[name="testPayment"]').forEach(el=>el.addEventListener('change',()=>{$('#sendNote').textContent=''}));
 
 document.addEventListener('click',e=>{
   const t=e.target, a=t.closest('[data-add]');
@@ -1921,7 +1789,7 @@ function route(){
   const el=!VIEWS.includes(h)&&document.getElementById(h);
   const anchor=el&&((STORE_PAGE==='home'&&$('#v-home')?.contains(el))||(STORE_PAGE==='delivery'&&$('#v-delivery')?.contains(el)))?h:null;
   const v=h==='favorites'?'favorites':h==='account'?'account':h==='apply'?'apply':STORE_PAGE==='delivery'?'delivery':'home';
-  if(v!=='apply'){clearTimeout(bagHoverTimer);if(bagPhoto.open)bagPhoto.close();if(bagCheckout.open)bagCheckout.close();}
+  if(v!=='apply'){clearTimeout(bagHoverTimer);if(bagPhoto.open)bagPhoto.close();}
   route.cur=v; VIEWS.forEach(n=>$('#v-'+n).hidden=n!==v);
   updateHeader(v);
   for(const a of $$('#hdr .hr a[href="#apply"],#hdr .hr a[href="#account"],#hdr .hr a[href="#favorites"]')){

@@ -1,0 +1,67 @@
+(() => {
+ 'use strict';
+ const id = name => document.getElementById(name);
+ const form = id('order'), pay = id('pay'), result = id('result'), finish = id('finish');
+ const email = id('email'), recipient = id('recipient'), city = id('city'), address = id('address');
+ let items = [], busy = false, done = false;
+ function cartItems(){
+  try {
+   const saved=JSON.parse(localStorage.getItem('chari-cart2')||'[]');
+   if (!Array.isArray(saved)) return [];
+   return [...new Set(saved)].map(key=>ALL.find(item=>item.id===key)).filter(Boolean);
+  } catch { return []; }
+ }
+ function total(){return items.reduce((sum,item)=>sum+item.p,0)}
+ function sync(){
+  items=cartItems();
+  id('empty').hidden=!!items.length;
+  id('checkout-grid').hidden=!items.length;
+  pay.disabled=busy||done||!items.length;
+  pay.textContent=done?'Готово':busy?'Обрабатываем…':`Оплатить ${total()} BYN`;
+  id('subscription-note').hidden=!items.some(x=>x.club);
+  id('total').textContent=`${total()} BYN`;
+  id('items').replaceChildren(...items.map(item=>{
+   const row = document.createElement('li'), img = document.createElement('img'), label = document.createElement('span'), price = document.createElement('strong');
+   img.src=`/img/${item.img}.webp`; img.alt=''; img.width=48; img.height=50; img.loading='lazy';
+   label.textContent=item.club?item.n:catalogTitle(item)+(item.variant?' · '+item.variant:'');
+   price.textContent=`${item.p} BYN`; row.append(img,label,price); return row;
+  }));
+ }
+ function carrier(){
+  id('carrier').textContent=form.querySelector('input[name=carrier]:checked')?.value||'Доставка';
+ }
+ form.addEventListener('change',carrier);
+ for(const field of [recipient,city,address]) field.addEventListener('input',()=>field.setCustomValidity(''));
+ addEventListener('storage',e=>{if(e.key==='chari-cart2'||e.key===null)sync()});
+ addEventListener('pageshow',sync);
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if (busy||done||!items.length) return;
+  for(const field of [recipient,city,address]) field.setCustomValidity(field.value.trim()?'':'Заполни это поле');
+  if(!form.reportValidity())return;
+  const submitted=items.map(x=>x.id);
+  const contact=email.value.trim().toLowerCase();
+  busy=true;
+  sync();
+  result.dataset.result='';
+  result.textContent='';
+  await new Promise(resolve=>setTimeout(resolve,350));
+  const ok=Math.random()<.85;
+  done=ok;
+  result.dataset.result=ok?'success':'declined';
+  result.textContent=ok
+   ? 'Тестовая оплата прошла. Деньги не списаны, заказ не создан.'
+   : 'Тестовая оплата не прошла. Деньги не списаны. Можно попробовать ещё раз.';
+  finish.hidden=!ok;
+  busy=false;
+  sync();
+  if(!ok||!submitted.includes('club01'))return;
+  // The optional test receipt can only go to the authenticated, verified account email.
+  try{
+   const response=await fetch('/api/account-email',{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'session'})});
+   const profile=response.ok?await response.json():null;
+   if(profile?.email?.toLowerCase()===contact)await window.chariTestCheckoutEmail?.('success',submitted,result);
+  }catch{}
+ });
+ sync();carrier();
+})();

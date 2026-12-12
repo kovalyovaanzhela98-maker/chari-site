@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Оформление заказа · Чари</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/checkout/checkout.css?v=1">
+  <script defer src="/chari-postcards-20261211.js?v=postcard-variants-1"></script>
+  <script defer src="/chari-store-items.js?v=1"></script>
+  <script defer src="/checkout-test.js?v=1"></script>
+  <script defer src="/checkout/checkout.js?v=1"></script>
+</head>
+<body>
+  <header class="mast"><div class="shell mast-inner">
+    <a class="brand" href="/" aria-label="Чари, главная"><img alt="" src="/checkout/brand.svg" width="106" height="30"></a>
+    <a class="back" href="/#apply"><span aria-hidden="true">←</span> Корзина</a>
+  </div></header>
+  <main class="shell">
+    <h1>Оформление заказа</h1>
+    <p id="empty" hidden>Корзина пока пуста. <a href="/catalog/">Посмотреть товары</a></p>
+    <noscript><p>Для оформления нужно включить JavaScript.</p></noscript>
+    <div class="checkout-grid" id="checkout-grid" hidden>
+      <form method="post" id="order">
+        <fieldset class="section">
+          <legend>Контакты</legend>
+          <div class="fields">
+            <label class="wide">Электронная почта
+              <input id="email" type="email" autocomplete="email" maxlength="254" required>
+            </label>
+            <label><span>Телефон <small class="optional">(необязательно)</small></span>
+              <input id="phone" type="tel" placeholder="+375" autocomplete="tel" maxlength="24">
+            </label>
+            <label><span>Telegram <small class="optional">(необязательно)</small></span>
+              <input id="telegram" type="text" placeholder="@имя" maxlength="40">
+            </label>
+          </div>
+        </fieldset>
+        <fieldset class="section">
+          <legend>Доставка</legend>
+          <div class="fields">
+            <label>Получатель
+              <input id="recipient" placeholder="Имя и фамилия" autocomplete="section-delivery name" maxlength="120" required>
+            </label>
+            <label>Город в Беларуси
+              <input id="city" placeholder="Например, Минск" autocomplete="section-delivery address-level2" maxlength="80" required>
+            </label>
+            <fieldset class="wide carrier">
+              <legend>Служба доставки</legend>
+              <div class="carrier-list">
+                <label><input type="radio" name="carrier" value="Европочта" checked><span>Европочта</span></label>
+                <label><input type="radio" name="carrier" value="Белпочта"><span>Белпочта</span></label>
+              </div>
+            </fieldset>
+            <label class="wide">Адрес пункта выдачи или отделения
+              <input id="address" placeholder="Улица, дом или номер отделения" autocomplete="section-delivery address-line1" maxlength="180" required>
+            </label>
+            <label class="gift wide"><input id="gift" type="checkbox"> Это подарок</label>
+          </div>
+        </fieldset>
+      </form>
+      <aside class="summary" aria-labelledby="summary-heading">
+        <h2 id="summary-heading">В заказе</h2>
+        <ul class="items" id="items"></ul>
+        <p class="shipping"><span id="carrier">Европочта</span><span>Доставка включена</span></p>
+        <p class="total"><strong>Итого</strong><strong id="total"></strong></p>
+        <p class="sub-note" id="subscription-note" hidden>В сумму входит подписка: 25 BYN в месяц</p>
+        <button form="order" type="submit" disabled id="pay" aria-describedby="sandbox">Оплатить</button>
+        <p class="sandbox" id="sandbox">Без списания денег и создания заказа.</p>
+        <p class="result" id="result" role="status" aria-atomic="true"></p>
+        <a class="go-back" href="/#apply" id="finish" hidden>Вернуться в корзину</a>
+      </aside>
+    </div>
+  </main>
+  <footer class="shell checkout-footer"><a href="/policy/">Политика конфиденциальности</a></footer>
+</body>
+</html>
