@@ -88,11 +88,11 @@
 #v-account .cab-side{border-inline-end:1px solid var(--cab-rule);padding:3px clamp(14px,2.4vw,34px) 0 0;min-width:0}
 #v-account .cab-menu{display:grid;gap:4px}
 #v-account .cab-nav{
- display:flex;align-items:center;padding:9px 10px 9px 26px;border-inline-start:2px solid transparent;
+ display:flex;align-items:center;padding:9px 10px 9px 26px;border:0;
  min-height:46px;color:var(--cab-ink);text-decoration:none
 }
 #v-account .cab-nav:hover{background:#ccc3d133}
-#v-account .cab-nav[aria-current=page]{background:#ccc3d159;border-color:var(--cab-ink);font-weight:700}
+#v-account .cab-nav[aria-current=page]{background:transparent;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 #v-account .cab-sidebar-exit{margin-top:22px;border-top:1px solid var(--cab-rule);padding:9px 0 0 15px}
 #v-account .cab-profile-status:has([hidden]){display:none}
 #v-account .cab h2{color:var(--cab-ink);font:500 clamp(31px,3.8vw,50px)/1.04 'Santa Catarina',serif;margin:0 0 clamp(16px,2vw,25px)}
@@ -134,7 +134,7 @@
  #v-account .cab{grid-template-columns:minmax(0,1fr);gap:24px;min-height:0}
  #v-account .cab-side{border-inline-end:0;border-bottom:1px solid var(--cab-rule);padding:0 0 8px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
  #v-account .cab-menu{display:flex;flex-wrap:wrap;gap:4px 8px}
- #v-account .cab-nav{border-inline:0;border-bottom:2px solid transparent;padding:8px 7px 8px 14px;min-height:44px}
+ #v-account .cab-nav{padding:8px 7px 8px 14px;min-height:44px}
  #v-account .cab-sidebar-exit{border:0;margin:0;padding:0}
  #v-account .cab-profile-status{flex-basis:100%}
 }
@@ -153,7 +153,7 @@
 #v-account .cab #ca-account-email{font-size:inherit}
 #v-account .cab-email-edit{margin-inline-start:auto;white-space:nowrap}
 #v-account .cab-email-check{margin-top:5px}
-#v-account .cab-order-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;margin-bottom:12px}
+#v-account .cab-order-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 18px;margin-bottom:12px;padding:4px clamp(8px,1.3vw,16px);background:#ccc3d159}
 #v-account .cab-filters{border:0;padding:0;gap:1px 17px}
 #v-account .cab-filter{border:0;padding:4px 0;color:var(--cab-dim)}
 #v-account .cab-filter[aria-pressed=true]{color:var(--cab-ink);font-weight:700}
@@ -207,10 +207,10 @@
 /* Cabinet controls: match selected menu items, reveal address actions on hover/focus. */
 #v-account .cab-filters{gap:4px 6px}
 #v-account .cab-filters .cab-filter{
- padding:8px 11px 8px 12px;border:0;border-inline-start:2px solid transparent;text-decoration:none;
+ padding:8px 11px;border:0;background:transparent;text-decoration:none;
 }
-#v-account .cab-filters .cab-filter:hover{background:#ccc3d133;text-decoration:none}
-#v-account .cab-filters .cab-filter[aria-pressed=true]{background:#ccc3d159;border-inline-start-color:var(--cab-ink)}
+#v-account .cab-filters .cab-filter:hover{color:var(--cab-ink)}
+#v-account .cab-filters .cab-filter[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 #v-account #cab-email-change .cab-form-actions{column-gap:clamp(25px,3vw,42px);row-gap:14px}
 #v-account .cab-address-choice{align-items:start}
 #v-account .cab-address-choice .cab-badge{grid-column:1/-1;margin:0 0 1px}

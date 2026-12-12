@@ -1083,7 +1083,7 @@ footer{background:var(--blue);color:#fff}
 <link rel="stylesheet" href="/chari-pages.css">
 <link rel="stylesheet" href="/chari-delivery.css?v=lavender-light-1">
 <link rel="stylesheet" href="/chari-cart-account.css?v=shared-side-grid-1">
-<link rel="stylesheet" href="/chari-login-paper.css?v=shared-side-grid-1">
+<link rel="stylesheet" href="/chari-login-paper.css?v=orders-toolbar-1">
 <link rel="stylesheet" href="/favorites.css?v=chari-release-email">
 <script id="chari-entry-position">
 const STORE_PAGE=document.documentElement.dataset.storePage;
@@ -1092,6 +1092,7 @@ const entrySections=new Set(['#catalog','#catalog-products','#stickers','#box','
 if(entrySections.has(location.hash)) history.replaceState(history.state,'',location.pathname+location.search);
 </script>
 <link rel="stylesheet" href="/ticket-buttons.css?v=chari-layout-20261211">
+<link rel="stylesheet" href="/chari-bag-layout.css?v=1">
 <style>
 @font-face{font-family:ChariCookie;src:url('/fonts/tt2020-style-e.woff2') format('woff2');font-display:swap}
 html:has(.chari-cookie-dialog[open]){overflow:hidden}
@@ -1424,15 +1425,10 @@ html:has(.chari-cookie-dialog[open]){overflow:hidden}
   <div class="ca-cart-page chari-favorites">
     <div class="wrap apx">
       <div class="apx-hd ca-cart-head">
-        <p class="ca-kicker">CHARI MAIL CLUB</p>
         <h1 id="favoritesTitle" tabindex="-1">Избранное</h1>
-        <p>Твои сохранённые товары</p>
         <a class="ca-plain favorites-title-link" data-ticket="quiet" href="/catalog/">В каталог</a>
       </div>
-      <div class="apx-cart" aria-labelledby="favoritesListTitle">
-        <div class="apx-ch"><h2 id="favoritesListTitle">Сохранённые товары</h2></div>
-        <div class="cl" id="favoritesList"></div>
-      </div>
+      <div class="bag-list" id="favoritesList" aria-label="Избранные товары"></div>
     </div>
   </div>
 </section>
@@ -1441,27 +1437,39 @@ html:has(.chari-cookie-dialog[open]){overflow:hidden}
   <div class="ca-cart-page">
   <div class="wrap apx" id="applyMain">
     <div class="apx-hd ca-cart-head">
-      <p class="ca-kicker">CHARI MAIL CLUB</p>
       <h1>Корзина</h1>
-      <p>Проверь корзину и выбери доставку</p>
+      <p id="cartCnt" aria-live="polite"></p>
       <a class="ca-plain" data-ticket="quiet" href="/catalog/">Продолжить покупки ↗</a>
     </div>
-    <aside class="apx-cart" aria-label="Корзина">
-      <div class="apx-ch"><h2>В твоей корзине</h2><span id="cartCnt"></span></div>
-      <div class="cl" id="cartList"></div>
-    </aside>
-    <form class="apx-form" id="form" novalidate>
-      <h2>Оформление заказа</h2>
-      <p class="ca-checkout-note">Тестовая оплата. Деньги не списываются, заказ не создаётся.</p>
+    <div class="bag-list" id="cartList" aria-label="Товары в корзине"></div>
+    <div class="bag-total" id="cartReview" hidden>
+      <div><strong>Итого</strong><strong id="cartTotal"></strong></div>
+      <p>Доставка включена</p>
+      <button type="button" class="ca-primary" data-ticket="ink" id="bagCheckoutOpen" aria-haspopup="dialog">Оформить заказ</button>
+    </div>
+  </div>
+  <dialog class="bag-dialog" id="bagCheckout" aria-labelledby="bagCheckoutTitle">
+    <div class="bag-dialog-paper">
+      <button class="bag-close" type="button" data-bag-close aria-label="Закрыть оформление"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <h2 id="bagCheckoutTitle">Оформление заказа</h2>
+      <p class="bag-test-note">Тестовый режим. Деньги не списываются, заказ не создаётся. Можно использовать вымышленные данные.</p>
+      <div class="bag-checkout-grid">
+        <form class="apx-form" id="form" novalidate>
+      <h3>Контакты</h3>
       <div class="apx-step">
-        <div class="apx-lbl"><span class="apx-n">1</span><label for="tg">Email или Telegram</label></div>
+        <div class="apx-lbl"><label for="tg">Электронная почта</label></div>
         <div class="apx-tg"><input id="tg" type="email" value="demo@example.com" readonly autocomplete="off" spellcheck="false" maxlength="80" aria-describedby="e-tg h-tg"></div>
         <span class="err" id="e-tg"></span>
         <p class="hint" id="h-tg">Для теста используется пример. Подтверждение не отправляется.</p>
       </div>
+      <div class="bag-contact-fields">
+        <label>Телефон <span>(необязательно)</span><input type="tel" placeholder="+375 (__) ___-__-__" autocomplete="off"></label>
+        <label>Telegram <span>(необязательно)</span><input type="text" placeholder="@имя" autocomplete="off"></label>
+      </div>
+      <h3>Доставка</h3>
       <div class="apx-step country-field"><label for="country">Страна</label><input id="country" value="Беларусь" readonly autocomplete="country-name"><p class="hint" id="locationHint">Доставка по Беларуси</p></div>
       <div class="apx-step">
-        <div class="apx-lbl"><span class="apx-n">2</span><span id="cityL">Город</span><span class="apx-sub">пока только Беларусь</span></div>
+        <div class="apx-lbl"><span id="cityL">Город</span></div>
         <div class="dd" id="dd">
           <button type="button" class="dd-btn" id="ddBtn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="cityL ddVal"><span id="ddVal">Минск</span><svg aria-hidden="true" ><use href="#chari-icon-chevron"/></svg></button>
           <ul class="dd-list" id="ddList" role="listbox" aria-labelledby="cityL" tabindex="-1" hidden></ul>
@@ -1470,12 +1478,16 @@ html:has(.chari-cookie-dialog[open]){overflow:hidden}
         <div id="cityOtherBox" class="apx-other" hidden><input id="cityOther" placeholder="Например, Новополоцк" maxlength="40" aria-label="Твой город"><span class="err" id="e-cityOther"></span></div>
       </div>
       <fieldset class="apx-step">
-        <legend class="apx-lbl"><span class="apx-n">3</span>Доставка</legend>
+        <legend class="apx-lbl">Способ доставки</legend>
         <div class="seg" role="radiogroup">
           <label><input type="radio" name="ship" value="Европочта" checked><span><b>Европочта</b><small>в пункт выдачи</small></span></label>
           <label><input type="radio" name="ship" value="Белпочта"><span><b>Белпочта</b><small>в отделение</small></span></label>
         </div>
       </fieldset>
+      <div class="bag-contact-fields">
+        <label>Получатель<input type="text" placeholder="Имя и фамилия" autocomplete="off"></label>
+        <label>Адрес отделения или пункта выдачи<input type="text" placeholder="Улица, дом или номер отделения" autocomplete="off"></label>
+      </div>
       <label class="check small"><input type="checkbox" id="gift"><span>Это подарок</span></label>
       <div class="apx-end">
         <fieldset class="apx-step ca-test-result">
@@ -1485,12 +1497,24 @@ html:has(.chari-cookie-dialog[open]){overflow:hidden}
             <label><input type="radio" name="testPayment" value="declined"><span><b>Отказ в оплате</b></span></label>
           </div>
         </fieldset>
-        <button class="apx-send" data-ticket="ink" type="submit" id="sendBtn" disabled>Перейти к оплате</button>
+        <button class="apx-send" data-ticket="ink" type="submit" id="sendBtn" disabled>Проверить оплату</button>
         <p class="hint" style="text-align:center;margin-top:10px" id="sendNote" role="status"></p>
       </div>
     </form>
-    
-  </div>
+    <aside class="bag-order-summary" aria-label="Состав заказа">
+      <h3>В заказе</h3>
+      <div id="bagSummaryItems"></div>
+      <p class="bag-summary-delivery"><strong id="bagSummaryCarrier"></strong><span>Доставка включена</span></p>
+      <p class="bag-summary-total"><strong>Итого</strong><strong id="bagSummaryTotal"></strong></p>
+    </aside>
+    </div></div>
+  </dialog>
+  <dialog class="bag-dialog bag-lightbox" id="bagPhoto" aria-label="Фото товара">
+    <div class="bag-lightbox-paper">
+      <button class="bag-close" type="button" data-bag-close aria-label="Закрыть фото"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <img alt="">
+    </div>
+  </dialog>
   </div>
 </div>
 </main>
@@ -1602,15 +1626,15 @@ function renderFavorites(){
   const keepBuy=Boolean(document.activeElement?.dataset.favBuy);
   target.innerHTML=items.map(x=>{
     const title=catalogTitle(x)+(x.variant?' · '+x.variant:''), on=cart.includes(x.id);
-    return `<article class="row favorite-row">
+    return `<article class="bag-item favorite-row">
       <button type="button" class="favorite-media" data-open="${x.id}" aria-label="Посмотреть товар"><img src="${IMG(x.img)}" alt=""></button>
       <div class="favorite-details"><button type="button" data-open="${x.id}"><b>${title}</b></button><small>${x.p} BYN</small></div>
-      <button type="button" class="ca-primary favorite-buy" data-ticket="${on?'quiet':'ink'}" data-fav-buy="${x.id}" aria-disabled="${on}">${on?'В корзине':'Добавить в корзину'}</button>
-      <button type="button" class="favorite-remove" data-fav-remove="${x.id}" aria-label="Убрать из избранного" title="Убрать из избранного"><svg aria-hidden="true"><use href="#chari-icon-favorite"/></svg></button>
+      <button type="button" class="favorite-remove" data-fav-remove="${x.id}" aria-label="Убрать из избранного: ${title}" title="Убрать из избранного"><svg aria-hidden="true"><use href="#chari-icon-favorite"/></svg></button>
+      ${on?'<span class="bag-in-cart">В корзине</span>':`<button type="button" class="favorite-buy" data-ticket="ink" data-fav-buy="${x.id}">Добавить в корзину</button>`}
     </article>`;
   }).join('') || '<div class="ca-cart-empty"><p>Здесь пока пусто. Нажми на цветок в карточке товара, чтобы сохранить его.</p><a class="ca-primary" data-ticket="ink" href="/catalog/">В каталог</a></div>';
   if(pending&&route.cur==='favorites'){
-    const next=keepBuy?$('[data-fav-buy="'+pending+'"]'):target.querySelector('[data-fav-remove]');
+    const next=keepBuy?($('[data-fav-buy="'+pending+'"]')||$('[data-fav-remove="'+pending+'"]')):target.querySelector('[data-fav-remove]');
     (next||$('#favoritesTitle')).focus({preventScroll:true});
   }
 }
@@ -1670,14 +1694,65 @@ $('#layer').addEventListener('click',e=>{
   if(button&&button.getAttribute('aria-pressed')!=='true')openItem(button.dataset.variant,{switching:true});
 });
 document.addEventListener('click',e=>{ const o=e.target.closest('[data-open]'); if(o){ openItem(o.dataset.open); } });
+const bagCheckout=$('#bagCheckout'),bagPhoto=$('#bagPhoto'),bagPhotoImg=bagPhoto.querySelector('img');
+let bagHoverTimer,bagHoverBlockedUntil=0,bagPricePreviewTarget;
+const bagPrice=x=>`${x.p} BYN${x.club?' / месяц':''}`;
+const bagTitle=x=>x.club?x.n:catalogTitle(x)+(x.variant?' · '+x.variant:'');
+const bagCloseGlyph=`<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+function updateBagDelivery(){
+  const place=$('#city').value==='Другой город'?$('#cityOther').value.trim():$('#city').value;
+  $('#bagSummaryCarrier').textContent=($('input[name="ship"]:checked')?.value||'Доставка')+(place?' · '+place:'');
+}
 function renderCart(){
-  const items=cart.map(id=>ALL.find(p=>p.id===id)), sum=items.reduce((t,x)=>t+x.p,0);
+  const items=cart.map(id=>ALL.find(p=>p.id===id)).filter(Boolean);
+  const sum=items.reduce((t,x)=>t+x.p,0);
   $('#sendBtn').disabled=!items.length;
   $('#sendNote').textContent='';
-  $('#cartN').textContent=items.length||''; $('#cartCnt').textContent=items.length?items.length+' '+(items.length%10===1&&items.length%100!==11?'товар':[2,3,4].includes(items.length%10)&&![12,13,14].includes(items.length%100)?'товара':'товаров'):'';
-  $('#cartList').innerHTML=items.length?items.map(x=>`<div class="row"><img ${x.club?'class="cv"':''} src="${IMG(x.img)}" alt=""><div><b>${x.n}${x.variant?' · '+x.variant:''}</b><small>${x.p} BYN${x.per?' / '+x.per:''}</small></div><button type="button" class="x" data-ticket="quiet" data-add="${x.id}" aria-label="Убрать ${x.n}">Убрать</button></div>`).join('')+`<div class="total"><span>Без доставки</span><span>${sum} BYN</span></div>`
-    :`<div class="ca-cart-empty"><span class="ca-empty-stars" aria-hidden="true">✦ ✧</span><p>Пока пусто. Добавь подписку или выбери что-нибудь в каталоге.</p><a class="ca-primary" data-ticket="plum" href="/catalog/">В каталог</a><a class="ca-plain" data-ticket="quiet" href="/#box">Посмотреть выпуск ↗</a></div>`;
+  $('#cartN').textContent=items.length||'';
+  $('#cartCnt').textContent=items.length?items.length+' '+(items.length%10===1&&items.length%100!==11?'товар':[2,3,4].includes(items.length%10)&&![12,13,14].includes(items.length%100)?'товара':'товаров'):'';
+  $('#cartList').innerHTML=items.map(x=>`<article class="bag-item bag-cart-item">
+    <button class="bag-photo-trigger" type="button" data-bag-photo="${x.id}" aria-label="Увеличить фото: ${bagTitle(x)}" aria-haspopup="dialog"><img src="${IMG(x.img)}" alt=""></button>
+    <div class="bag-product-info"><strong>${bagTitle(x)}</strong></div>
+    <button type="button" class="bag-remove" data-bag-remove="${x.id}" aria-label="Убрать из корзины: ${bagTitle(x)}">${bagCloseGlyph}</button>
+    <span class="bag-line-price">${bagPrice(x)}</span>
+  </article>`).join('') || `<div class="ca-cart-empty"><p>Корзина пока пуста</p><a class="ca-primary" data-ticket="plum" href="/catalog/">В каталог</a><a class="ca-plain" data-ticket="quiet" href="/#box">Посмотреть выпуск ↗</a></div>`;
+  const total=`${sum} BYN${items.length===1&&items[0].club?' / месяц':''}`;
+  $('#cartReview').hidden=!items.length;
+  $('#cartTotal').textContent=$('#bagSummaryTotal').textContent=total;
+  $('#bagSummaryItems').innerHTML=items.map(x=>`<div class="bag-summary-row"><img src="${IMG(x.img)}" alt=""><span>${bagTitle(x)}</span><strong>${bagPrice(x)}</strong></div>`).join('');
+  updateBagDelivery();
+  if(!items.length&&bagCheckout.open)bagCheckout.close();
 }
+function showBagPhoto(button,fromHover=false){
+  if(bagPhoto.open||bagCheckout.open||route.cur!=='apply'||(fromHover&&Date.now()<bagHoverBlockedUntil))return;
+  const x=ALL.find(p=>p.id===button.dataset.bagPhoto);if(!x)return;
+  bagPricePreviewTarget=button;
+  bagPhotoImg.src=IMG(x.img);bagPhotoImg.alt=bagTitle(x);
+  bagPhoto.showModal();
+}
+const bagList=$('#cartList');
+bagList.addEventListener('pointerover',e=>{
+  const button=e.target.closest('[data-bag-photo]');
+  if(e.pointerType!=='mouse'||!button||button.contains(e.relatedTarget))return;
+  clearTimeout(bagHoverTimer);
+  bagHoverTimer=setTimeout(()=>{if(button.matches(':hover')&&button.isConnected)showBagPhoto(button,true)},300);
+});
+bagList.addEventListener('pointerout',e=>{
+  if(e.target.closest('[data-bag-photo]')&&!e.target.closest('[data-bag-photo]').contains(e.relatedTarget))clearTimeout(bagHoverTimer);
+});
+bagList.addEventListener('click',e=>{
+  const photo=e.target.closest('[data-bag-photo]'),remove=e.target.closest('[data-bag-remove]');
+  if(photo){clearTimeout(bagHoverTimer);showBagPhoto(photo);return}
+  if(!remove)return;
+  const index=[...bagList.querySelectorAll('[data-bag-remove]')].indexOf(remove);
+  cart=cart.filter(id=>id!==remove.dataset.bagRemove);upd();
+  (bagList.querySelectorAll('[data-bag-remove]')[index]||bagList.querySelector('[data-bag-remove]')||bagList.querySelector('a'))?.focus({preventScroll:true});
+});
+$('#bagCheckoutOpen').addEventListener('click',()=>{if(cart.length&&!bagCheckout.open){clearTimeout(bagHoverTimer);updateBagDelivery();bagCheckout.showModal();bagCheckout.scrollTop=0;}});
+[bagCheckout,bagPhoto].forEach(dialog=>dialog.addEventListener('click',e=>{if(e.target===dialog||e.target.closest('[data-bag-close]'))dialog.close();}));
+bagPhoto.addEventListener('close',()=>{bagHoverBlockedUntil=Date.now()+520;if(route.cur==='apply'&&bagPricePreviewTarget?.isConnected)bagPricePreviewTarget.focus({preventScroll:true});});
+$('#form').addEventListener('input',updateBagDelivery);
+$('#form').addEventListener('change',updateBagDelivery);
 const LIVE=location.protocol==='https:'&&location.hostname==='chari.by';
 function src(){ try{ let s=sessionStorage.getItem('chari-src'); if(!s){ const u=new URLSearchParams(location.search).get('utm_source'); const r=document.referrer&&!document.referrer.includes(location.host)?new URL(document.referrer).hostname.replace(/^www\./,''):''; s=u||r||'прямой заход'; sessionStorage.setItem('chari-src',s);} return s; }catch(e){ return 'неизвестно'; } }
 function upd(){ store.set('chari-cart2',cart); render(); renderCart(); renderFavorites(); }
@@ -1700,7 +1775,7 @@ const ddItems=[...ddList.children];
 function ddHi(i){ ddAct=(i+ddItems.length)%ddItems.length; ddItems.forEach((li,k)=>li.classList.toggle('act',k===ddAct)); ddList.setAttribute('aria-activedescendant','dd'+ddAct); ddItems[ddAct].scrollIntoView({block:'nearest'}); }
 function ddOpen(){ ddList.hidden=false; ddBtn.setAttribute('aria-expanded','true'); ddHi(CITIES.indexOf(city.value)); ddList.focus(); }
 function ddClose(f){ ddList.hidden=true; ddBtn.setAttribute('aria-expanded','false'); if(f) ddBtn.focus(); }
-function ddPick(i){ const v=CITIES[i]; city.value=v; $('#ddVal').textContent=v; ddItems.forEach((li,k)=>li.setAttribute('aria-selected',k===i)); ddClose(true);
+function ddPick(i){ const v=CITIES[i]; city.value=v;updateBagDelivery(); $('#ddVal').textContent=v; ddItems.forEach((li,k)=>li.setAttribute('aria-selected',k===i)); ddClose(true);
   const o=v==='Другой город'; $('#cityOtherBox').hidden=!o; if(o) setTimeout(()=>$('#cityOther').focus(),0); else setErr('cityOther',''); }
 ddBtn.addEventListener('click',()=>ddList.hidden?ddOpen():ddClose());
 ddBtn.addEventListener('keydown',e=>{ if(['ArrowDown','ArrowUp'].includes(e.key)){ e.preventDefault(); ddOpen(); } });
@@ -1720,6 +1795,7 @@ $('#form').addEventListener('submit',e=>{
     $('#cityOther').focus();return;
   }
   const ok=$('input[name="testPayment"]:checked')?.value==='success';
+  $('#sendNote').dataset.result=ok?'success':'declined';
   $('#sendNote').textContent=ok
     ? 'Тест пройден. Денег не списали, заказ не создан.'
     : 'В тесте оплата отклонена. Можно выбрать другой результат и повторить.';
@@ -1783,6 +1859,7 @@ function route(){
   const el=!VIEWS.includes(h)&&document.getElementById(h);
   const anchor=el&&((STORE_PAGE==='home'&&$('#v-home')?.contains(el))||(STORE_PAGE==='delivery'&&$('#v-delivery')?.contains(el)))?h:null;
   const v=h==='favorites'?'favorites':h==='account'?'account':h==='apply'?'apply':STORE_PAGE==='delivery'?'delivery':'home';
+  if(v!=='apply'){clearTimeout(bagHoverTimer);if(bagPhoto.open)bagPhoto.close();if(bagCheckout.open)bagCheckout.close();}
   route.cur=v; VIEWS.forEach(n=>$('#v-'+n).hidden=n!==v);
   updateHeader(v);
   for(const a of $$('#hdr .hr a[href="#apply"],#hdr .hr a[href="#account"],#hdr .hr a[href="#favorites"]')){
