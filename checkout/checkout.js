@@ -36,7 +36,7 @@
  function carrier(){
   id('carrier').textContent=form.querySelector('input[name=carrier]:checked')?.value||'Доставка';
  }
- const phone = id('phone'), list = id('items');
+ const phone = id('phone'), telegram = id('telegram'), gift = id('gift'), list = id('items');
  function alignItemsScrollbar(){
   list.style.setProperty('--items-gutter',Math.max(0,list.offsetWidth-list.clientWidth)+'px');
  }
@@ -58,8 +58,44 @@
    const cursor=Math.max(0,before-removedPrefix);
    phone.setSelectionRange(cursor,cursor);
   }
-  phone.setCustomValidity(number&&!/^[0-9]{9}$/.test(number)?'Введи девять цифр после +375':'');
+  validateGiftContact();
  });
+ function validateGiftContact(){
+  const number=phone.value;
+  const message=number&&!/^[0-9]{9}$/.test(number)?'Введи девять цифр после +375':
+   gift.checked&&!number&&!telegram.value.trim()?'Для подарка укажи телефон или Telegram':'';
+  phone.setCustomValidity(message);
+  id('gift-contact-note').hidden=!gift.checked;
+  for(const copy of form.querySelectorAll('[data-gift-optional]'))copy.hidden=gift.checked;
+ }
+ function initGiftHelp(){
+  const help=id('gift-help'), button=id('gift-help-button'), tip=id('gift-tip');
+  let pinned=false, hovering=false, focused=false;
+  function paint(){
+   const open=pinned||hovering||focused;
+   if(open){
+    const row=help.parentElement.getBoundingClientRect();
+    const rect=button.getBoundingClientRect();
+    tip.style.setProperty('--gift-pin',(rect.left+rect.width/2-row.left-5)+'px');
+   }
+   tip.hidden=!open;
+   button.setAttribute('aria-expanded',String(open));
+  }
+  function close(){pinned=hovering=focused=false;paint();}
+  help.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hovering=true;paint();}});
+  help.addEventListener('pointerleave',()=>{hovering=false;paint();});
+  button.addEventListener('focus',()=>{focused=button.matches(':focus-visible');paint();});
+  button.addEventListener('blur',()=>{focused=false;paint();});
+  button.addEventListener('click',()=>{if(pinned)close();else{pinned=true;paint();}});
+  document.addEventListener('pointerdown',e=>{if(!help.contains(e.target))close();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!tip.hidden)close();});
+  addEventListener('resize',paint);
+ }
+ gift.addEventListener('change',validateGiftContact);
+ telegram.addEventListener('input',validateGiftContact);
+ addEventListener('pageshow',validateGiftContact);
+ validateGiftContact();
+ initGiftHelp();
  form.addEventListener('change',carrier);
  for(const field of [recipient,city,address]) field.addEventListener('input',()=>field.setCustomValidity(''));
  addEventListener('storage',e=>{if(e.key==='chari-cart2'||e.key===CHARI_CART_SELECTION.key||e.key===null)sync()});
@@ -68,6 +104,7 @@
   e.preventDefault();
   if (busy||done||!items.length) return;
   for(const field of [recipient,city,address]) field.setCustomValidity(field.value.trim()?'':'Заполни это поле');
+  validateGiftContact();
   if(!form.reportValidity())return;
   const submitted=items.map(x=>x.id);
   const contact=email.value.trim().toLowerCase();
