@@ -135,7 +135,7 @@
 
 /* Transparent navigation, postcard-style action, and a quiet cookie card. */
 #hdr,#hdr.scrolled{background:none;box-shadow:none;border:0;backdrop-filter:none;color:#fff7e8}
-#hdr.scrolled{background:#fffaefd9;color:#35293b;box-shadow:0 1px 0 #3f324324;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#hdr.scrolled{background:#fffaefd9;color:#35293b;box-shadow:0 1px 0 #3f324324;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
 #hdr .wrap{gap:clamp(7px,1.3vw,20px)}
 #hdr nav.main{gap:clamp(6px,1vw,14px)}
 #hdr nav.main a{display:inline-flex;align-items:center;min-height:42px;padding:0 clamp(11px,1.15vw,18px);border:1px solid #392e3c66;border-radius:999px;color:#332637;background:#CCC3D1}
@@ -278,7 +278,7 @@ body,button,input,select,textarea{font-family:var(--f)}
 
 /* CHARI's supplied icon set and slightly roomier stamp layout. */
 /* Keep the original snowbank texture on the header only after scrolling. */
-#hdr.scrolled{background:transparent;color:#35293b;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#hdr.scrolled{background:transparent;color:#35293b;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
 #hdr.scrolled::before{
  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.8;
  background:#fbfafc url('/img/chari-header-snow.webp') center bottom/cover no-repeat
