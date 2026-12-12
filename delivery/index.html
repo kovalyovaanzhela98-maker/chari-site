@@ -1085,7 +1085,7 @@ footer{background:var(--blue);color:#fff}
 <link rel="stylesheet" href="/chari-delivery.css?v=envelope-stack-1">
 <link rel="stylesheet" href="/chari-cart-account.css?v=shared-side-grid-1">
 <link rel="stylesheet" href="/chari-login-paper.css?v=account-consent-1">
-<link rel="stylesheet" href="/favorites.css?v=header-action-gap-1">
+<link rel="stylesheet" href="/favorites.css?v=catalog-favorites-1">
 <script id="chari-entry-position">
 const STORE_PAGE=document.documentElement.dataset.storePage;
 const FIRST_STORE_ENTRY=(()=>{
@@ -1603,7 +1603,7 @@ function renderCatalog(){
     <button class="catalog-tile" type="button" data-open="${x.id}" aria-haspopup="dialog" aria-labelledby="product-name-${x.id}" aria-describedby="product-price-${x.id}${x.variantGroup?' product-variants-'+x.id:''}">
       <span class="pim${x.hover?' has-hover-photo':''}"><img loading="lazy" decoding="async" class="card" src="${IMG(x.img)}" alt="">${x.hover?`<img loading="lazy" decoding="async" class="card hover-photo" src="${IMG(x.hover)}" alt="" aria-hidden="true">`:''}</span>
       <span class="pinfo"><span class="pn" id="product-name-${x.id}">${catalogTitle(x)}</span>${x.variantGroup?`<span class="pc-variant-mini" id="product-variants-${x.id}"><span class="pc-variant-mini-images" aria-hidden="true">${postcardVariants(x).map(v=>`<img src="${IMG(v.img)}" loading="lazy" decoding="async" alt="">`).join('')}</span><span>3 цвета</span></span>`:''}<span class="pp" id="product-price-${x.id}">${x.p} BYN</span></span>
-    </button></article>`).join('');
+    </button>${cardSave(x)}</article>`).join('');
 }
 function render(){
   $$('.clubBtn').forEach(e=>e.innerHTML=clubBtn());
@@ -1612,18 +1612,29 @@ function render(){
 const FAVORITES_KEY='chari-product-favorites';
 const favoriteSaved=store.get(FAVORITES_KEY,[]);
 const favorites=new Set(Array.isArray(favoriteSaved)?favoriteSaved:[]);
-$('#layer').addEventListener('click',event=>{
+function cardSave(x){
+  const selected=favorites.has(x.id);
+  return `<button class="catalog-save" type="button" data-favorite="${x.id}" aria-label="Избранное: ${catalogTitle(x)}" aria-pressed="${selected}" title="${selected?'Убрать из избранного':'Добавить в избранное'}"><svg aria-hidden="true" focusable="false"><use href="#chari-icon-favorite"/></svg></button>`;
+}
+function refreshSavedState(id){
+  const selected=favorites.has(id);
+  $$('button[data-favorite]').filter(button=>button.dataset.favorite===id).forEach(button=>{
+    button.setAttribute('aria-pressed',String(selected));
+    button.title=selected?'Убрать из избранного':'Добавить в избранное';
+  });
+}
+function toggleSaved(event){
   const button=event.target.closest('button[data-favorite]');
   if(!button)return;
   const id=button.dataset.favorite;
-  if(!ST.some(item=>item.id===id))return;
-  const selected=!favorites.has(id);
-  if(selected)favorites.add(id);else favorites.delete(id);
+  if(!ALL.some(item=>item.id===id))return;
+  if(favorites.has(id))favorites.delete(id);else favorites.add(id);
   store.set(FAVORITES_KEY,[...favorites]);
-  button.setAttribute('aria-pressed',String(selected));
-  button.title=selected?'Убрать из избранного':'Добавить в избранное';
+  refreshSavedState(id);
   renderFavorites();
-});
+}
+$('#layer').addEventListener('click',toggleSaved);
+$('#sgrid').addEventListener('click',toggleSaved);
 function renderFavorites(){
   const target=$('#favoritesList');
   const items=CHARI_POSTCARDS.filter(item=>favorites.has(item.id));
@@ -1652,6 +1663,7 @@ $('#favoritesList').addEventListener('click',e=>{
     toast('<span>Добавили в корзину</span><button type="button" data-ticket="lavender" data-goapply>Корзина</button>');
   }else if(remove){
     favorites.delete(remove.dataset.favRemove);
+    refreshSavedState(remove.dataset.favRemove);
     store.set(FAVORITES_KEY,[...favorites]);
     renderFavorites();
   }
