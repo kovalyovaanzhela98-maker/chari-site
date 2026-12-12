@@ -17,10 +17,11 @@
     live.textContent = '';
   }
   function arm(){clearTimeout(timer);timer=setTimeout(clear,3500);}
-  function show(message,{cart=false}={}){
+  function show(message,{cart=false,kind='success'}={}){
     clear();
     const mark=document.createElement('span'), text=document.createElement('span');
-    mark.className='chari-toast-mark';mark.setAttribute('aria-hidden','true');mark.textContent='✓';
+    box.dataset.kind=kind;
+    mark.className='chari-toast-mark';mark.setAttribute('aria-hidden','true');mark.textContent=kind==='notice'?'!':'✓';
     text.className='chari-toast-text';text.textContent=message;
     box.append(mark,text);
     if(cart){

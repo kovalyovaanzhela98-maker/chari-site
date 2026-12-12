@@ -310,6 +310,11 @@
    mailCancel=el('.cab-email-cancel'), mailCheck=el('.cab-email-check'), mailNotice=el('.cab-email-message'), mailSubmit=mailForm.querySelector('button[type=submit]');
   let mailBusy=false, mailPending=null, mailChangeController;
   function mailMessage(text=''){mailNotice.textContent=text;mailNotice.hidden=!text;}
+  function sameMailNotice(){
+   const message='Ты уже используешь эту почту.';
+   if(window.CHARI_TOAST){mailMessage();window.CHARI_TOAST.show(message,{kind:'notice'});}
+   else mailMessage(message);
+  }
   function showMailForm(open,focus){
    mailForm.hidden=!open;mailEdit.setAttribute('aria-expanded',String(open));
    if(!open)mailForm.reset();
@@ -328,6 +333,7 @@
     const result=await response.json();if(start!==version)return;
     if(!response.ok){
      if(response.status===401){mailMessage('Сеанс закончился. Войди снова. Если уже подтвердила смену, используй новую почту.');return;}
+     if(result.error==='Новый адрес совпадает с текущим'){sameMailNotice();return;}
      throw new Error(result.error||'Не удалось проверить смену почты');
     }
     const updated=result.email&&result.email!==currentEmail.textContent;
@@ -346,7 +352,7 @@
   mailForm.addEventListener('submit',e=>{
    e.preventDefault();mailField.value=mailField.value.trim();
    if(!mailField.reportValidity())return;
-   if(mailField.value.toLowerCase()===currentEmail.textContent.toLowerCase()){mailMessage('Это уже твоя почта');return;}
+   if(mailField.value.toLowerCase()===currentEmail.textContent.trim().toLowerCase()){sameMailNotice();return;}
    void changeEmail('start',mailField.value);
   });
   const orderView=orderList.closest('.cab-orders'), orderTools=orderView.querySelector('.cab-order-controls');

@@ -143,8 +143,9 @@
 #v-account .cab-sidebar-exit{margin-top:auto;border:0;padding:0}
 #v-account .cab-profile-status{min-width:0}
 #v-account .cab-email-row:has(.cab-email-edit[aria-expanded="true"]),
-#v-account .cab-profile:has(.cab-email-check:not([hidden])) .cab-email-row{border-bottom:1px solid var(--cab-rule)}
-#v-account .cab-profile:has(.cab-email-check:not([hidden])) .cab-email-message{margin-top:26px}
+#v-account .cab-profile:has(.cab-email-check:not([hidden])) .cab-email-row{border-bottom:1px solid var(--cab-rule);padding-block-end:var(--cab-email-edit-gap)}
+#v-account .cab-profile{--cab-email-edit-gap:26px}
+#v-account .cab-profile:has(.cab-email-check:not([hidden])) .cab-email-message{margin-top:var(--cab-email-edit-gap)}
 #v-account .cab #ca-account-email{font-size:inherit}
 #v-account .cab-email-edit{margin-inline-start:auto;white-space:nowrap}
 #v-account .cab-email-check{margin-top:5px}
@@ -208,7 +209,7 @@
 }
 #v-account .cab-filters .cab-filter:hover{background:#d9cddd}
 #v-account .cab-filters .cab-filter[aria-pressed=true]{background:#524057;color:#fffaf0}
-#v-account #cab-email-change{max-width:520px;margin-block-start:26px;gap:24px}
+#v-account #cab-email-change{max-width:520px;margin-block-start:var(--cab-email-edit-gap);gap:24px}
 #v-account #cab-email-change label[for]{font-weight:600;margin-block-end:6px;color:var(--cab-ink)}
 #v-account #cab-email-change .cab-form-actions{column-gap:clamp(18px,2.4vw,36px);row-gap:8px;align-items:center}
 #v-account #cab-email-change .cab-email-cancel{color:var(--cab-dim);text-decoration:none}
