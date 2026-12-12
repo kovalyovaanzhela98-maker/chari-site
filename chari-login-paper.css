@@ -256,3 +256,14 @@ html[data-store-page]:has(.cab-exit-dialog[open]){overflow:hidden}
 
 /* Don't show the sign-in card until the session check is resolved. */
 #v-account[data-account-pending] .ca-login-card{visibility:hidden}
+
+/* Account profile: parallel headings, then address and its action on one line. */
+#v-account .cab-email-row{display:grid;grid-template-columns:minmax(0,1fr) max-content;grid-template-areas:"label label" "address edit";align-items:center;gap:0 clamp(12px,2.1vw,28px)}
+#v-account .cab-email-row>div:first-child{display:contents}
+#v-account .cab-email-row .cab-label{grid-area:label;display:flex;align-items:center;min-height:46px}
+#v-account .cab-email-row [data-cab-email]{grid-area:address;min-width:0}
+#v-account .cab-email-row #ca-account-email{margin-block-start:0}
+#v-account .cab-email-row .cab-email-edit{grid-area:edit;margin-inline-start:0;justify-self:end;text-align:end}
+@media(min-width:681px){#v-account .cab-email-row{margin-block-start:-1px}}
+@media(max-width:680px){#v-account .cab-email-row .cab-label{min-height:32px}}
+@media(max-width:440px){#v-account .cab-email-row{grid-template-columns:minmax(0,1fr) minmax(0,auto)}#v-account .cab-email-row .cab-email-edit{max-width:128px;white-space:normal}}
