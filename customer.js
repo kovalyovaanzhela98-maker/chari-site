@@ -3,16 +3,26 @@
  const $=s=>document.querySelector(s),esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const local={get(key,fallback){try{return localStorage.getItem(key)||fallback}catch{return fallback}},set(key,value){try{localStorage.setItem(key,value)}catch{}}};
  let currency='BYN',rates={BYN:1},date='',ratesError=false;
- const format=n=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2,minimumFractionDigits:0}).format(n);
+ const format=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0}).format;
+ function roundDisplay(byn){
+  const step=currency==='RUB'?10:1;
+  return Math.ceil(byn*rates[currency]/step-1e-10)*step;
+ }
  const originals=new WeakMap();
  function updatePrices(){
   const containers=document.querySelectorAll('.pp,.pr,.mpr,.cl small,.total span:last-child,.bag-line-price,#cartTotal,.favorite-details small');
+  let roundedCartTotal=0, cartLines=0;
   for(const el of containers){
    const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let node;
    while(node=walker.nextNode()){
     if(!originals.has(node)&&/\d+(?:[.,]\d+)? BYN/.test(node.data))originals.set(node,node.data);
     const original=originals.get(node);if(!original)continue;
-    const next=currency==='BYN'?original:original.replace(/≈?(\d+(?:[.,]\d+)?) BYN/g,(_,n)=>'≈'+format(Number(n.replace(',','.'))*rates[currency])+' '+currency);
+    const next=currency==='BYN'?original:original.replace(/(\d+(?:[.,]\d+)?) BYN/g,(_,n)=>{
+     let rounded=roundDisplay(Number(n.replace(',','.')));
+     if(el.classList.contains('bag-line-price')){roundedCartTotal+=rounded;cartLines++;}
+     if(el.id==='cartTotal'&&cartLines)rounded=roundedCartTotal;
+     return format(rounded)+' '+currency;
+    });
     if(node.data!==next)node.data=next;
    }
   }
