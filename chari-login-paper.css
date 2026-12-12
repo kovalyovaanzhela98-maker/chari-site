@@ -143,11 +143,9 @@
 #v-account .cab-side{display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;gap:16px}
 #v-account .cab-sidebar-exit{margin-top:auto;border:0;padding:0}
 #v-account .cab-profile-status{min-width:0}
-#v-account .cab-email-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;padding:0 0 19px}
 #v-account .cab-email-row:has(.cab-email-edit[aria-expanded="true"]),
 #v-account .cab-profile:has(.cab-email-check:not([hidden])) .cab-email-row{border-bottom:1px solid var(--cab-rule)}
 #v-account .cab-profile:has(.cab-email-check:not([hidden])) .cab-email-message{margin-top:26px}
-#v-account .cab-email-row>div{min-width:0}
 #v-account .cab #ca-account-email{font-size:inherit}
 #v-account .cab-email-edit{margin-inline-start:auto;white-space:nowrap}
 #v-account .cab-email-check{margin-top:5px}
@@ -259,15 +257,16 @@ html[data-store-page]:has(.cab-exit-dialog[open]){overflow:hidden}
 /* Don't show the sign-in card until the session check is resolved. */
 #v-account[data-account-pending] .ca-login-card{visibility:hidden}
 
-/* Account profile: parallel headings, then address and its action on one line. */
-#v-account .cab-email-row{display:grid;grid-template-columns:minmax(0,1fr) max-content;grid-template-areas:"label label" "address edit";align-items:center;gap:0 clamp(12px,2.1vw,28px)}
-#v-account .cab-email-row>div:first-child{display:contents}
-#v-account .cab-email-row .cab-label{grid-area:label;display:flex;align-items:center;min-height:46px}
-#v-account .cab-email-row [data-cab-email]{grid-area:address;min-width:0}
+/* Account email uses the order-toolbar shape with a lighter paper tint. */
+#v-account .cab-email-row{
+ display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:center;
+ gap:4px clamp(12px,2.1vw,28px);min-height:50px;
+ padding:4px clamp(8px,1.3vw,16px);background:#ccc3d133;
+ border-bottom:1px solid transparent
+}
+#v-account .cab-email-row [data-cab-email]{min-width:0}
 #v-account .cab-email-row #ca-account-email{margin-block-start:0}
-#v-account .cab-email-row .cab-email-edit{grid-area:edit;margin-inline-start:0;justify-self:end;text-align:end}
-@media(min-width:681px){#v-account .cab-email-row{margin-block-start:-1px}}
-@media(max-width:680px){#v-account .cab-email-row .cab-label{min-height:32px}}
+#v-account .cab-email-row .cab-email-edit{margin-inline-start:0;justify-self:end;text-align:end}
 @media(max-width:440px){#v-account .cab-email-row{grid-template-columns:minmax(0,1fr) minmax(0,auto)}#v-account .cab-email-row .cab-email-edit{max-width:128px;white-space:normal}}
 
 /* Add-address pairs with the exit ticket without competing for attention. */

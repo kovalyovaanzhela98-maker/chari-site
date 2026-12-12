@@ -154,7 +154,7 @@
    <div class="cab-content">
     <section class="cab-profile" data-cab-view="profile" aria-label="Данные аккаунта" tabindex="-1">
      <div class="cab-email-row">
-      <div><p class="cab-label">Электронная почта</p><div data-cab-email></div></div>
+      <div data-cab-email></div>
       <button type="button" class="cab-link cab-email-edit" aria-expanded="false" aria-controls="cab-email-change">Изменить почту</button>
      </div>
      <form id="cab-email-change" class="cab-address-form" hidden>
