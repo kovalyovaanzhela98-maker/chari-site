@@ -691,7 +691,8 @@ body,button,input,select,textarea{font-family:var(--f)}
 footer .fwrap{
  display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;
  column-gap:clamp(24px,6vw,96px);margin-top:0;border:0;
- padding-block:clamp(28px,4vw,55px) calc(clamp(16px,2.1vw,22px) + env(safe-area-inset-bottom,0px));
+ --footer-breathing:clamp(28px,4vw,55px);
+ padding-block:var(--footer-breathing) calc(var(--footer-breathing) + env(safe-area-inset-bottom,0px));
 }
 .footer-details{display:grid;justify-items:start;gap:14px}
 .footer-documents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px clamp(20px,4vw,56px)}
