@@ -120,3 +120,8 @@ html[data-store-page="home"]:has(> body > #scrapLoader > canvas){
   fill:currentColor;fill-opacity:.8;stroke:none
  }
 }
+
+/* Scale the glyph, not the interactive area or header navigation. */
+#sgrid .catalog-save svg{width:36px;height:36px}
+#layer .product-dialog .product-favorite svg{width:45px;height:45px}
+#favoritesList .favorite-remove svg{width:34.5px;height:34.5px}

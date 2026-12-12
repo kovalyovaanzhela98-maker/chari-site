@@ -13,7 +13,8 @@
 }
 #v-account .ca-login-card{
  width:min(100%,520px);border:0;border-radius:0;background:var(--login-paper);
- padding:clamp(28px,5.2vw,56px) clamp(20px,5.2vw,56px) clamp(27px,4vw,43px);
+ --login-title-space:clamp(28px,5.2vw,56px);
+ padding:var(--login-title-space) clamp(20px,5.2vw,56px) clamp(27px,4vw,43px);
  box-shadow:0 12px 28px #43374e19;
 }
 #v-account .ca-login-card::after{
@@ -278,3 +279,8 @@ html[data-store-page]:has(.cab-exit-dialog[open]){overflow:hidden}
 
 /* Compact consent; the separately nested remember-login checkbox keeps its normal type. */
 #v-account #emailForm > .ca-email-notice > span{font-size:16px;line-height:1.35}
+
+/* Match the title's upper and lower gaps in the public login form. */
+#v-account:not(.cab-signed-in) .ca-login-card:has(> #ca-login-intro[hidden] + #ca-opening-note[hidden] + .ca-login-form:not([hidden])) > h1{
+ margin-block-end:var(--login-title-space)
+}
