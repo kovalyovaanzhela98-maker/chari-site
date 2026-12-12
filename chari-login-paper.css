@@ -149,7 +149,7 @@
 #v-account .cab-email-edit{margin-inline-start:auto;white-space:nowrap}
 #v-account .cab-email-check{margin-top:5px}
 #v-account .cab{--cab-strip-height:52px;--cab-strip-inline:clamp(8px,1.3vw,16px);--cab-strip-block:4px;--cab-strip-tab-inset:11px}
-#v-account .cab-order-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 18px;min-block-size:var(--cab-strip-height);margin-bottom:12px;padding:var(--cab-strip-block) var(--cab-strip-inline);background:#ccc3d159}
+#v-account .cab-order-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;min-block-size:var(--cab-strip-height);margin-bottom:12px;padding:0;background:none}
 #v-account .cab-filters{border:0;padding:0;gap:1px 17px}
 #v-account .cab-filter{border:0;padding:4px 0;color:var(--cab-dim)}
 #v-account .cab-filter[aria-pressed=true]{color:var(--cab-ink);font-weight:700}
@@ -201,12 +201,13 @@
 @media(max-width:530px){#v-account .cab-address-card{grid-template-columns:minmax(0,1fr) auto;gap:8px 10px}}
 
 /* Cabinet controls: match selected menu items, reveal address actions on hover/focus. */
-#v-account .cab-filters{gap:4px 6px}
+#v-account .cab-filters{gap:8px}
 #v-account .cab-filters .cab-filter{
- padding:8px var(--cab-strip-tab-inset);border:0;background:transparent;text-decoration:none;
+ min-block-size:var(--cab-strip-height);padding:8px clamp(12px,1.35vw,22px);border:0;border-radius:0;
+ background:#e8dfeb;color:#42334c;font:400 20px/1.2 var(--f);text-decoration:none
 }
-#v-account .cab-filters .cab-filter:hover{color:var(--cab-ink)}
-#v-account .cab-filters .cab-filter[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+#v-account .cab-filters .cab-filter:hover{background:#d9cddd}
+#v-account .cab-filters .cab-filter[aria-pressed=true]{background:#524057;color:#fffaf0}
 #v-account #cab-email-change{max-width:520px;margin-block-start:26px;gap:24px}
 #v-account #cab-email-change label[for]{font-weight:600;margin-block-end:6px;color:var(--cab-ink)}
 #v-account #cab-email-change .cab-form-actions{column-gap:clamp(18px,2.4vw,36px);row-gap:8px;align-items:center}
