@@ -336,7 +336,7 @@
     if(action==='start')showMailForm(false,false);
     mailPending=result.pendingEmail||null;mailCheck.hidden=!mailPending;
     if(mailPending)mailMessage('Перейди по ссылке в письме на новом адресе. Затем нажми «Проверить подтверждение».');
-    else if(updated)mailMessage('Почта обновлена');
+    else if(updated){mailMessage();window.CHARI_TOAST?.show('Почта обновлена');}
     else if(action==='status')mailMessage();
    }catch(e){if(start===version&&e.name!=='AbortError'&&(action==='start'||mailPending))mailMessage(e instanceof TypeError||e instanceof SyntaxError?'Не удалось связаться с кабинетом. Попробуй ещё раз':e.message);}
    finally{if(start===version){mailBusy=false;mailSubmit.disabled=mailCheck.disabled=mailEdit.disabled=false;}}
@@ -440,7 +440,7 @@
    try{
     const value=await transmit({action:'save',revision:snapshot.revision,addresses,primary_id});
     if(version!==start)return;
-    snapshot=value;editor(false,null,false);renderAddresses();reload.hidden=true;tellAddress(message);saved=true;
+    snapshot=value;editor(false,null,false);renderAddresses();reload.hidden=true;tellAddress();window.CHARI_TOAST?.show(message);saved=true;
    }catch(e){if(version!==start)return;renderAddresses();tellAddress(e.status?e.message:'Не удалось сохранить адрес');reload.hidden=e.status!==409&&e.status!==401;}
    finally{
     if(version===start){setWorking(false);if(saved)([...list.children].find(r=>r.dataset.address===focusId)?.querySelector('input')||add).focus();}

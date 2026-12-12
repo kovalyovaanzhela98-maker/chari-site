@@ -1099,7 +1099,7 @@ const entrySections=new Set(['#catalog','#catalog-products','#stickers','#box','
 if(entrySections.has(location.hash)) history.replaceState(history.state,'',location.pathname+location.search);
 </script>
 <link rel="stylesheet" href="/ticket-buttons.css?v=cart-edge-2">
-<link rel="stylesheet" href="/chari-bag-layout.css?v=cart-selection-3">
+<link rel="stylesheet" href="/chari-bag-layout.css?v=cart-selection-5">
 <style>
 @font-face{font-family:ChariCookie;src:url('/fonts/tt2020-style-e.woff2') format('woff2');font-display:swap}
 html:has(.chari-cookie-dialog[open]){overflow:hidden}
@@ -1123,6 +1123,7 @@ html:has(.chari-cookie-dialog[open]){overflow:hidden}
 
 <link rel="stylesheet" href="/chari-scroll-motion.css">
 <script defer src="/chari-scroll-motion.js"></script>
+<link rel="stylesheet" href="/chari-toast.css?v=1">
 </head><body>
 <a class="skip-main" href="#site-content">К содержанию</a>
 <div class="scrap-loader" id="scrapLoader" role="status" aria-label="Загружаем чари">
@@ -1205,7 +1206,7 @@ html:has(.chari-cookie-dialog[open]){overflow:hidden}
 </defs></svg>
 
 <!-- Header and interface SVGs supplied by CHARI; use currentColor to preserve the same paths in each view. -->
-<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><symbol id="chari-icon-user" viewBox="0 0 24 24" fill="none"><path opacity="0.4" d="M7 19C8.34808 17.7161 10.1384 17 12 17C13.8616 17 15.6519 17.7161 17 19M9 10C9 11.6568 10.3432 13 12 13C13.6568 13 15 11.6568 15 10C15 8.34315 13.6568 7 12 7C10.3432 7 9 8.34315 9 10Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M3 12C3 16.9706 7.02944 21 12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></symbol><symbol id="chari-icon-bag" viewBox="0 0 24 24" fill="none"><path opacity="0.4" d="M8 8C8 5.79086 9.79086 4 12 4C14.2091 4 16 5.79086 16 8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M12.0001 8H17.0001C17.9998 8 18.8573 8.85742 19.0001 10L20.0001 18C20.1328 19.062 19.6638 20 19.0001 20H5.00008C4.33634 20 3.86733 19.062 4.00008 18L5.00008 10C5.1429 8.85742 6.00033 8 7.00008 8H12.0001Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></symbol><symbol id="chari-icon-basket" viewBox="0 0 24 24" fill="none"><path opacity="0.4" d="M5 10L9 4M19 10L15 4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M3 10H21M4 10L6 18C6.29385 19.1754 7.11844 20 8 20H16C16.8816 20 17.7061 19.1754 18 18L20 10M10 10V20M14 10V20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></symbol><symbol id="chari-icon-chevron" viewBox="0 0 24 24" fill="none"><path d="M16 14L12 10L8 14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></symbol><symbol id="chari-icon-back" viewBox="0 0 24 24" fill="none"><path d="M14 8L10 12L14 16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></symbol></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><symbol id="chari-icon-user" viewBox="0 0 24 24" fill="none"><path d="M7 19C8.34808 17.7161 10.1384 17 12 17C13.8616 17 15.6519 17.7161 17 19M9 10C9 11.6568 10.3432 13 12 13C13.6568 13 15 11.6568 15 10C15 8.34315 13.6568 7 12 7C10.3432 7 9 8.34315 9 10Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M3 12C3 16.9706 7.02944 21 12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></symbol><symbol id="chari-icon-bag" viewBox="0 0 24 24" fill="none"><path opacity="0.4" d="M8 8C8 5.79086 9.79086 4 12 4C14.2091 4 16 5.79086 16 8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M12.0001 8H17.0001C17.9998 8 18.8573 8.85742 19.0001 10L20.0001 18C20.1328 19.062 19.6638 20 19.0001 20H5.00008C4.33634 20 3.86733 19.062 4.00008 18L5.00008 10C5.1429 8.85742 6.00033 8 7.00008 8H12.0001Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></symbol><symbol id="chari-icon-basket" viewBox="0 0 24 24" fill="none"><path d="M5 10L9 4M19 10L15 4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/><path d="M3 10H21M4 10L6 18C6.29385 19.1754 7.11844 20 8 20H16C16.8816 20 17.7061 19.1754 18 18L20 10M10 10V20M14 10V20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></symbol><symbol id="chari-icon-chevron" viewBox="0 0 24 24" fill="none"><path d="M16 14L12 10L8 14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></symbol><symbol id="chari-icon-back" viewBox="0 0 24 24" fill="none"><path d="M14 8L10 12L14 16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></symbol></svg>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><symbol id="chari-icon-favorite" viewBox="-14 -14 319 328"><path d="M186.986 51.6809L162.284 17.4883C131.786 -16.9014 74.4093 2.54669 71.4243 48.6719C70.5688 61.9236 72.2282 75.917 71.2128 89.2439C58.6573 94.0742 44.7292 96.9799 32.3241 101.984C-11.3781 119.615 -10.5884 181.283 33.6121 198.45C45.7445 203.163 59.0757 206.228 71.3538 210.697C72.0918 223.981 70.5876 237.97 71.4244 251.175C74.3858 297.976 132.867 317.166 162.97 281.636L187.263 248.663C204.632 252.104 224.145 263.685 242.101 262.662C280.12 260.488 304.042 216.513 283.392 183.949L258.93 149.93L282.739 117.127C307.586 78.0857 272.392 28.2005 226.932 38.9079L186.995 51.6809L186.986 51.6809Z"/></symbol></svg>
 <header id="hdr">
   <div class="wrap">
@@ -1568,6 +1569,7 @@ function toggleSaved(event){
   store.set(FAVORITES_KEY,[...favorites]);
   refreshSavedState(id);
   renderFavorites();
+  window.CHARI_TOAST?.show(favorites.has(id)?'Сохранили в избранное':'Убрали из избранного');
 }
 $('#layer').addEventListener('click',toggleSaved);
 $('#sgrid').addEventListener('click',toggleSaved);
@@ -1596,12 +1598,13 @@ $('#favoritesList').addEventListener('click',e=>{
     const id=add.dataset.favBuy;
     if(cart.includes(id)||!favorites.has(id))return;
     cart.push(id);upd();
-    toast('<span>Добавили в корзину</span><button type="button" data-ticket="lavender" data-goapply>Корзина</button>');
+    window.CHARI_TOAST?.show('Добавили в корзину',{cart:true});
   }else if(remove){
     favorites.delete(remove.dataset.favRemove);
     refreshSavedState(remove.dataset.favRemove);
     store.set(FAVORITES_KEY,[...favorites]);
     renderFavorites();
+    window.CHARI_TOAST?.show('Убрали из избранного');
   }
 });
 
@@ -1679,7 +1682,7 @@ function renderCart(){
   const items=cart.map(id=>ALL.find(p=>p.id===id)).filter(Boolean);
   const excluded=CHARI_CART_SELECTION.retain(cart);
   $('#cartN').textContent=items.length||'';
-  $('#cartList').innerHTML=items.map(x=>`<article class="bag-item bag-cart-item">
+  $('#cartList').innerHTML=items.map(x=>`<article class="bag-item bag-cart-item" data-product="${x.id}" style="${productTone(x.id)}">
     <label class="bag-check-target"><input type="checkbox" data-bag-check="${x.id}" aria-labelledby="cart-name-${x.id}" ${excluded.has(x.id)?'':'checked'}></label>
     <div class="bag-photo-trigger"><img src="${IMG(x.img)}" alt=""></div>
     <div class="bag-product-info"><strong id="cart-name-${x.id}">${bagTitle(x)}</strong></div>
@@ -1749,13 +1752,13 @@ bagList.addEventListener('click',e=>{
   }
   const index=[...bagList.querySelectorAll('[data-bag-remove]')].indexOf(remove);
   cart=cart.filter(id=>id!==remove.dataset.bagRemove);upd();
+  window.CHARI_TOAST?.show('Убрали из корзины');
   (bagList.querySelectorAll('[data-bag-remove]')[index]||bagList.querySelector('[data-bag-remove]')||bagList.querySelector('a'))?.focus({preventScroll:true});
 });
 const LIVE=location.protocol==='https:'&&location.hostname==='chari.by';
 function src(){ try{ let s=sessionStorage.getItem('chari-src'); if(!s){ const u=new URLSearchParams(location.search).get('utm_source'); const r=document.referrer&&!document.referrer.includes(location.host)?new URL(document.referrer).hostname.replace(/^www\./,''):''; s=u||r||'прямой заход'; sessionStorage.setItem('chari-src',s);} return s; }catch(e){ return 'неизвестно'; } }
 function upd(){ store.set('chari-cart2',cart); render(); renderCart(); renderFavorites(); }
 
-let tt;function toast(html){clearTimeout(tt);$('.toast')?.remove();const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.innerHTML=html;document.body.appendChild(t);tt=setTimeout(()=>t.remove(),2600);}
 
 let lastFocus=null;
 function closeLayer(){ if(!$('#layer').innerHTML) return; $('#layer').innerHTML=''; document.body.classList.remove('lock'); lastFocus?.focus?.(); }
@@ -1773,8 +1776,8 @@ document.addEventListener('click',e=>{
     else if(modal){lastFocus=$(`#sgrid [data-open="${id}"]`)||lastFocus;closeLayer();}
     else if(restore&&catalog) $(`#sgrid [data-add="${id}"]`)?.focus({preventScroll:true});
     else if(restore&&subscription) $('#subscription [data-add]')?.focus({preventScroll:true});
-    if(!had) toast(`<span>Добавили в корзину</span><button type="button" data-ticket="lavender" data-goapply>Корзина</button>`); return; }
-  if(t.closest('[data-goapply]')){ $('.toast')?.remove(); location.hash='apply'; return; }
+    if(!had) window.CHARI_TOAST?.show('Добавили в корзину',{cart:true}); else window.CHARI_TOAST?.show('Убрали из корзины'); return; }
+  if(t.closest('[data-goapply]')){ window.CHARI_TOAST?.clear(); location.hash='apply'; return; }
   if(t.closest('[data-close]')) closeLayer();
 });
 document.addEventListener('keydown',e=>{
@@ -1847,7 +1850,7 @@ function route(){
   });
   if(v==='favorites')renderFavorites();
   document.body.classList.toggle('chat-active',h==='faq');
-  closeLayer(); $('.toast')?.remove();
+  closeLayer(); window.CHARI_TOAST?.clear();
   if(h==='site-content') requestAnimationFrame(()=>$('#site-content').focus());
   else if(anchor) scrollToSection(el);
   else scrollTo(0,0);
@@ -1891,5 +1894,6 @@ upd(); route();
 <script src="/currency-picker.js"></script>
 <script src="/transition-flower.js?v=wave-1"></script>
 <script src="/chari-city-picker.js?v=1"></script>
-<script src="/chari-cart-account.js?v=locality-1"></script>
+<script src="/chari-toast.js?v=1"></script>
+<script src="/chari-cart-account.js?v=toast-1"></script>
 </body></html>
