@@ -77,3 +77,19 @@ footer .footer-documents a{white-space:nowrap}
  footer .fwrap{grid-template-columns:minmax(0,1fr)}
  footer .fwrap .footer-documents a{font-size:clamp(12px,3.8vw,20px)!important}
 }
+
+/* Scale the paired section titles and ticket without changing wide desktop. */
+@media(max-width:1024px){
+ #v-home{
+  --chari-section-ui:clamp(16px,calc(13.8px + .62vw),20px);
+  --chari-section-heading:max(calc(var(--chari-section-ui) * 2.4),clamp(37px,7vw,63px));
+ }
+ #v-home #catalog .catalog-heading h2{font-size:min(var(--chari-section-heading),13.5cqi)}
+ #v-home #faq .faq-intro h2{font-size:var(--chari-section-heading)}
+ html body #v-home #catalog .catalog-cta[data-ticket]{
+  --ticket-notch:clamp(7px,1.35vw,9.5px);
+  font-size:var(--chari-section-ui);
+  min-height:max(44px,calc(var(--chari-section-ui) * 2.6));
+  padding:clamp(8px,1.3vw,13px) clamp(17px,2.1vw,25px);
+ }
+}
