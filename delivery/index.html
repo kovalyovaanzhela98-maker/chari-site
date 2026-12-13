@@ -1763,7 +1763,7 @@ let lastFocus=null;
 function closeLayer(){ if(!$('#layer').innerHTML) return; $('#layer').innerHTML=''; document.body.classList.remove('lock'); lastFocus?.focus?.(); }
 $('#menuBtn').addEventListener('click',()=>{ lastFocus=document.activeElement;
   $('#layer').innerHTML=`<div class="sheet bg-wine" role="dialog" aria-modal="true" aria-label="Меню"><div class="top"><a class="logo" href="/" data-close><svg class="word" viewBox="205 238 432 122" fill="currentColor"><use href="#word" x="205" y="238" width="432" height="122"/></svg></a><button class="iconbtn sheet-close" data-close aria-label="Закрыть">Закрыть</button></div>
-  <nav><a href="#account" data-close>Кабинет</a><a href="#favorites" data-close>Избранное</a><a href="#apply" data-close>Корзина${cart.length?' · '+cart.length:''}</a><a href="/" ${navCurrent("home")}>Главная</a><a href="/catalog/" ${navCurrent("catalog")}>Мастерская Чари</a><a href="/delivery/" ${navCurrent("delivery")}>Доставка</a></nav>
+  <nav><a href="/" ${navCurrent("home")}>Главная</a><a href="/catalog/" ${navCurrent("catalog")}>Мастерская Чари</a><a href="/delivery/" ${navCurrent("delivery")}>Доставка</a></nav>
   <div class="bottom"><a class="btn btn-ghost btn-block" data-ticket="lavender" href="https://www.instagram.com/chari.mail_club/" target="_blank" rel="noopener">@chari.mail_club</a></div></div>`;
   document.body.classList.add('lock'); $('#layer .iconbtn').focus(); });
 

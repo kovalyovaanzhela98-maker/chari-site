@@ -20,3 +20,13 @@
  :is(body,#v-account,#v-apply,#site-content,#order) :is(input:not([type=checkbox],[type=radio],[type=hidden],[type=range],[type=file],[type=button],[type=submit],[type=reset],[type=color],[type=image]),textarea):not([hidden]){border:1px solid FieldText}
  :is(body,#v-account,#v-apply,#site-content,#order) :is(input:not([type=checkbox],[type=radio],[type=hidden],[type=range],[type=file],[type=button],[type=submit],[type=reset],[type=color],[type=image]),textarea):not([hidden]):focus{outline:2px solid Highlight;outline-offset:2px}
 }
+
+/* Form errors are supporting text, distinct from action labels at every width. */
+#v-account :is([data-form-error],#ca-opening-note,#ca-session-message,.cab-order-list > .cab-empty-title:not(.cab-orders-empty)),
+#v-apply .err:not(:empty),
+#result[data-result="declined"],
+.chari-toast[data-kind="notice"] .chari-toast-text{
+ font-size:16px;
+ line-height:1.35;
+}
+#v-apply :is(.apx,.apx-form) .err:not(:empty){font-size:16px!important}

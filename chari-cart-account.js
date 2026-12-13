@@ -12,7 +12,7 @@
  let publicLogin=false, accepted=false, notice, agree, remember;
  let address = '', stage = 'email', busy = false, retryAt = 0, timer;
  const consentWarning = 'Подтверди, что согласна или согласен использовать почту для входа';
- function tell(value) { message.textContent = value; message.hidden = !value; }
+ function tell(value, failed=false) { message.textContent = value; message.hidden = !value; message.toggleAttribute('data-form-error',failed); }
  function setBusy(value) { busy = value; submit.disabled = value; reset.disabled = value; tick(); }
  function tick() {
   const wait = Math.max(0, Math.ceil((retryAt - Date.now()) / 1000));
@@ -50,7 +50,7 @@
    q('ca-login-code').hidden = q('ca-code-actions').hidden = false;
    code.disabled = false; code.value = ''; code.removeAttribute('aria-invalid');
    submit.textContent = 'Войти'; tell(`Код отправлен на ${address}. Если письма нет, проверь «Спам»`); code.focus();
-  } catch(e) {tell(e instanceof SyntaxError || e instanceof TypeError ? 'Нет связи с кабинетом. Попробуй чуть позже' : e.message);}
+  } catch(e) {tell(e instanceof SyntaxError || e instanceof TypeError ? 'Нет связи с кабинетом. Попробуй чуть позже' : e.message,true);}
   finally {setBusy(false);}
  }
  reset.addEventListener('click', () => showEmail(true));
@@ -62,16 +62,16 @@
   if(stage==='email'){
    email.value=email.value.trim();
    if(!email.validity.valid || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)){
-    email.setAttribute('aria-invalid','true');tell('Проверь адрес почты');email.focus();return;
+    email.setAttribute('aria-invalid','true');tell('Проверь адрес почты',true);email.focus();return;
    }
-   if(publicLogin&&!agree?.checked){tell(consentWarning);agree?.focus();return;}
+   if(publicLogin&&!agree?.checked){tell(consentWarning,true);agree?.focus();return;}
    accepted=Boolean(agree?.checked);address=email.value; await send();return;
   }
   if(stage!=='code')return;
-  if(!/^\d{8}$/.test(code.value)){code.setAttribute('aria-invalid','true');tell('Введи восемь цифр из письма');code.focus();return;}
+  if(!/^\d{8}$/.test(code.value)){code.setAttribute('aria-invalid','true');tell('Введи восемь цифр из письма',true);code.focus();return;}
   setBusy(true);
   try{const keep=Boolean(remember?.checked),user=await call('verify',{email:address,code:code.value,remember:keep});code.value='';showSession(user.email);if(keep&&user.remembered===false){const status=q('ca-session-message');status.textContent='Долгий вход пока недоступен. Этот сеанс будет короче';status.hidden=false;}q('v-account').querySelector('[data-cab-view]:not([hidden])')?.focus();}
-  catch(e){code.setAttribute('aria-invalid','true');tell(e instanceof SyntaxError || e instanceof TypeError?'Нет связи с кабинетом. Попробуй чуть позже':e.message);code.focus();}
+  catch(e){code.setAttribute('aria-invalid','true');tell(e instanceof SyntaxError || e instanceof TypeError?'Нет связи с кабинетом. Попробуй чуть позже':e.message,true);code.focus();}
   finally{setBusy(false);}
  });
  exit.addEventListener('click',()=>{
@@ -80,7 +80,7 @@
  async function performLogout(){
   if(stage!=='session'||exit.disabled)return;
   exit.disabled=true;
-  try {const result=await call('logout');address='';showEmail(true);if(result.revoked===false)tell('Ты вышла или вышел в этом браузере. Сервер не подтвердил завершение сеанса');}
+  try {const result=await call('logout');address='';showEmail(true);if(result.revoked===false)tell('Ты вышла или вышел в этом браузере. Сервер не подтвердил завершение сеанса',true);}
   catch{const s=q('ca-session-message');s.textContent='Не удалось выйти. Попробуй ещё раз';s.hidden=false;}
   finally{exit.disabled=false;}
  }
@@ -309,11 +309,11 @@
   const mailEdit=el('.cab-email-edit'), mailForm=el('#cab-email-change'), mailField=el('#cab-new-email'),
    mailCancel=el('.cab-email-cancel'), mailCheck=el('.cab-email-check'), mailNotice=el('.cab-email-message'), mailSubmit=mailForm.querySelector('button[type=submit]');
   let mailBusy=false, mailPending=null, mailChangeController;
-  function mailMessage(text=''){mailNotice.textContent=text;mailNotice.hidden=!text;}
+  function mailMessage(text='',failed=false){mailNotice.textContent=text;mailNotice.hidden=!text;mailNotice.toggleAttribute('data-form-error',failed);}
   function sameMailNotice(){
    const message='Ты уже используешь эту почту.';
    if(window.CHARI_TOAST){mailMessage();window.CHARI_TOAST.show(message,{kind:'notice'});}
-   else mailMessage(message);
+   else mailMessage(message,true);
   }
   function showMailForm(open,focus){
    mailForm.hidden=!open;mailEdit.setAttribute('aria-expanded',String(open));
@@ -332,7 +332,7 @@
      headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...(newEmail?{email:newEmail}:{})})});
     const result=await response.json();if(start!==version)return;
     if(!response.ok){
-     if(response.status===401){mailMessage('Сеанс закончился. Войди снова. Если уже подтвердила смену, используй новую почту.');return;}
+     if(response.status===401){mailMessage('Сеанс закончился. Войди снова. Если уже подтвердила смену, используй новую почту.',true);return;}
      if(result.error==='Новый адрес совпадает с текущим'){sameMailNotice();return;}
      throw new Error(result.error||'Не удалось проверить смену почты');
     }
@@ -343,7 +343,7 @@
     if(mailPending)mailMessage('Перейди по ссылке в письме на новом адресе. Затем нажми «Проверить подтверждение».');
     else if(updated){mailMessage();window.CHARI_TOAST?.show('Почта обновлена');}
     else if(action==='status')mailMessage();
-   }catch(e){if(start===version&&e.name!=='AbortError'&&(action==='start'||mailPending))mailMessage(e instanceof TypeError||e instanceof SyntaxError?'Не удалось связаться с кабинетом. Попробуй ещё раз':e.message);}
+   }catch(e){if(start===version&&e.name!=='AbortError'&&(action==='start'||mailPending))mailMessage(e instanceof TypeError||e instanceof SyntaxError?'Не удалось связаться с кабинетом. Попробуй ещё раз':e.message,true);}
    finally{if(start===version){mailBusy=false;mailSubmit.disabled=mailCheck.disabled=mailEdit.disabled=false;}}
   }
   mailEdit.addEventListener('click',()=>showMailForm(mailForm.hidden,true));
@@ -369,8 +369,8 @@
   const cabinetSize=new ResizeObserver(alignAddressLoading);
   cabinetSize.observe(cabinetContent);
   document.fonts?.ready.then(alignAddressLoading);
-  function tellAddress(text='',loading=false){
-   info.textContent=text;info.hidden=!text;
+  function tellAddress(text='',loading=false,failed=false){
+   info.textContent=text;info.hidden=!text;info.toggleAttribute('data-form-error',failed);
    info.classList.toggle('cab-address-loading',loading);
    if(loading)alignAddressLoading();
   }
@@ -438,7 +438,7 @@
    if(working)return;
    const start=version; setWorking(true); reload.hidden=true; tellAddress('Загружаем адреса…',true);
    try{const value=await transmit({action:'list'});if(version!==start)return;snapshot=value;tellAddress();renderAddresses();}
-   catch(e){if(version!==start)return;tellAddress(e.status?e.message:'Не удалось загрузить адреса');reload.hidden=false;}
+   catch(e){if(version!==start)return;tellAddress(e.status?e.message:'Не удалось загрузить адреса',false,true);reload.hidden=false;}
    finally{if(version===start)setWorking(false);}
   }
   async function save(addresses,primary_id,message,focusId){
@@ -449,7 +449,7 @@
     const value=await transmit({action:'save',revision:snapshot.revision,addresses,primary_id});
     if(version!==start)return;
     snapshot=value;editor(false,null,false);renderAddresses();reload.hidden=true;tellAddress();window.CHARI_TOAST?.show(message);saved=true;
-   }catch(e){if(version!==start)return;renderAddresses();tellAddress(e.status?e.message:'Не удалось сохранить адрес');reload.hidden=e.status!==409&&e.status!==401;}
+   }catch(e){if(version!==start)return;renderAddresses();tellAddress(e.status?e.message:'Не удалось сохранить адрес',false,true);reload.hidden=e.status!==409&&e.status!==401;}
    finally{
     if(version===start){setWorking(false);if(saved)([...list.children].find(r=>r.dataset.address===focusId)?.querySelector('input')||add).focus();}
    }
