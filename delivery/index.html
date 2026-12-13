@@ -1128,7 +1128,7 @@ html:has(.chari-cookie-dialog[open]){overflow:hidden}
 <link rel="stylesheet" href="/chari-toast.css?v=2">
 <link rel="stylesheet" href="/chari-form-fields.css?v=borderless-all-2">
 <link rel="stylesheet" href="/chari-page-surfaces.css?v=favorites-first-screen-1">
-<link rel="stylesheet" href="/chari-responsive.css?v=adaptive-layout-2">
+<link rel="stylesheet" href="/chari-responsive.css?v=empty-footer-1">
 </head><body>
 <a class="skip-main" href="#site-content">К содержанию</a>
 <div class="scrap-loader" id="scrapLoader" role="status" aria-label="Загружаем чари">
@@ -1571,7 +1571,7 @@ function renderFavorites(){
       <button type="button" class="favorite-remove" data-fav-remove="${x.id}" aria-label="Убрать из избранного: ${title}" title="Убрать из избранного"><svg aria-hidden="true"><use href="#chari-icon-favorite"/></svg></button>
       ${on?'<span class="bag-in-cart"><span aria-hidden="true" class="bag-cart-label-size">Добавить в корзину</span><span>В корзине</span></span>':`<button type="button" class="favorite-buy" data-ticket="ink" data-fav-buy="${x.id}">Добавить в корзину</button>`}
     </article>`;
-  }).join('') || '<div class="ca-cart-empty"><p>Здесь пока пусто. Нажми на цветок в карточке товара, чтобы сохранить его.</p><a class="ca-primary" data-ticket="ink" href="/catalog/">В каталог</a></div>';
+  }).join('') || '<div class="ca-cart-empty"><p>Здесь пока пусто</p></div>';
   if(pending&&route.cur==='favorites'){
     const next=keepBuy?($('[data-fav-buy="'+pending+'"]')||$('[data-fav-remove="'+pending+'"]')):target.querySelector('[data-fav-remove]');
     (next||$('#favoritesTitle')).focus({preventScroll:true});
@@ -1674,7 +1674,7 @@ function renderCart(){
     <div class="bag-product-info"><strong id="cart-name-${x.id}">${bagTitle(x)}</strong></div>
     <button type="button" class="bag-remove" data-bag-remove="${x.id}" aria-label="Убрать из корзины: ${bagTitle(x)}">${bagCloseGlyph}</button>
     <span class="bag-line-price">${bagPrice(x)}</span>
-  </article>`).join('') || `<div class="ca-cart-empty"><p>Корзина пока пуста</p><a class="ca-primary" data-ticket="plum" href="/catalog/">В каталог</a><a class="ca-plain" data-ticket="quiet" href="/#box">Посмотреть выпуск ↗</a></div>`;
+  </article>`).join('') || `<div class="ca-cart-empty"><p>Корзина пока пуста</p></div>`;
   updateCartSelection();
 }
 function updateCartSelection(){

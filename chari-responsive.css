@@ -165,3 +165,26 @@ footer .footer-documents a{white-space:nowrap}
  }
  html[data-store-page="home"] .field-scene{background:#efedf5}
 }
+/* Only short pages grow to the viewport; the footer itself is unchanged. */
+body:has(> #site-content){
+ display:flex;flex-direction:column;min-block-size:100vh;min-block-size:100dvh;
+}
+body:has(> #site-content) > #site-content{flex:1 0 auto}
+body:has(> #site-content) > footer{flex:none}
+#v-apply:has(#cartList > .ca-cart-empty) .ca-cart-page{min-block-size:100svh}
+#v-apply:has(#cartList > .ca-cart-empty) #applyMain{
+ min-block-size:calc(100svh - var(--store-page-top) - 45px);
+ grid-template-rows:auto minmax(140px,1fr);
+}
+#v-apply #cartList:has(> .ca-cart-empty){align-self:stretch}
+#v-apply #cartList > .ca-cart-empty{
+ place-items:center;text-align:center;padding:0;
+}
+#v-favorites:has(#favoritesList > .ca-cart-empty) .chari-favorites .apx{
+ min-block-size:calc(100svh - var(--store-page-top) - 45px);
+ grid-template-rows:auto minmax(140px,1fr);
+}
+#v-favorites #favoritesList:has(> .ca-cart-empty){align-self:stretch}
+#v-favorites #favoritesList > .ca-cart-empty{
+ place-items:center;text-align:center;padding:0;
+}
