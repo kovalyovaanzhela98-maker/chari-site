@@ -1106,9 +1106,9 @@ if(entrySections.has(location.hash)) history.replaceState(history.state,'',locat
 @font-face{font-family:ChariCookie;src:url('/fonts/tt2020-style-e.woff2') format('woff2');font-display:swap}
 #v-home .field-hero .field-copy{text-wrap:balance}
 .chari-cookie-dialog[hidden]{display:none}
-.chari-cookie-dialog{position:fixed;z-index:20;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));width:min(410px,calc(100% - 24px));margin:0;color:#35293b;background:#fff9ee;box-shadow:0 3px 14px #33223221;border:1px solid #968493;font:20px/1.1 ChariCookie,monospace}
+.chari-cookie-dialog{position:fixed;z-index:20;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));--cookie-right:max(var(--home-gutter-right,12px),env(safe-area-inset-right,0px));width:min(576px,calc(100% - var(--cookie-right) - max(12px,env(safe-area-inset-left,0px))));margin:0;color:#35293b;background:#fff9ee;box-shadow:0 3px 14px #33223221;border:1px solid #968493;font:20px/1.1 ChariCookie,monospace}
 .chari-cookie-paper{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 10px}
-.chari-cookie-paper p{margin:0;font:inherit;color:inherit}
+.chari-cookie-paper p{min-width:0;margin:0;font:inherit;color:inherit;overflow-wrap:anywhere}
 .chari-cookie-paper a{color:inherit;text-decoration:underline;text-underline-offset:.14em}
 .chari-cookie-okay{flex:none;padding:4px 10px;min-height:44px;background:#414a64;color:#fff;border:0;border-radius:0;font:inherit;cursor:pointer}
 .chari-cookie-okay:hover{background:#343d54}
@@ -1559,7 +1559,7 @@ if(entrySections.has(location.hash)) history.replaceState(history.state,'',locat
 <div id="layer"></div>
 <aside class="chari-cookie-dialog" id="chariCookieDialog" aria-label="Информация о данных сайта" hidden>
   <div class="chari-cookie-paper">
-    <p>Куки запоминают корзину. <a href="/policy/" aria-label="Политика конфиденциальности">О&nbsp;данных</a></p>
+    <p>Куки помогают запомнить твою&nbsp;корзину. Как&nbsp;мы используем данные, рассказываем в&nbsp;<a href="/policy/" target="_blank" rel="noopener" aria-label="Политика конфиденциальности, откроется в новой вкладке">политике конфиденциальности</a>.</p>
     <button class="chari-cookie-okay" type="button">Хорошо</button>
   </div>
 </aside>
