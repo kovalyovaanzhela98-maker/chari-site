@@ -317,3 +317,82 @@ body:has(> #site-content) > footer{flex:none}
              radial-gradient(circle at 100% 50%,transparent 7.5px,var(--cab-ink) 8px) right/51% 100% no-repeat;
  }
 }
+
+/* CHARI: recompose narrow screens instead of shrinking the desktop spread. */
+@media (max-width:639px) and (orientation:portrait){
+ #v-home .field-hero .field-inner{align-items:center}
+ #v-home .field-hero .field-card{text-align:center}
+ #v-home .field-hero .field-card .field-copy{margin-inline:auto;text-wrap:pretty}
+ #v-home .field-hero .field-card .field-cta{padding-inline:clamp(16px,7vw,38px)}
+}
+@media (max-width:959px){
+ #box .issue-spread{
+  --issue-cell-height:clamp(128px,38vw,204px);
+  column-gap:clamp(14px,4vw,36px);
+  row-gap:clamp(18px,4vw,32px);
+  align-items:start;
+ }
+ #box .issue-spread .issue-piece{align-self:start;min-width:0}
+ #box .issue-spread .issue-piece figure{gap:9px}
+ #box .issue-spread .issue-piece figcaption{text-align:center}
+ #box .issue-spread .issue-piece a img{inline-size:88%}
+ #box .issue-spread .issue-stickers a img{transform:rotate(-4deg)}
+ #box .issue-spread .issue-letter a img{transform:rotate(4deg)}
+ #box .issue-spread .issue-poster a img{transform:rotate(-3deg)}
+ #box .issue-spread .issue-punch a img{transform:rotate(4deg)}
+ #box .issue-spread .issue-bookmarks a img{transform:rotate(-4deg)}
+ #box .issue-spread .issue-letter{padding-block-start:clamp(14px,4vw,28px)}
+ #box .issue-spread .issue-poster{padding-block-start:clamp(10px,2.6vw,22px)}
+}
+@media (max-width:639px){
+ #box .issue-spread{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:0}
+ #box .issue-spread .issue-piece{grid-column:span 6}
+ #box .issue-spread .issue-letter{grid-column:span 5}
+ #box .issue-spread .issue-stickers{grid-column:span 7}
+ #box .issue-spread .issue-bookmarks{
+  grid-column:4/10;width:100%;--issue-cell-height:clamp(132px,34vw,185px)
+ }
+}
+@media (min-width:640px) and (max-width:959px){
+ #box .issue-spread{grid-template-columns:repeat(6,minmax(0,1fr));max-width:740px;--issue-cell-height:clamp(152px,23vw,216px)}
+ #box .issue-spread .issue-piece{grid-column:span 2}
+ #box .issue-spread .issue-piece:is(.issue-stickers,.issue-letter){grid-column:span 3;--issue-cell-height:clamp(175px,27vw,255px)}
+ #box .issue-spread .issue-bookmarks{grid-column:span 2;width:100%}
+}
+@media(max-width:1024px){
+ #v-account .cab{width:min(100%,820px);margin-inline:auto;gap:clamp(24px,4vw,38px)}
+ #v-account .cab-menu{column-gap:clamp(3px,1vw,12px)}
+ #v-account .cab-nav{min-height:50px;text-wrap:balance;padding-inline:4px}
+ #v-account .cab-content{inline-size:100%}
+ #v-account .cab-email-row{align-items:center}
+ #v-account .cab-email-edit{min-block-size:44px}
+ #v-account .cab-order-controls{align-items:center}
+ #v-account .cab-address-form:not([hidden]){gap:clamp(12px,2vw,22px)}
+ #v-account .cab-sidebar-exit{margin-block-start:4px;padding-block-start:16px}
+}
+@media(max-width:639px){
+ #v-account .cab-filters{display:flex;flex-wrap:wrap;gap:5px}
+ #v-account .cab-filters .cab-filter{padding-inline:8px;font-size:16px}
+ #v-account .cab-order-controls{display:grid;grid-template-columns:minmax(0,1fr)}
+ #v-account .cab-date-picker{justify-self:end}
+ #v-account .cab-address-actions{padding-inline-start:0;justify-content:flex-end}
+ #v-account .cab-email-row .cab-email-edit{padding-inline-end:0}
+}
+
+/* Center the existing consent paper; keep its copy and dismissal behavior. */
+html body #chariCookieDialog{
+ position:fixed;inset:0;margin:auto;inline-size:min(570px,calc(100% - 32px));
+ max-block-size:calc(100% - 32px);overflow:auto;font-size:clamp(16px,2.1vw,18px);line-height:1.35;
+}
+#chariCookieDialog::backdrop{background:#37334535;backdrop-filter:none;-webkit-backdrop-filter:none}
+#chariCookieDialog .chari-cookie-paper{
+ display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:14px 20px;
+ align-items:center;padding:clamp(16px,3vw,24px);
+}
+#chariCookieDialog .chari-cookie-paper p{margin:0;text-wrap:pretty}
+#chariCookieDialog .chari-cookie-okay{
+ inline-size:auto;min-inline-size:104px;min-block-size:44px;padding-inline:16px;justify-self:end;font-size:18px;
+}
+@media(max-width:479px){
+ #chariCookieDialog .chari-cookie-paper{grid-template-columns:minmax(0,1fr)}
+}
