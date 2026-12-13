@@ -1323,7 +1323,7 @@ html:has(.chari-cookie-dialog[open]){overflow:hidden}
       <a class="pillbtn cartbtn" href="#apply" aria-label="Корзина"><svg aria-hidden="true"><use href="#chari-icon-basket"/></svg><span class="n" id="cartN"></span></a>
       <a class="pillbtn cartbtn favorites-link" href="#favorites" aria-label="Избранное" title="Избранное"><svg aria-hidden="true"><use href="#chari-icon-favorite"/></svg></a>
       <a class="account-link" href="#account" aria-label="Личный кабинет"><svg aria-hidden="true"><use href="#chari-icon-user"/></svg></a>
-      <button type="button" class="iconbtn burger" id="menuBtn" aria-label="Меню" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <button type="button" class="iconbtn burger" id="menuBtn" aria-label="Меню" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     </div>
   </div>
 </header>
@@ -1837,12 +1837,12 @@ function upd(){ store.set('chari-cart2',cart); render(); renderCart(); renderFav
 
 
 let lastFocus=null;
-function closeLayer(){ if(!$('#layer').innerHTML) return; $('#layer').innerHTML=''; document.body.classList.remove('lock'); lastFocus?.focus?.(); }
+function closeLayer(){ if(!$('#layer').innerHTML) return; $('#layer').innerHTML=''; $('#menuBtn').setAttribute('aria-expanded','false'); document.body.classList.remove('lock'); lastFocus?.focus?.(); }
 $('#menuBtn').addEventListener('click',()=>{ lastFocus=document.activeElement;
-  $('#layer').innerHTML=`<div class="sheet bg-wine" role="dialog" aria-modal="true" aria-label="Меню"><div class="top"><a class="logo" href="/" data-close><svg class="word" viewBox="205 238 432 122" fill="currentColor"><use href="#word" x="205" y="238" width="432" height="122"/></svg></a><button class="iconbtn sheet-close" data-close aria-label="Закрыть">Закрыть</button></div>
+  $('#layer').innerHTML=`<div class="sheet bg-wine" role="dialog" aria-modal="true" aria-label="Меню"><div class="top"><a class="logo" href="/" data-close aria-label="Чари, главная"><svg class="word" viewBox="205 238 432 122" fill="currentColor"><use href="#word" x="205" y="238" width="432" height="122"/></svg></a><button class="iconbtn sheet-close" data-close aria-label="Закрыть">Закрыть</button></div>
   <nav><a href="/" ${navCurrent("home")}>Главная</a><a href="/catalog/" ${navCurrent("catalog")}>Мастерская Чари</a><a href="/delivery/" ${navCurrent("delivery")}>Доставка</a></nav>
   <div class="bottom"><a class="btn btn-ghost btn-block" data-ticket="lavender" href="https://www.instagram.com/chari.mail_club/" target="_blank" rel="noopener">@chari.mail_club</a></div></div>`;
-  document.body.classList.add('lock'); $('#layer .iconbtn').focus(); });
+  document.body.classList.add('lock'); $('#menuBtn').setAttribute('aria-expanded','true'); $('#layer .sheet-close').focus({preventScroll:true}); });
 
 
 document.addEventListener('click',e=>{
@@ -1858,8 +1858,8 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){closeLayer();return;}
-  const dialog=$('#layer .product-dialog');if(!dialog)return;
-  if(!e.altKey&&!e.ctrlKey&&!e.metaKey&&productBrowse.ids.length>1&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){
+  const dialog=$('#layer [role=dialog]');if(!dialog)return;
+  if(dialog.classList.contains('product-dialog')&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&productBrowse.ids.length>1&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){
     e.preventDefault();productStep(e.key==='ArrowLeft'?-1:1);return;
   }
   if(e.key!=='Tab')return;
@@ -1889,7 +1889,7 @@ addEventListener('load',()=>updateHeader(),{once:true});
 document.fonts?.ready.then(()=>updateHeader());
 
 const VIEWS=['home','apply','account','delivery','favorites'];
-const navCurrent=key=>key===STORE_PAGE?'aria-current="page"':'';
+const navCurrent=key=>(route.cur==='home'||route.cur==='delivery')&&key===STORE_PAGE?'aria-current="page"':'';
 $$('#hdr nav.main a[data-page]').find(a=>a.dataset.page===STORE_PAGE)?.setAttribute('aria-current','page');
 let sectionScrollFrame=0;
 function stopSectionScroll(){cancelAnimationFrame(sectionScrollFrame);sectionScrollFrame=0}

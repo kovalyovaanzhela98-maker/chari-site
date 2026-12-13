@@ -28,7 +28,9 @@
    const row = document.createElement('li'), img = document.createElement('img'), label = document.createElement('span'), price = document.createElement('strong');
    img.src=`/img/${item.img}.webp`; img.alt=''; img.width=48; img.height=50; img.loading='lazy';
    label.textContent=item.club?item.n:catalogTitle(item)+(item.variant?' · '+item.variant:'');
-   price.textContent=`${item.p} BYN`; row.append(img,label,price); return row;
+   price.textContent=`${item.p} BYN`;
+   if(item.club){const period=document.createElement('small');period.className='item-period';period.textContent=' / месяц';price.append(period);}
+   row.append(img,label,price); return row;
   }));
   alignItemsScrollbar();
   updateItemsEdge();
