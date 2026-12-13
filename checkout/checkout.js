@@ -48,7 +48,7 @@
  list.addEventListener('scroll',updateItemsEdge,{passive:true});
  document.fonts?.ready.then(measureItems);
  phone.addEventListener('beforeinput',e=>{
-  if(e.inputType==='insertText'&&e.data?.length===1&&/[^0-9]/.test(e.data))e.preventDefault();
+  if(e.inputType==='insertText'&&e.data&&/[^0-9]/.test(e.data))e.preventDefault();
  });
  function nationalPhone(value){
   const digits=value.replace(/[^0-9]/g,'');

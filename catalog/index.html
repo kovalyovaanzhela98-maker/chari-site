@@ -1102,15 +1102,23 @@ if(entrySections.has(location.hash)) history.replaceState(history.state,'',locat
 <link rel="stylesheet" href="/chari-bag-layout.css?v=cart-dock-end-1">
 <style>
 @font-face{font-family:ChariCookie;src:url('/fonts/tt2020-style-e.woff2') format('woff2');font-display:swap}
-#v-home .field-hero .field-copy{text-wrap:balance}
-.chari-cookie-dialog[hidden]{display:none}
-.chari-cookie-dialog{position:fixed;z-index:20;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));width:min(410px,calc(100% - 24px));margin:0;color:#35293b;background:#fff9ee;box-shadow:0 3px 14px #33223221;border:1px solid #968493;font:20px/1.1 ChariCookie,monospace}
-.chari-cookie-paper{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 10px}
-.chari-cookie-paper p{margin:0;font:inherit;color:inherit}
-.chari-cookie-paper a{color:inherit;text-decoration:underline;text-underline-offset:.14em}
-.chari-cookie-okay{flex:none;padding:4px 10px;min-height:44px;background:#414a64;color:#fff;border:0;border-radius:0;font:inherit;cursor:pointer}
-.chari-cookie-okay:hover{background:#343d54}
-.chari-cookie-paper :focus-visible{outline:2px solid #414a64;outline-offset:3px}
+html:has(.chari-cookie-dialog[open]){overflow:hidden}
+.chari-cookie-dialog{--cookie-gap:max(calc((100vw - 1600px)/2 + var(--field-inset,24px)),var(--field-inset,24px),env(safe-area-inset-right,0px),env(safe-area-inset-bottom,0px));position:fixed;inset:auto var(--cookie-gap) var(--cookie-gap) auto;margin:0;padding:0;border:0;width:min(var(--cookie-width,420px),calc(100% - 2*var(--cookie-gap)));max-width:none;max-height:calc(100% - 2*var(--cookie-gap));overscroll-behavior:contain;background:#fff9ee;color:#35293b;box-shadow:0 6px 24px #33223236;font:24px/1.2 ChariCookie,monospace}
+@media(min-width:1024px){.chari-cookie-dialog{--cookie-width:576px}.chari-cookie-paper p{text-wrap:balance}}
+.chari-cookie-paper:focus{outline:none}
+.chari-cookie-dialog::backdrop{background:#3733454d;backdrop-filter:blur(8px)}
+.chari-cookie-paper{width:100%;padding:24px}
+.chari-cookie-paper p{margin:0 0 18px;color:inherit;font:inherit}
+.chari-cookie-paper a{color:inherit;text-underline-offset:.15em;text-decoration:underline;text-decoration-thickness:1px;overflow-wrap:anywhere}
+.chari-cookie-okay{background:radial-gradient(circle at 0 50%,#fff9ee 0 8px,transparent 9px),radial-gradient(circle at 100% 50%,#fff9ee 0 8px,transparent 9px),#414a64;color:#fff;display:block;width:194px;min-height:58px;padding:8px 18px;border:0;border-radius:0;font:26px/1.15 ChariCookie,monospace;cursor:pointer}
+.chari-cookie-okay:hover{background-color:#343d54}
+.chari-cookie-paper :focus-visible{outline:2px solid #414a64;outline-offset:4px}
+@media(max-width:600px){
+  .chari-cookie-dialog{font-size:24px;line-height:1.17}
+  .chari-cookie-paper{padding:20px}
+  .chari-cookie-paper p{margin-bottom:20px}
+  .chari-cookie-okay{width:100%;min-height:56px;font-size:24px}
+}
 </style>
 
 <link rel="stylesheet" href="/chari-scroll-motion.css">
@@ -1121,8 +1129,7 @@ if(entrySections.has(location.hash)) history.replaceState(history.state,'',locat
 <style id="catalog-favorite-opacity-trial">
 html[data-store-page="catalog"] #sgrid .catalog-save[aria-pressed="false"] svg{stroke-width:18.2222;stroke-opacity:.55}
 </style>
-<link rel="stylesheet" href="/chari-footer.css?v=footer-grid-1">
-<link rel="stylesheet" href="/chari-responsive.css?v=responsive-1">
+<link rel="stylesheet" href="/chari-responsive.css?v=adaptive-layout-2">
 </head><body>
 <a class="skip-main" href="#site-content">К содержанию</a>
 <div class="scrap-loader" id="scrapLoader" role="status" aria-label="Загружаем чари">
@@ -1272,7 +1279,7 @@ html[data-store-page="catalog"] #sgrid .catalog-save[aria-pressed="false"] svg{s
         <div class="field-card">
           <p class="field-kicker">Выпуск №1 уже доступен</p>
           <h1 id="field-title"><span>Письмо</span><span>в твой ящик</span></h1>
-          <p class="field-copy">Раз в месяц отправляем по&nbsp;Беларуси конверт с&nbsp;письмом, открытками и&nbsp;стикерами</p>
+          <p class="field-copy">Раз в месяц отправляем по Беларуси конверт<br class="field-copy-break"> с&nbsp;письмом, открытками и стикерами</p>
           <a class="field-cta" data-ticket="ink" href="#apply" data-field-subscribe>Оформить подписку</a>
         </div>
       </div>
@@ -1454,29 +1461,26 @@ html[data-store-page="catalog"] #sgrid .catalog-save[aria-pressed="false"] svg{s
 </main>
 
 
-<footer class="chari-footer">
-  
-  <div class="cf-inner">
-    <div class="cf-brand">
-      <a class="cf-logo" href="/" aria-label="Чари, главная"><svg aria-hidden="true" focusable="false" viewBox="205 238 432 122" fill="currentColor"><use href="#word" x="205" y="238" width="432" height="122"/></svg></a>
-      <a href="https://www.instagram.com/chari.mail_club/" target="_blank" rel="noopener noreferrer" aria-label="CHARI в Instagram">@chari.mail_club ↗</a>
+<footer>
+  <div class="wrap fwrap">
+    <a class="logo" href="/" aria-label="чари"><svg class="word" viewBox="205 238 432 122" fill="currentColor"><use href="#word" x="205" y="238" width="432" height="122"/></svg></a>
+    <div class="footer-details">
+      <nav class="footer-documents" aria-label="Документы">
+        <a href="/documents/#marketing-consent">Согласие на получение рекламной рассылки</a>
+        <a href="/policy/">Политика конфиденциальности</a>
+        <a href="/documents/#personal-data-consent">Согласие на обработку персональных данных</a>
+        <a href="/documents/#offer">Договор-оферта</a>
+      </nav>
     </div>
-    <nav class="cf-nav" aria-label="Разделы в подвале"><a href="/">Главная</a><a href="/catalog/" aria-current="page">Мастерская Чари</a><a href="/delivery/">Доставка</a></nav>
-    <nav class="cf-docs" aria-label="Документы">
-      <a href="/documents/#marketing-consent">Согласие на получение рекламной рассылки</a>
-      <a href="/policy/">Политика конфиденциальности</a>
-      <a href="/documents/#personal-data-consent">Согласие на обработку персональных данных</a>
-      <a href="/documents/#offer">Договор-оферта</a>
-    </nav>
   </div>
 </footer>
 <div id="layer"></div>
-<aside class="chari-cookie-dialog" id="chariCookieDialog" aria-label="Информация о данных сайта" hidden>
-  <div class="chari-cookie-paper">
-    <p>Куки запоминают корзину. <a href="/policy/" aria-label="Политика конфиденциальности">О&nbsp;данных</a></p>
+<dialog class="chari-cookie-dialog" id="chariCookieDialog" aria-label="Информация о данных сайта">
+  <div class="chari-cookie-paper" tabindex="-1" autofocus>
+    <p>Куки помогают запомнить твою&nbsp;корзину. Как&nbsp;мы используем данные, рассказываем в&nbsp;<a href="/policy/" target="_blank" rel="noopener" aria-label="Политика конфиденциальности, откроется в новой вкладке">политике конфиденциальности</a>.</p>
     <button class="chari-cookie-okay" type="button">Хорошо</button>
   </div>
-</aside>
+</dialog>
 
 
 <script>
@@ -1620,7 +1624,6 @@ function openItem(id,{switching=false,direction=0}={}){
   const x=ST.find(p=>p.id===id); if(!x) return;
   const panelScroll=switching?($('#layer .product-panel')?.scrollTop||0):0;
   if(!switching&&!direction){
-    window.CHARI_TOAST?.clear();
     lastFocus=document.activeElement;
     const source=route.cur==='favorites'?'#favoritesList .favorite-media[data-open]':'#sgrid .catalog-tile[data-open]';
     const ids=$$(source).map(tile=>tile.dataset.open);
@@ -1795,8 +1798,8 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){closeLayer();return;}
-  const dialog=$('#layer .product-dialog,#layer .sheet[role="dialog"]');if(!dialog)return;
-  if(dialog.classList.contains('product-dialog')&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&productBrowse.ids.length>1&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){
+  const dialog=$('#layer .product-dialog');if(!dialog)return;
+  if(!e.altKey&&!e.ctrlKey&&!e.metaKey&&productBrowse.ids.length>1&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){
     e.preventDefault();productStep(e.key==='ArrowLeft'?-1:1);return;
   }
   if(e.key!=='Tab')return;
@@ -1892,16 +1895,14 @@ upd(); route();
  }
  const preview=false;
  if(!preview&&(visitedBeforeCookieNotice||store.get(key,false)||choice==='yes'||choice==='no'))return;
- const show=()=>{note.hidden=false;};
+ const show=()=>{if(!note.open)note.showModal();};
  const loader=$('#scrapLoader');
  if(loader){
    const wait=new MutationObserver(()=>{if(!loader.isConnected){wait.disconnect();show();}});
    wait.observe(loader.parentNode,{childList:true});
  }else show();
- okay.addEventListener('click',()=>{
-   store.set(key,true);
-   note.hidden=true;
- });
+ note.addEventListener('close',()=>store.set(key,true));
+ okay.addEventListener('click',()=>note.close());
 })();
 
 </script>

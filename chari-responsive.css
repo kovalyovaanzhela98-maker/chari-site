@@ -1,5 +1,5 @@
 /* Shared storefront rules: the narrow layout must work without hover or sideways swiping. */
-#hdr .hr a:is([href="#account"],[href="#apply"],[href="#favorites"]){--header-action-size:44px}
+@media(max-width:980px){#hdr .hr a:is([href="#account"],[href="#apply"],[href="#favorites"]){--header-action-size:44px} }
 @media (max-width:355px){
  #hdr .logo .word{width:63px;height:auto}
  #hdr .currency-trigger{min-width:52px;font-size:18px}
@@ -7,8 +7,11 @@
  #hdr .hr a:is([href="#account"],[href="#apply"],[href="#favorites"]){--header-action-size:40px}
  #hdr .hr .iconbtn.burger{width:40px;min-width:40px}
 }
-#hdr .logo{min-block-size:44px}
-#v-home .field-hero .field-copy{text-wrap:balance}
+@media(max-width:980px){#hdr .logo{min-block-size:44px}}
+@media(max-width:1280px){
+ #v-home .field-hero .field-copy{text-wrap:balance}
+ #v-home .field-hero .field-copy .field-copy-break{display:none}
+}
 
 @media (max-width:980px){
  html[data-store-page="catalog"] #catalog #sgrid.sgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -31,9 +34,11 @@
 }
 #catalog #sgrid.sgrid .catalog-card .pn{overflow-wrap:break-word}
 #catalog #sgrid.sgrid .catalog-save{touch-action:manipulation}
-#cartList .bag-check-target{inline-size:44px;block-size:44px}
-#v-account .cab-address-actions .cab-ticket{min-block-size:44px}
-#v-account .cab .cab-address-add{line-height:1.04;padding-block:2px}
+@media(max-width:980px){
+ #cartList .bag-check-target{inline-size:44px;block-size:44px}
+ #v-account .cab-address-actions .cab-ticket{min-block-size:44px}
+ #v-account .cab .cab-address-add{line-height:1.04;padding-block:2px}
+}
 @media(any-pointer:coarse){
  #v-account .cab-address-actions{opacity:1;pointer-events:auto}
 }
@@ -46,19 +51,16 @@
 @media (min-width:560px) and (max-width:980px) and (max-height:480px){
  #layer .sheet[role="dialog"] nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
 }
-@media(max-width:480px),(max-height:500px){
- .chari-cookie-dialog{font-size:17px;bottom:max(7px,env(safe-area-inset-bottom,0px))}
- .chari-cookie-paper{gap:7px;padding-block:5px}
+/* Keep the original notice and behavior; only fit its contents to smaller viewports. */
+@media(max-width:600px),(max-height:540px){
+ .chari-cookie-dialog{
+  --cookie-gap:max(12px,env(safe-area-inset-right,0px),env(safe-area-inset-bottom,0px));
+  font-size:clamp(18px,4.7vw,21px);line-height:1.2;overflow:auto;
+ }
+ .chari-cookie-paper{padding:clamp(12px,3.8vw,20px)}
+ .chari-cookie-paper p{margin-block-end:12px}
+ .chari-cookie-okay{width:auto;min-width:116px;max-width:100%;min-height:44px;font-size:inherit}
 }
-/* Don't let a temporary notification obscure keyboard navigation or absorb clicks. */
-html:has(#chariCookieDialog:not([hidden])){scroll-padding-bottom:max(var(--bag-review-height,0px),85px)}
-.chari-cookie-dialog{right:max(var(--home-gutter-right,12px),env(safe-area-inset-right,0px))}
-.chari-cookie-okay{
- --notice-ink:#414a64;
- background:radial-gradient(circle at 0 50%,transparent 4px,var(--notice-ink) 4.5px) left/51% 100% no-repeat,
-            radial-gradient(circle at 100% 50%,transparent 4px,var(--notice-ink) 4.5px) right/51% 100% no-repeat;
- padding-inline:12px;
+@media(min-width:601px) and (max-height:540px){
+ .chari-cookie-dialog{--cookie-width:490px}
 }
-.chari-cookie-okay:hover{--notice-ink:#343d54;background-color:transparent}
-.chari-toast{pointer-events:none}
-.chari-toast button{pointer-events:auto}
