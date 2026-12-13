@@ -105,3 +105,16 @@ input::placeholder{color:#6b6470;opacity:1;font-size:16px;font-weight:300}
 #order>.section+.section::before{content:'';position:absolute;inset-inline:0;inset-block-start:-16px;border-block-start:1px solid #433b5026;pointer-events:none}
 
 @media (max-width:900px),(any-pointer:coarse){.fields .gift{min-height:44px}.gift-help-button{inline-size:44px;block-size:44px}}
+
+/* Keep each original document link on one line, moving the whole link when space is tight. */
+.chari-checkout-footer .footer-documents a{white-space:nowrap}
+@media(min-width:1080px) and (max-width:1279px){
+ .chari-checkout-footer .footer-documents{grid-template-columns:repeat(2,max-content)}
+}
+@media(max-width:1079px){
+ .chari-checkout-footer .footer-documents{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:650px){
+ .chari-checkout-footer .fwrap{grid-template-columns:minmax(0,1fr)}
+ .chari-checkout-footer .footer-documents a{font-size:clamp(12px,3.8vw,20px)}
+}

@@ -64,3 +64,16 @@
 @media(min-width:601px) and (max-height:540px){
  .chari-cookie-dialog{--cookie-width:490px}
 }
+
+/* Keep each original document link on one line, moving the whole link when space is tight. */
+footer .footer-documents a{white-space:nowrap}
+@media(min-width:1080px) and (max-width:1279px){
+ footer .footer-documents{grid-template-columns:repeat(2,max-content)}
+}
+@media(max-width:1079px){
+ footer .footer-documents{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:650px){
+ footer .fwrap{grid-template-columns:minmax(0,1fr)}
+ footer .fwrap .footer-documents a{font-size:clamp(12px,3.8vw,20px)!important}
+}
