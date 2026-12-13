@@ -1638,8 +1638,7 @@ function openItem(id,{switching=false,direction=0}={}){
   const on=cart.includes(x.id);
   const favorite=favorites.has(x.id);
   const details=x.kind==='стикер'?['Виниловый стикер']:x.id==='k5'?['Формат A5','Плотная бумага']:x.id==='k7'?['Трекер на 21 день']:x.id==='k6'?['Судоку 9 × 9']:x.id==='k4'?['Один лист стикеров']:[];
-  details.push('Можно купить без подписки');
-  $('#layer').innerHTML=`<div class="modal product-dialog" role="dialog" aria-modal="true" aria-labelledby="productTitle" aria-describedby="${x.d?'productDescription':'productFacts'}" style="${productTone(x.id)}">
+  $('#layer').innerHTML=`<div class="modal product-dialog" role="dialog" aria-modal="true" aria-labelledby="productTitle" ${details.length?'aria-describedby="productFacts"':''} style="${productTone(x.id)}">
     <div class="mbg" data-close aria-hidden="true"></div>
     <div class="product-stage${browse?' has-product-nav':''}">
     ${browse?productArrow(-1):''}<div class="mcard product-panel">
@@ -1660,7 +1659,7 @@ function openItem(id,{switching=false,direction=0}={}){
           </svg>
         </button>
       </div>
-      <div class="product-details">${x.d?`<p id="productDescription">${x.d}</p>`:''}<ul id="productFacts" class="product-facts">${details.map(value=>`<li>${value}</li>`).join('')}</ul></div>
+      ${details.length?`<div class="product-details"><ul id="productFacts" class="product-facts">${details.map(value=>`<li>${value}</li>`).join('')}</ul></div>`:''}
     </div></div>${browse?productArrow(1):''}</div></div>`;
   document.body.classList.add('lock');
   if(switching){
