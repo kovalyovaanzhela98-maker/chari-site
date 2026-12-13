@@ -188,3 +188,132 @@ body:has(> #site-content) > footer{flex:none}
 #v-favorites #favoritesList > .ca-cart-empty{
  place-items:center;text-align:center;padding:0;
 }
+
+/* The first issue reads as a labeled spread on phone and tablet. */
+@media(max-width:1024px){
+ #box.issue-feature>.wrap{--issue-worktop:auto}
+ #box #subscription.issue-feature-intro{
+  position:relative;inset:auto;transform:none;width:auto;max-width:none;
+  margin:0 auto clamp(23px,3.8vw,40px);text-align:center;
+ }
+ #box #subscription .issue-feature-label{font-size:clamp(16px,2.4vw,20px)}
+ #box #subscription h2{margin-block:9px 14px;font-size:clamp(38px,7vw,72px);line-height:1.04}
+ html body #v-home #box .issue-subscribe[data-ticket]{
+  min-height:46px;padding:8px clamp(21px,4vw,36px);
+  font-size:clamp(16px,2.1vw,20px);
+ }
+ #box .issue-spread{
+  display:grid;height:auto;grid-template-columns:repeat(2,minmax(0,1fr));
+  max-width:860px;margin-inline:auto;padding:0;
+  gap:clamp(22px,4vw,38px) clamp(12px,3vw,30px);align-items:stretch;
+  --issue-cell-height:clamp(134px,39vw,220px);
+ }
+ #box .issue-spread .issue-piece{
+  position:relative;inset:auto;grid-column:auto;width:100%;margin:0;
+  transform:none;align-self:stretch;
+ }
+ #box .issue-spread .issue-piece figure{
+  height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px;
+  justify-items:center;align-items:center;
+ }
+ #box .issue-spread .issue-piece a{
+  display:grid;place-items:center;min-height:44px;width:100%;height:var(--issue-cell-height);padding:3px;
+ }
+ #box .issue-spread .issue-piece a img{
+  block-size:calc(var(--issue-cell-height) - 6px);inline-size:100%;max-inline-size:100%;max-block-size:none;
+  object-fit:contain;filter:drop-shadow(0 5px 5px #39314735);
+ }
+ #box .issue-spread .issue-piece figcaption{
+  position:static;inset:auto;order:0;grid-row:auto;
+  transform:none;padding:0;background:none;color:#392d48;
+  font:700 clamp(16px,2.35vw,20px)/1.2 var(--f);
+ }
+ #box .issue-spread .issue-bookmarks{
+  grid-column:1/-1;width:min(54%,255px);justify-self:center;
+  --issue-cell-height:clamp(134px,35vw,205px);
+ }
+}
+@media(min-width:650px) and (max-width:1024px){
+ #box .issue-spread{grid-template-columns:repeat(6,minmax(0,1fr));--issue-cell-height:clamp(170px,24vw,238px)}
+ #box .issue-spread .issue-piece{grid-column:span 2}
+ #box .issue-spread .issue-piece:is(.issue-stickers,.issue-letter){grid-column:span 3}
+ #box .issue-spread .issue-bookmarks{grid-column:span 2;width:100%;--issue-cell-height:inherit}
+}
+
+/* Compact cabinet: navigation, content, and sign-out are separate on touch-size screens. */
+@media(max-width:1024px){
+ #v-account.cab-signed-in{padding-block-end:clamp(34px,6vw,64px)}
+ #v-account .cab{
+  --cab-mobile-ui:20px;--cab-paired-ticket-width:min(100%,210px);--cab-paired-ticket-height:48px;
+  --cab-paired-ticket-font:700 20px/1.12 var(--f);
+  grid-template-columns:minmax(0,1fr);gap:clamp(20px,3vw,32px);min-height:0;
+ }
+ #v-account .cab-side{display:block;border:0;padding:0}
+ #v-account .cab-menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-bottom:1px solid var(--cab-rule)}
+ #v-account .cab-nav{
+  min-width:0;min-height:58px;padding:8px clamp(4px,1vw,14px);
+  justify-content:center;text-align:center;font-size:clamp(16px,2.4vw,20px);line-height:1.15;
+  text-wrap:balance;overflow-wrap:anywhere;border-bottom:2px solid transparent;
+ }
+ #v-account .cab-nav[aria-current=page]{background:#e8dfeb85;border-bottom-color:currentColor;text-decoration:none}
+ #v-account .cab-profile-status{margin-block-start:12px}
+ #v-account .cab-content{padding:0;min-width:0}
+ #v-account .cab-email-row{grid-template-columns:minmax(0,1fr) max-content;gap:8px 18px}
+ #v-account .cab-email-row [data-cab-email]{inline-size:100%;padding:12px 15px}
+ #v-account .cab-email-row #ca-account-email{font-size:20px;line-height:1.26}
+ #v-account .cab-email-row .cab-email-edit{max-width:none;white-space:normal;text-align:start;font-size:20px}
+ #v-account .cab-sidebar-exit{margin:0;padding-block-start:9px;justify-self:stretch;border-top:1px solid var(--cab-rule)}
+ #v-account .cab-sidebar-exit #ca-logout{
+  display:inline-flex;align-items:center;justify-content:center;inline-size:auto;min-block-size:44px;
+  block-size:auto;padding:6px 12px;color:var(--cab-dim);background:none;text-align:center;
+  text-decoration:underline;text-underline-offset:.2em;font:400 20px/1.2 var(--f);
+ }
+ #v-account .cab-filters{gap:6px;max-width:100%}
+ #v-account .cab-filters .cab-filter{min-block-size:44px;padding:6px 12px;font-size:18px}
+ #v-account .cab-order-controls{gap:8px 12px}
+ #v-account .cab-date-picker{margin-inline-start:auto}
+ #v-account .cab-date-options{left:auto;right:0}
+ #v-account .cab-order-row{min-height:0;padding:16px 0 20px;gap:12px 20px}
+ #v-account .cab-address-list{margin-block:0 16px}
+ #v-account .cab-address-card,#v-account .cab-address-list>.cab-address-card:first-child{padding:14px 0;gap:8px 10px}
+ #v-account .cab-address-card:not(.is-primary) .cab-address-meta{display:block}
+ #v-account .cab-address-meta{padding:0;margin:0}
+ #v-account .cab-address-actions{
+  display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;
+  opacity:1;pointer-events:auto;
+ }
+ #v-account .cab-address-actions .cab-ticket{width:auto;min-inline-size:96px;min-block-size:44px;padding-inline:12px}
+ #v-account .cab-address-form>:not(.cab-check){min-width:0}
+ #v-account .cab-address-form .cab-form-actions{gap:8px 16px}
+ #v-account .cab-address-form .cab-form-actions button{max-width:100%;white-space:normal}
+}
+@media(max-width:600px){
+ #v-account .cab-email-row{grid-template-columns:minmax(0,1fr)}
+ #v-account .cab-email-row .cab-email-edit{justify-self:start}
+ #v-account .cab-order-controls{display:grid;grid-template-columns:minmax(0,1fr)}
+ #v-account .cab-date-picker{justify-self:end}
+ #v-account .cab-order-row,#v-account .cab-address-card{grid-template-columns:minmax(0,1fr)}
+ #v-account .cab-order-summary{min-height:0;flex-direction:row;align-items:center;justify-content:space-between}
+ #v-account .cab-order-badge{align-self:center}
+ #v-account .cab-address-actions{justify-content:flex-start;padding-inline-start:30px}
+}
+/* Keep the owner-approved ticket and compact, right-aligned email action. */
+@media(max-width:1024px){
+ #v-account .cab{
+  align-content:start;
+  --cab-paired-ticket-width:min(100%,178px);
+  --cab-paired-ticket-height:44px;
+  --cab-paired-ticket-font:700 clamp(16px,2.1vw,18px)/1.15 var(--f);
+ }
+ #v-account .cab-menu{grid-template-columns:minmax(0,1.35fr) minmax(0,.70fr) minmax(0,1.25fr)}
+ #v-account .cab-nav{overflow-wrap:normal}
+ #v-account .cab-email-row #ca-account-email{font-size:clamp(16px,2.2vw,20px)}
+ #v-account .cab-email-row .cab-email-edit{justify-self:end;text-align:end;font-size:clamp(16px,2.1vw,20px)}
+ #v-account .cab-sidebar-exit #ca-logout{
+  inline-size:var(--cab-paired-ticket-width);block-size:var(--cab-paired-ticket-height);
+  min-block-size:var(--cab-paired-ticket-height);font:var(--cab-paired-ticket-font);
+  color:#fff7e9;text-decoration:none;
+  background:radial-gradient(circle at 0 50%,transparent 7.5px,var(--cab-ink) 8px) left/51% 100% no-repeat,
+             radial-gradient(circle at 100% 50%,transparent 7.5px,var(--cab-ink) 8px) right/51% 100% no-repeat;
+ }
+}

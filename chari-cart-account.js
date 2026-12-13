@@ -213,6 +213,17 @@
   root.querySelector('[data-cab-session-status]').append(status);
   exit.classList.remove('ca-plain');exit.classList.add('cab-ticket');
   session.append(root);
+  const compactCabinet=matchMedia('(max-width:1024px)');
+  const exitSlot=root.querySelector('[data-cab-logout]'), sidebar=exitSlot.parentElement;
+  const statusSlot=root.querySelector('[data-cab-session-status]'), contentSlot=root.querySelector('.cab-content');
+  function placeCabinetExit(){
+   const focused=exit===document.activeElement;
+   if(compactCabinet.matches){if(exitSlot.parentElement!==root)contentSlot.after(exitSlot);}
+   else if(exitSlot.parentElement!==sidebar)sidebar.insertBefore(exitSlot,statusSlot);
+   if(focused)exit.focus({preventScroll:true});
+  }
+  compactCabinet.addEventListener('change',placeCabinetExit);
+  placeCabinetExit();
   const el=k=>root.querySelector(k), list=el('.cab-address-list'), info=el('.cab-addresses > .cab-message'), reload=el('.cab-reload'),
     add=el('.cab-address-add'), addressForm=el('#cab-address-form'), field=addressForm.elements, orderList=el('.cab-order-list');
   const closeCityPicker=window.CHARI_CITY_PICKER?.(field.city,el('#cab-city-options'));
