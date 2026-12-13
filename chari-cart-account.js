@@ -169,16 +169,16 @@
       <div class="cab-filters" aria-label="Статус заказа" role="group">
        <button type="button" class="cab-filter" data-filter="all" aria-pressed="true">Все</button>
        <button type="button" class="cab-filter" data-filter="current" aria-pressed="false">Текущие</button>
-       <button type="button" class="cab-filter" data-filter="transit" aria-pressed="false">В пути</button>
+       <button type="button" class="cab-filter" data-filter="transit" aria-pressed="false">В пути</button>
        <button type="button" class="cab-filter" data-filter="past" aria-pressed="false">Прошлые</button>
        <button type="button" class="cab-filter" data-filter="cancelled" aria-pressed="false">Отменённые</button>
       </div>
       <div class="cab-date-picker">
-       <button type="button" class="cab-date-trigger" aria-expanded="false" aria-controls="cab-date-options" aria-label="Сортировка по дате">
-        <span>Сортировка по дате</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+       <button type="button" class="cab-date-trigger" aria-expanded="false" aria-controls="cab-date-options" aria-label="Сортировка по дате">
+        <span>Сортировка по дате</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
        </button>
        <div id="cab-date-options" class="cab-date-options" aria-label="Порядок сортировки" role="group" hidden>
-        <button type="button" data-sort="all" hidden>Без сортировки</button><button type="button" data-sort="desc">Сначала новые</button><button type="button" data-sort="asc">Сначала старые</button>
+        <button type="button" data-sort="all" hidden>Без сортировки</button><button type="button" data-sort="desc">Сначала новые</button><button type="button" data-sort="asc">Сначала старые</button>
        </div>
       </div>
      </div>
@@ -220,8 +220,8 @@
   exitDialog.addEventListener('cancel',e=>{e.preventDefault();exitDialog.close('no');});
   exitDialog.addEventListener('close',()=>{if(exitDialog.returnValue==='yes')void performLogout();});
 
-  const emptyOrders={all:'Заказов пока нет',current:'Текущих заказов пока нет',transit:'Заказов в пути пока нет',past:'Прошлых заказов пока нет',cancelled:'Отменённых заказов пока нет'};
-  const orderLabels={current:'Собираем',transit:'В пути',past:'Доставлен',cancelled:'Отменён'};
+  const emptyOrders={all:'Заказов пока нет',current:'Текущих заказов пока нет',transit:'Заказов в пути пока нет',past:'Прошлых заказов пока нет',cancelled:'Отменённых заказов пока нет'};
+  const orderLabels={current:'Собираем',transit:'В пути',past:'Доставлен',cancelled:'Отменён'};
   const dateFormat=new Intl.DateTimeFormat('ru-BY',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Minsk'});
   const priceFormat=new Intl.NumberFormat('ru-BY',{style:'currency',currency:'BYN'});
   const orderDateTrigger=el('.cab-date-trigger'), dateMenu=el('.cab-date-options'), datePicker=el('.cab-date-picker'), dateOptions=[...dateMenu.querySelectorAll('[data-sort]')];
@@ -231,7 +231,7 @@
    const orders=orderRows.filter(o=>activeFilter==='all'||o.status===activeFilter||(activeFilter==='current'&&o.status==='transit')).sort((a,b)=>direction*(a.timestamp-b.timestamp));
    orderList.replaceChildren();
    if(orderState!=='ready'){
-    orderList.append(node('p',orderState==='loading'?'cab-empty-title cab-orders-empty':'cab-empty-title',orderState==='loading'?'Загружаем заказы…':'Не удалось загрузить заказы'));
+    orderList.append(node('p',orderState==='loading'?'cab-empty-title cab-orders-empty':'cab-empty-title',orderState==='loading'?'Загружаем заказы…':'Не удалось загрузить заказы'));
     if(orderState==='error'){
      const retry=node('button','cab-link','Повторить');retry.type='button';retry.addEventListener('click',loadOrders);orderList.append(retry);
     }
@@ -262,7 +262,7 @@
    }else if(focus)orderDateTrigger.focus();
   }
   function showDateLabel(){
-   const label=dateChosen?dateOptions.find(o=>o.dataset.sort===(orderSort||'all')).textContent:'Сортировка по дате';
+   const label=dateChosen?dateOptions.find(o=>o.dataset.sort===(orderSort||'all')).textContent:'Сортировка по дате';
    orderDateTrigger.querySelector('span').textContent=label;
    orderDateTrigger.setAttribute('aria-label',dateChosen?'Сортировка по дате: '+label:label);
    for(const o of dateOptions)o.setAttribute('aria-pressed',String(o.dataset.sort===(orderSort||'all')&&dateChosen));
@@ -438,7 +438,7 @@
    if(working)return;
    const start=version; setWorking(true); reload.hidden=true; tellAddress('Загружаем адреса…',true);
    try{const value=await transmit({action:'list'});if(version!==start)return;snapshot=value;tellAddress();renderAddresses();}
-   catch(e){if(version!==start)return;tellAddress(e.status?e.message:'Не удалось загрузить адреса',false,true);reload.hidden=false;}
+   catch(e){if(version!==start)return;tellAddress(e.status?e.message:'Не удалось загрузить адреса',false,true);reload.hidden=false;}
    finally{if(version===start)setWorking(false);}
   }
   async function save(addresses,primary_id,message,focusId){
@@ -449,7 +449,7 @@
     const value=await transmit({action:'save',revision:snapshot.revision,addresses,primary_id});
     if(version!==start)return;
     snapshot=value;editor(false,null,false);renderAddresses();reload.hidden=true;tellAddress();window.CHARI_TOAST?.show(message);saved=true;
-   }catch(e){if(version!==start)return;renderAddresses();tellAddress(e.status?e.message:'Не удалось сохранить адрес',false,true);reload.hidden=e.status!==409&&e.status!==401;}
+   }catch(e){if(version!==start)return;renderAddresses();tellAddress(e.status?e.message:'Не удалось сохранить адрес',false,true);reload.hidden=e.status!==409&&e.status!==401;}
    finally{
     if(version===start){setWorking(false);if(saved)([...list.children].find(r=>r.dataset.address===focusId)?.querySelector('input')||add).focus();}
    }
