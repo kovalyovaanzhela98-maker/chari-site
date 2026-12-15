@@ -946,16 +946,19 @@ footer{background:var(--blue);color:#fff}
 #sgrid.sgrid .catalog-card .addb.on{background:#e4e6cd;color:#3e482c;border-color:#6a704b}
 #sgrid.sgrid .catalog-card .addb svg{width:19px;height:19px}
 @media (hover:hover) and (pointer:fine){#sgrid.sgrid .catalog-card .pim:hover img{padding:0;object-fit:cover;transform:scale(1.40)}}
-#scrapLoader .loader-copy{--type-size:clamp(20px,4.7vw,52px);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);margin:0;padding:0;display:flex;align-items:center;gap:clamp(15px,3.35vw,34px);font:400 var(--type-size)/1.15 "TT2020 Style E",monospace;white-space:nowrap;color:#4f5139}
-#scrapLoader .loader-type{position:relative;display:block;margin:0;min-height:0;font:inherit;color:inherit}
-#scrapLoader .loader-measure{visibility:hidden}
-#scrapLoader .loader-words{position:absolute;inset:0;text-align:left}
-#scrapLoader.is-typing .loader-words::after{content:"";display:inline-block;width:2px;height:.86em;margin-inline-start:2px;background:currentColor;vertical-align:-.05em}
-#scrapLoader .loader-flower{flex:none;width:clamp(18px,3.6vw,36px);height:auto;color:#60343c;opacity:0}
-#scrapLoader.is-stamped .loader-flower{animation:chari-loader-stamp 220ms cubic-bezier(.16,1,.3,1) both}
-@keyframes chari-loader-stamp{from{opacity:0;transform:translateY(-.55em) scale(.65)}to{opacity:1;transform:translateY(0) scale(1)}}
-#scrapLoader .loader-percent{position:absolute;right:max(22px,env(safe-area-inset-right));bottom:max(19px,env(safe-area-inset-bottom));display:block;left:auto;top:auto;margin:0;font:400 clamp(49px,11vw,154px)/.95 "Santa Catarina",serif;letter-spacing:-.05em;color:#60343c}
-#scrapLoader .loader-percent::after{content:"%";margin-inline-start:.26em;font-family:"TT2020 Style E",monospace;font-size:.44em;letter-spacing:0}
+#scrapLoader{background:#fff;background-image:none;animation:none;transition:opacity 170ms ease-out;isolation:isolate;overflow:hidden}
+#scrapLoader.ponchi-loader-leaving{opacity:0}
+html[data-store-page="home"]:has(> body > #scrapLoader > .ponchi-loader-content){overflow:hidden;overscroll-behavior:none;touch-action:none}
+.ponchi-loader-content{position:relative;z-index:1;display:grid;justify-items:center;gap:clamp(7px,1.3vh,12px);transform:translateY(1vh)}
+.ponchi-loader-image{display:block;width:clamp(150px,17vw,224px);height:auto;max-height:42svh;object-fit:contain;aspect-ratio:1}
+.ponchi-loader-progress{font:400 clamp(18px,1.55vw,24px)/1.1 "TT2020 Style E",monospace;color:#514747;font-variant-numeric:tabular-nums;text-align:center;min-width:4ch}
+.ponchi-loader-snow{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.ponchi-loader-snow i{display:block;position:absolute;top:-8px;left:var(--x);width:var(--size);height:var(--size);border-radius:50%;background:#76a9d8;opacity:var(--alpha);animation:ponchi-snow-fall var(--duration) linear var(--start) infinite;pointer-events:none}
+.ponchi-loader-snow i:nth-child(9n){border-radius:10%;background:#89b5df}
+@keyframes ponchi-snow-fall{0%{transform:translate3d(0,0,0);opacity:0}4%{opacity:var(--alpha)}88%{opacity:var(--alpha)}100%{opacity:0;transform:translate3d(var(--drift),calc(100vh + 16px),0)}}
+@media(max-width:640px){.ponchi-loader-image{width:clamp(128px,38vw,166px)}}
+@media(prefers-reduced-motion:reduce){#scrapLoader,.ponchi-loader-snow{display:none!important}}
+
 @media(max-width:640px){
  #hdr .hr{gap:5px}
  #hdr .account-link{font-size:20px;padding-inline:3px}
@@ -1136,126 +1139,66 @@ html:has(.chari-cookie-dialog[open]){overflow:hidden}
 <link rel="stylesheet" href="/chari-responsive.css?v=adaptive-20261213b">
 </head><body>
 <a class="skip-main" href="#site-content">К содержанию</a>
-<div class="scrap-loader" id="scrapLoader" role="status" aria-label="Загружаем CHARI" style="background:#f7ddd5"></div>
+<div class="scrap-loader" id="scrapLoader" role="status" aria-label="Загружаем CHARI">
+  <div class="ponchi-loader-snow" aria-hidden="true"></div>
+  <div class="ponchi-loader-content" aria-hidden="true">
+    <img class="ponchi-loader-image" width="416" height="416" alt="">
+    <span class="ponchi-loader-progress">0%</span>
+  </div>
+</div>
 <script>
 (() => {
  const loader=document.getElementById('scrapLoader');
- const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  if(!loader)return;
- if(STORE_PAGE!=='home'||!FIRST_STORE_ENTRY||(location.hash&&location.hash!=='#home')||reduced.matches){loader.remove();return}
- const shape=new Path2D('M186.986 51.6809L162.284 17.4883C131.786 -16.9014 74.4093 2.54669 71.4243 48.6719C70.5688 61.9236 72.2282 75.917 71.2128 89.2439C58.6573 94.0742 44.7292 96.9799 32.3241 101.984C-11.3781 119.615 -10.5884 181.283 33.6121 198.45C45.7445 203.163 59.0757 206.228 71.3538 210.697C72.0918 223.981 70.5876 237.97 71.4244 251.175C74.3858 297.976 132.867 317.166 162.97 281.636L187.263 248.663C204.632 252.104 224.145 263.685 242.101 262.662C280.12 260.488 304.042 216.513 283.392 183.949L258.93 149.93L282.739 117.127C307.586 78.0857 272.392 28.2005 226.932 38.9079L186.995 51.6809L186.986 51.6809Z');
- const canvas=document.createElement('canvas');
- canvas.setAttribute('aria-hidden','true');
- const ctx=canvas.getContext('2d',{alpha:true});
- if(!ctx){loader.remove();return}
- Object.assign(canvas.style,{position:'absolute',inset:'0',width:'100vw',height:'100%',pointerEvents:'none'});
- loader.prepend(canvas);
- loader.style.animation='none';loader.style.transition='none';
- let dpr=1;
- const clamp=(n)=>Math.min(1,Math.max(0,n)), mix=(a,b,u)=>a+(b-a)*u;
- const s=(n)=>{const u=clamp(n);return u*u*(3-2*u)};
- const phase=(t,a,b)=>s((t-a)/(b-a));
- function mark(x,y,size,angle,color){
-  ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.scale(size/310,size/310);ctx.translate(-145,-150);
-  ctx.fillStyle=color;ctx.fill(shape);ctx.restore();
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const away=()=>Boolean(location.hash&&location.hash!=='#home');
+ if(STORE_PAGE!=='home'||!FIRST_STORE_ENTRY||away()||reduced.matches){loader.remove();return}
+ const image=loader.querySelector('.ponchi-loader-image');
+ const progress=loader.querySelector('.ponchi-loader-progress');
+ const flakes=loader.querySelector('.ponchi-loader-snow');
+ const small=matchMedia('(max-width: 640px)').matches;
+ const total=small?31:65;
+ const snowFragment=document.createDocumentFragment();
+ for(let i=0;i<total;i++){
+  const flake=document.createElement('i');
+  const r=(i*17%51)/50, speed=19+(i*29%18), drift=(i*11%31)-15;
+  flake.style.cssText='--x:'+((i*37.97+3.41)%99).toFixed(2)+'%;--size:'+(1.35+r*2.35).toFixed(2)+'px;--alpha:'+(0.35+r*.39).toFixed(2)+';--duration:'+speed+'s;--start:-'+(speed*(i*19.7%83)/83).toFixed(2)+'s;--drift:'+drift+'px';
+  snowFragment.append(flake);
  }
- function cutout(x,y,size,angle){
-  ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.scale(size/310,size/310);ctx.translate(-145,-150);ctx.clip(shape);
-  ctx.setTransform(dpr,0,0,dpr,0,0);
- }
- function ribbon(x,y,extent,rate,rotation,a,b,fill){
-  ctx.beginPath();
-  const segments=Math.max(50,Math.round(extent/5));
-  for(let i=0;i<=segments;i++){
-   const r=(i/segments)*extent, theta=a+rotation-r/rate;
-   if(i===0)ctx.moveTo(x,y); else ctx.lineTo(x+r*Math.cos(theta),y+r*Math.sin(theta));
-  }
-  for(let i=segments;i>=0;i--){
-   const r=(i/segments)*extent, theta=b+rotation-r/rate;
-   ctx.lineTo(x+r*Math.cos(theta),y+r*Math.sin(theta));
-  }
-  ctx.closePath();ctx.fillStyle=fill;ctx.fill();
- }
- const seed=[[.18,.25,0,.98],[.81,.22,1,.95],[.81,.74,2,.8],[.22,.73,3,.83]];
- function render(t){
-  const w=Math.round(window.innerWidth),h=Math.round(loader.clientHeight);
-  if(!w||!h)return;
-  dpr=Math.min(window.devicePixelRatio || 1,2,3500/Math.max(w,h));
-  const pixelW=Math.round(w*dpr), pixelH=Math.round(h*dpr);
-  if(canvas.width!==pixelW||canvas.height!==pixelH){canvas.width=pixelW;canvas.height=pixelH}
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  ctx.clearRect(0,0,w,h);
-  const x=w*.5,y=h*.5, diag=Math.hypot(w,h), size=Math.max(151,Math.min(w,h)*.30);
-  const growth=phase(t,.96,1.53), turn=.12-growth*1.52;
-  const opening=phase(t,1.53,2.13);
-  loader.style.visibility=t>=2.16?'hidden':'visible';loader.style.background='transparent';
-  ctx.fillStyle='#f7ddd5';ctx.fillRect(0,0,w,h);
-  mark(x,y,size*(.94+.06*phase(t,0,.24))+diag*2.7*growth,turn,growth>.5?'#ccc3d1':'#6b403b');
-  const reveal=phase(t,1.04,1.51);
-  if(reveal>0){
-   cutout(x,y,size*.48+diag*3.35*reveal,turn);
-   ctx.fillStyle='#ccc3d1';ctx.fillRect(0,0,w,h);
-   const phi=(t-1.10)*2.34,radius=diag*1.14,rate=Math.max(41,Math.min(w,h)*.143);
-   for(let j=0;j<2;j++){
-    ribbon(x,y,radius,rate,phi,j*Math.PI-.06,j*Math.PI+1.35,'#f7ddd5');
-    ribbon(x,y,radius,rate,phi,j*Math.PI+1.35,j*Math.PI+1.52,'#dcd0df');
-   }
-   for(const [sx,sy,j,m] of seed){
-    const v=phase(t,1.30+j*.026,1.67+j*.04);
-    const x2=mix(x,sx*w,v),y2=mix(y,sy*h,v);
-    if(v>0)mark(x2,y2,Math.min(w,h)*.103*m*v,-.48+j*.39+phi*.26,'#c1bc77');
-   }
-   ctx.restore();
-  }
-  ctx.globalAlpha=1-phase(t,1.43,1.62);
-  ctx.font=`${Math.round(size*.192)}px "TT2020 Style E", monospace`;
-  ctx.textAlign='center';ctx.textBaseline='middle';
-  const label=Math.min(100,Math.floor(t/1.26*100))+'%';
-  if(reveal>.06){ctx.lineJoin='round';ctx.lineWidth=4;ctx.strokeStyle='#6b403b';ctx.strokeText(label,x,y);}
-  ctx.fillStyle='#fff7e9';ctx.fillText(label,x,y);
-  ctx.globalAlpha=1;
-  if(opening>0){
-   ctx.globalCompositeOperation='destination-out';
-   mark(x,y,diag*4.2*Math.pow(opening,.85),-1.19+.93*opening,'#000');
-   ctx.globalCompositeOperation='source-over';
-  }
- }
- // Same 0.5x artwork timing as the accepted preview. Pause before 100%
- // if the first screen is still loading rather than revealing an empty hero.
- let frame=0, stopped=false, ready=false, previous=performance.now(), motion=0;
- const SPEED=.5, HOLD=1.19, END=2.16;
- const close=()=>{
+ flakes.append(snowFragment);
+ image.src='/img/ponchi-loader-loop-v1.webp';
+ let paintReady=false, stopped=false, raf=0, finishTimer=0, shown=-1;
+ const start=performance.now(), minimum=2240, cap=6800;
+ const drop=()=>{
   if(stopped)return;
-  stopped=true;clearTimeout(deadline);cancelAnimationFrame(frame);
+  stopped=true;clearTimeout(hardDeadline);clearTimeout(finishTimer);cancelAnimationFrame(raf);
   window.removeEventListener('hashchange',interrupt);
   reduced.removeEventListener?.('change',interrupt);
   loader.remove();
  };
- const interrupt=()=>{
-  if(reduced.matches||(location.hash&&location.hash!=='#home'))close();
- };
- const deadline=setTimeout(close,7200);
+ const interrupt=()=>{if(away()||reduced.matches)drop()};
+ const hardDeadline=setTimeout(drop,cap+230);
  window.addEventListener('hashchange',interrupt);
  reduced.addEventListener?.('change',interrupt);
- const assets=()=>{
+ const ensurePaint=()=>{
   const hero=document.querySelector('.field-hero .field-photo');
-  const paint=!hero||hero.complete?Promise.resolve():new Promise(resolve=>{
-   hero.addEventListener('load',resolve,{once:true});
-   hero.addEventListener('error',resolve,{once:true});
+  const settled=el=>!el||el.complete?Promise.resolve():new Promise(resolve=>{
+   el.addEventListener('load',resolve,{once:true});el.addEventListener('error',resolve,{once:true});
   });
-  Promise.allSettled([paint,document.fonts?.ready]).then(()=>{ready=true});
+  Promise.allSettled([settled(hero),settled(image),document.fonts?.ready]).then(()=>{paintReady=true});
  };
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',assets,{once:true});
- else assets();
- function tick(now){
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ensurePaint,{once:true});
+ else ensurePaint();
+ function render(now){
   if(stopped)return;
-  const delta=Math.min(110,Math.max(0,now-previous));previous=now;
-  motion=ready?motion+delta*SPEED/1000:Math.min(HOLD,motion+delta*SPEED/1000);
-  if(motion>=END){close();return}
-  render(motion);frame=requestAnimationFrame(tick);
+  const elapsed=Math.max(0,now-start);
+  const loaded=(paintReady&&elapsed>=minimum)||elapsed>=cap;
+  const value=loaded?100:Math.min(96,Math.floor(elapsed/minimum*97));
+  if(value!==shown){progress.textContent=value+'%';shown=value;}
+  if(loaded){finishTimer=setTimeout(()=>{loader.classList.add('ponchi-loader-leaving');finishTimer=setTimeout(drop,170)},85);return;}
+  raf=requestAnimationFrame(render);
  }
- render(0);
- frame=requestAnimationFrame(tick);
+ raf=requestAnimationFrame(render);
 })();
 </script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="logo" viewBox="255 130 335 330">
