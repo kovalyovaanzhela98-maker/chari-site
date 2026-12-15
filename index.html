@@ -1162,7 +1162,7 @@ html:has(.chari-cookie-dialog[open]){overflow:hidden}
  for(let i=0;i<total;i++){
   const flake=document.createElement('i');
   const r=(i*17%51)/50, speed=19+(i*29%18), drift=(i*11%31)-15;
-  flake.style.cssText='--x:'+((i*37.97+3.41)%99).toFixed(2)+'%;--size:'+(1.35+r*2.35).toFixed(2)+'px;--alpha:'+(0.35+r*.39).toFixed(2)+';--duration:'+speed+'s;--start:-'+(speed*(i*19.7%83)/83).toFixed(2)+'s;--drift:'+drift+'px';
+  flake.style.cssText='--x:'+((i*37.97+3.41)%99).toFixed(2)+'%;--size:'+((1.35+r*2.35)*3).toFixed(2)+'px;--alpha:'+(0.35+r*.39).toFixed(2)+';--duration:'+speed+'s;--start:-'+(speed*(i*19.7%83)/83).toFixed(2)+'s;--drift:'+drift+'px';
   snowFragment.append(flake);
  }
  flakes.append(snowFragment);
