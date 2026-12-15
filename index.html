@@ -953,8 +953,8 @@ html[data-store-page="home"]:has(> body > #scrapLoader > .ponchi-loader-content)
 .ponchi-loader-image{display:block;width:clamp(150px,17vw,224px);height:auto;max-height:42svh;object-fit:contain;aspect-ratio:1}
 .ponchi-loader-progress{font:400 clamp(18px,1.55vw,24px)/1.1 "TT2020 Style E",monospace;color:#514747;font-variant-numeric:tabular-nums;text-align:center;min-width:4ch}
 .ponchi-loader-snow{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.ponchi-loader-snow i{display:block;position:absolute;top:-8px;left:var(--x);width:var(--size);height:var(--size);border-radius:50%;background:#76a9d8;opacity:var(--alpha);animation:ponchi-snow-fall var(--duration) linear var(--start) infinite;pointer-events:none}
-.ponchi-loader-snow i:nth-child(9n){border-radius:10%;background:#89b5df}
+.ponchi-loader-snow i{display:block;position:absolute;top:-8px;left:var(--x);width:var(--size);height:var(--size);background:#76a9d8;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%222%202%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20opacity%3D%22.75%22%20d%3D%22M10%205.5L12%207.5L14%205.5M16.6292%207.01795L15.8971%209.75L18.6292%2010.482M18.6292%2013.518L15.8971%2014.25L16.6292%2016.982M14%2018.5L12%2016.5L10%2018.5M7.37085%2016.982L8.10291%2014.25L5.37085%2013.518M5.37085%2010.482L8.10291%209.75L7.37085%207.01795%22%2F%3E%3Cpath%20d%3D%22M12%2012V3M12%2012L19.7943%207.5M12%2012L19.7943%2016.5M12%2012V21M12%2012L4.20581%2016.5M12%2012L4.20581%207.5%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%222%202%2020%2020%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20opacity%3D%22.75%22%20d%3D%22M10%205.5L12%207.5L14%205.5M16.6292%207.01795L15.8971%209.75L18.6292%2010.482M18.6292%2013.518L15.8971%2014.25L16.6292%2016.982M14%2018.5L12%2016.5L10%2018.5M7.37085%2016.982L8.10291%2014.25L5.37085%2013.518M5.37085%2010.482L8.10291%209.75L7.37085%207.01795%22%2F%3E%3Cpath%20d%3D%22M12%2012V3M12%2012L19.7943%207.5M12%2012L19.7943%2016.5M12%2012V21M12%2012L4.20581%2016.5M12%2012L4.20581%207.5%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;opacity:var(--alpha);animation:ponchi-snow-fall var(--duration) linear var(--start) infinite;pointer-events:none}
+.ponchi-loader-snow i:nth-child(9n){background:#89b5df}
 @keyframes ponchi-snow-fall{0%{transform:translate3d(0,0,0);opacity:0}4%{opacity:var(--alpha)}88%{opacity:var(--alpha)}100%{opacity:0;transform:translate3d(var(--drift),calc(100vh + 16px),0)}}
 @media(max-width:640px){.ponchi-loader-image{width:clamp(128px,38vw,166px)}}
 @media(prefers-reduced-motion:reduce){#scrapLoader,.ponchi-loader-snow{display:none!important}}
@@ -1138,7 +1138,7 @@ html:has(.chari-cookie-dialog[open]){overflow:hidden}
 <link rel="stylesheet" href="/chari-page-surfaces.css?v=favorites-first-screen-1">
 <link rel="stylesheet" href="/chari-responsive.css?v=adaptive-20261213b">
 <link rel="stylesheet" href="/chari-site-snow.css?v=1">
-<script defer src="/chari-site-snow.js?v=1"></script>
+<script defer src="/chari-site-snow.js?v=2"></script>
 </head><body>
 <a class="skip-main" href="#site-content">К содержанию</a>
 <div class="scrap-loader" id="scrapLoader" role="status" aria-label="Загружаем CHARI">

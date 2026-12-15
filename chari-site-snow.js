@@ -7,7 +7,9 @@
  const btn=document.createElement('button');
  btn.type='button';btn.className='chari-snow-toggle';
  btn.setAttribute('aria-label','Снег на сайте');
- btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5v19M3.8 7.25l16.4 9.5m0-9.5L3.8 16.75M9 4.5l3 3 3-3m-6 15 3-3 3 3M5 10.9l4.08-1.08L8 5.75m8 12.5-1.08-4.07L19 13.1m-14 0 4.08 1.08L8 18.25m8-12.5-1.08 4.07L19 10.9"/><path class="chari-snow-slash" d="m3.5 3.5 17 17" stroke-width="2.15"/></svg>';
+ // Snowflake paths: Coolicons, exported from the CHARI Figma file.
+ const branchesPath='M10 5.5L12 7.5L14 5.5M16.6292 7.01795L15.8971 9.75L18.6292 10.482M18.6292 13.518L15.8971 14.25L16.6292 16.982M14 18.5L12 16.5L10 18.5M7.37085 16.982L8.10291 14.25L5.37085 13.518M5.37085 10.482L8.10291 9.75L7.37085 7.01795', armsPath='M12 12V3M12 12L19.7943 7.5M12 12L19.7943 16.5M12 12V21M12 12L4.20581 16.5M12 12L4.20581 7.5';
+ btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path opacity=".4" d="'+branchesPath+'"/><path d="'+armsPath+'"/><path class="chari-snow-slash" d="m3.5 3.5 17 17" stroke-width="2.15"/></svg>';
  const near=mast.querySelector('.currency-control,.back');
  mast.insertBefore(btn,near??mast.firstChild);
  const canvas=document.createElement('canvas');
@@ -18,6 +20,7 @@
  let explicit=null;
  try{explicit=localStorage.getItem(KEY)}catch{}
  let enabled=explicit==='on'||(explicit!=='off'&&!reduced.matches);
+ const armsShape=new Path2D(armsPath),branchesShape=new Path2D(branchesPath);
  let raf=0,last=0,nextDraw=0,w=0,h=0,scale=1,items=[];
  let rng=2866319;
  const rand=()=>((rng=(Math.imul(1664525,rng)+1013904223)|0)>>>0)/4294967296;
@@ -49,10 +52,14 @@
    if(f.x<-10)f.x=w+7;
    if(f.y>h+8){fresh(f);continue;}
    if(f.y<0)continue;
-   ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
-   ctx.fillStyle=f.r>4.1?'#e7f6ff':'#a9cbea';ctx.globalAlpha=f.alpha;ctx.fill();
-   if(f.r>4.1){ctx.strokeStyle='#7faed5';ctx.lineWidth=.45;ctx.stroke();}
-   ctx.globalAlpha=1;
+   // Use the same six-armed silhouette as the header icon, sized to the flake.
+   const zoom=f.r/9;
+   ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.phase+t*.00024);ctx.scale(zoom,zoom);ctx.translate(-12,-12);
+   ctx.strokeStyle=f.r>4.1?'#83b5dd':'#75a9d4';
+   ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=Math.max(2,.77/zoom);
+   ctx.globalAlpha=f.alpha;ctx.stroke(armsShape);
+   ctx.globalAlpha=f.alpha*.75;ctx.stroke(branchesShape);
+   ctx.restore();
   }
   raf=requestAnimationFrame(tick);
  }
