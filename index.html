@@ -1137,6 +1137,8 @@ html:has(.chari-cookie-dialog[open]){overflow:hidden}
 <link rel="stylesheet" href="/chari-form-fields.css?v=borderless-all-2">
 <link rel="stylesheet" href="/chari-page-surfaces.css?v=favorites-first-screen-1">
 <link rel="stylesheet" href="/chari-responsive.css?v=adaptive-20261213b">
+<link rel="stylesheet" href="/chari-site-snow.css?v=1">
+<script defer src="/chari-site-snow.js?v=1"></script>
 </head><body>
 <a class="skip-main" href="#site-content">К содержанию</a>
 <div class="scrap-loader" id="scrapLoader" role="status" aria-label="Загружаем CHARI">
@@ -1158,8 +1160,10 @@ html:has(.chari-cookie-dialog[open]){overflow:hidden}
  const flakes=loader.querySelector('.ponchi-loader-snow');
  const small=matchMedia('(max-width: 640px)').matches;
  const total=small?31:65;
+ let snowfall=true;
+ try{snowfall=localStorage.getItem('chari-snow-v1')!=='off'}catch{}
  const snowFragment=document.createDocumentFragment();
- for(let i=0;i<total;i++){
+ for(let i=0;snowfall&&i<total;i++){
   const flake=document.createElement('i');
   const r=(i*17%51)/50, speed=19+(i*29%18), drift=(i*11%31)-15;
   flake.style.cssText='--x:'+((i*37.97+3.41)%99).toFixed(2)+'%;--size:'+((1.35+r*2.35)*3).toFixed(2)+'px;--alpha:'+(0.35+r*.39).toFixed(2)+';--duration:'+speed+'s;--start:-'+(speed*(i*19.7%83)/83).toFixed(2)+'s;--drift:'+drift+'px';
@@ -1918,4 +1922,4 @@ upd(); route();
 <script src="/chari-city-picker.js?v=1"></script>
 <script src="/chari-toast.js?v=2"></script>
 <script src="/chari-cart-account.js?v=adaptive-cabinet-1"></script>
-<script src="/hero-snow.js?v=continuous-1" defer></script></body></html>
+</body></html>

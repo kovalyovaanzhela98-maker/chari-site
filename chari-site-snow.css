@@ -1,0 +1,23 @@
+.chari-site-snow{position:fixed;inset:0;width:100%;height:100%;z-index:44;pointer-events:none;display:block}
+.chari-site-snow[hidden]{display:none}
+.chari-snow-toggle{color:inherit;background:transparent;border:0;padding:0;display:inline-grid;place-items:center;min-height:44px;width:42px;flex:0 0 42px;cursor:pointer;opacity:.72}
+.chari-snow-toggle:is(:focus-visible,:hover),.chari-snow-toggle[aria-pressed=true]{opacity:1}
+.chari-snow-toggle>svg{width:23px;height:23px;display:block;flex:none}
+.chari-snow-toggle .chari-snow-slash{opacity:1;paint-order:stroke}
+.chari-snow-toggle[aria-pressed=true] .chari-snow-slash{opacity:0}
+.chari-snow-toggle:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+.mast-inner>.chari-snow-toggle{margin-inline-start:auto}
+.chari-policy-snow-nav>.chari-snow-toggle{margin-inline-start:auto}
+@media(max-width:650px){#hdr .hr .chari-snow-toggle{width:35px;flex-basis:35px}}
+@media(max-width:380px){
+ #hdr .wrap .logo .word{width:70px}
+ #hdr .wrap .hr{gap:2px}
+ #hdr .wrap .hr :is(.chari-snow-toggle,.cartbtn,.account-link,.iconbtn.burger){width:34px;min-width:34px;flex:0 0 34px;padding-inline:0;margin-inline-start:0}
+ #hdr .wrap .hr .chari-snow-toggle>svg{width:21px;height:21px}
+}
+@media(prefers-reduced-motion:reduce){.chari-site-snow{display:none!important}}
+@media(max-width:340px){
+ #hdr .wrap .logo .word{width:64px}
+ #hdr .wrap .hr{gap:1px}
+ #hdr .wrap .hr :is(.chari-snow-toggle,.favorites-link,.account-link,.iconbtn.burger){width:31px;min-width:31px;flex-basis:31px}
+}
